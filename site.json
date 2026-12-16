@@ -1,0 +1,156 @@
+{
+  "name": "Yinuo Liu",
+  "name_cn": "刘一诺",
+  "title": "Yinuo Liu",
+  "intro": "Computational designer trained in architecture, with experience leading product development, building interactive prototypes, and teaching digital design tools. Interested in creative software that helps designers explore alternatives and work through constraints.",
+  "location": "New York, NY",
+  "email": "yl6322@columbia.edu",
+  "links": [
+    {
+      "label": "Email",
+      "href": "mailto:yl6322@columbia.edu"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/yinuoliudesigns/"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/yinuoliuarch"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Product & Data",
+      "projects": [
+        "00-marquee",
+        "subway-time-map"
+      ]
+    },
+    {
+      "label": "Computation & AI",
+      "projects": [
+        "00-tiny-greens",
+        "00-between-observations",
+        "02-diffuse-blocks"
+      ]
+    },
+    {
+      "label": "Architecture",
+      "projects": [
+        "01-living-street",
+        "03-microscopic-infrastructures",
+        "04-young-israel-of-scarsdale"
+      ]
+    },
+    {
+      "label": "Research & Analysis",
+      "projects": [
+        "07-robin-hood-gardens",
+        "08-city-of-artists",
+        "09-space-block-kamishinjo",
+        "11-ikea-carbon-form"
+      ]
+    },
+    {
+      "label": "Making & Drawing",
+      "projects": [
+        "05-inflatable-chair",
+        "06-jau-bus-terminal-column",
+        "12-freehand-drawing"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "badge": "M.S.",
+      "name": "Columbia University, GSAPP",
+      "sub": "Computational Design Practices · Expected May 2027 · New York, NY"
+    },
+    {
+      "badge": "B.Arch",
+      "name": "The Cooper Union",
+      "sub": "Bachelor of Architecture · 2020–2025 · New York, NY"
+    }
+  ],
+  "experience": [
+    {
+      "org": "Columbia University / Barnard College — Digital Architecture Lab",
+      "dates": "Sep 2026–Present · New York, NY",
+      "role": "Teaching Assistant",
+      "points": [
+        "Advise students on design projects and assignments, offering feedback on ideas and solving technical issues in Rhino & Grasshopper",
+        "Develop tutorials and workshops on computational design, modeling, prototyping, and rendering workflows"
+      ]
+    },
+    {
+      "org": "Alexander Gorlin Architects",
+      "dates": "Jul–Dec 2025 · New York, NY",
+      "role": "Architectural Designer",
+      "points": [
+        "Built 3D models, drawings, and presentation materials for client reviews; revised designs and documentation as requirements changed"
+      ]
+    },
+    {
+      "org": "Bone / Levine Architects",
+      "dates": "Jun–Aug 2024 · New York, NY",
+      "role": "Architectural Intern",
+      "points": [
+        "Used findings from site investigations to develop renovation drawings, models, and client-facing documentation"
+      ]
+    },
+    {
+      "org": "Capol Hua Yang International & Associates",
+      "dates": "Jun–Aug 2023 · Shenzhen, China",
+      "role": "Architectural Intern",
+      "points": [
+        "Revised multi-story industrial building designs to address fire-code, setback, and site constraints; prepared documentation for approval"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "cat": "Product",
+      "list": "Customer discovery, competitor research, use-case definition, MVP scoping, interactive prototyping"
+    },
+    {
+      "cat": "Computational design",
+      "list": "Rhino, Grasshopper, Ladybug Tools, parametric modeling, environmental analysis, Python"
+    },
+    {
+      "cat": "Production",
+      "list": "Blender, Enscape, Unreal Engine, Houdini, Adobe Creative Suite, 3D printing, laser cutting"
+    },
+    {
+      "cat": "Data + Viz",
+      "list": "Data visualization, browser-based interactive atlases, mapping, GIS, GeoJSON, sonification"
+    },
+    {
+      "cat": "AI workflows",
+      "list": "AI-assisted scripting, generative image workflows, prompt iteration"
+    },
+    {
+      "cat": "Languages",
+      "list": "English, Mandarin Chinese"
+    }
+  ],
+  "bounce_words": [
+    "Rhino",
+    "Grasshopper",
+    "Python",
+    "Blender",
+    "Unity",
+    "GIS",
+    "Europa",
+    "MTA GTFS",
+    "Stable Diffusion",
+    "Ladybug",
+    "Product",
+    "Prototype",
+    "Data viz",
+    "Flushing",
+    "Sunlight",
+    "Concrete"
+  ],
+  "home_bg": "c"
+}

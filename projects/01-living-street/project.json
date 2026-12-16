@@ -4,7 +4,7 @@
   "featured": true,
   "title": "Living Street",
   "subtitle": "Reparative Infrastructure in Flushing",
-  "context": "B.Arch Thesis Project, The Cooper Union",
+  "context": "Thesis Project, The Cooper Union",
   "year": 2025,
   "term": "2024–2025",
   "location": "Flushing, Queens, NY",
@@ -162,5 +162,60 @@
       "is_hero": false,
       "source": "portfolio PDF p.3"
     }
+  ],
+  "chapters": [
+    {
+      "title": "Site",
+      "text": [
+        "This project investigates the spatial conditions of informality along the LIRR railway embankment in Flushing, Queens, where large-scale infrastructure both connects regions and fragments local communities. As a physical and symbolic barrier, the embankment imposes a rigid division within the neighborhood: its elevated tracks and fenced edges cut through the urban fabric, producing long stretches of inaccessible, underutilized space. These infrastructural voids, though centrally located, are often dismissed as leftover or undesirable."
+      ],
+      "images": [
+        "images/02-site-photo-viaduct.jpg",
+        "images/03-site-photo-goods.jpg",
+        "images/08-movement-analysis.jpg"
+      ]
+    },
+    {
+      "title": "Vendors",
+      "text": [
+        "Yet within them, a parallel urban life unfolds. Informal street vendors, predominantly elderly Chinese immigrants, adapt to these spatial margins, operating without legal permits, shelter, or access to basic services. Their vending setups speak to both resilience and exclusion: makeshift tables, crates, and carts line the sidewalk edge, often just feet away from the blank infrastructural wall. These practices are central to Flushing’s street life and economy but remain politically invisible, marginalized by a regulatory system that criminalizes informality. The project asks how these infrastructural blind spots might be reimagined, not as voids to be erased, but as civic thresholds where informal economies are not only acknowledged, but spatially sustained."
+      ],
+      "images": [
+        "images/04-vending-tools.jpg",
+        "images/05-street-axonometric.jpg",
+        "images/06-street-elevation.jpg"
+      ]
+    },
+    {
+      "title": "Proposal",
+      "text": [
+        "In response, the project proposes a reparative design strategy that transforms the void beneath the embankment into a linear civic commons: an adaptable, semi-sheltered corridor that supports street vending, community use, and public utilities. Rather than adding new structures on top of or beside the embankment, the design carves directly into its mass, hollowing out a series of vaulted bays between existing structural columns. These incisions create continuity without erasure, offering vendors a protected environment with electricity and water access. Each bay is a flexible zone that accommodates different vending formats while allowing customization and informal appropriation with vendors’ own tools."
+      ],
+      "images": [
+        "images/09-bay-axonometric.jpg",
+        "images/10-interior-bay.jpg",
+        "images/11-interior-passage.jpg"
+      ]
+    },
+    {
+      "title": "Sidewalk Tactics",
+      "text": [
+        "The spatial design is paired with “Sidewalk Tactics,” a foldable zine distributed on-site that outlines vendors’ rights, hygiene practices, and spatial protocols. Rather than formalizing informality, the project frames infrastructure as a platform for care, resilience, and redistribution, envisioning public space that supports those who have long been excluded from it."
+      ],
+      "images": [
+        "images/07-sidewalk-tactics-map.jpg"
+      ]
+    },
+    {
+      "title": "Model",
+      "text": [],
+      "images": [
+        "images/12-model-perspective.jpg",
+        "images/13-model-elevation.jpg"
+      ]
+    }
+  ],
+  "overview": [
+    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
   ]
 }

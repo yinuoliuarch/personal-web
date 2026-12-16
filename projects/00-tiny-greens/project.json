@@ -1,0 +1,30 @@
+{
+  "slug": "tiny-greens",
+  "title": "Tiny Greens",
+  "subtitle": "Planting by sunlight in NYC community gardens",
+  "context": "Independent project",
+  "year": 2026,
+  "term": "2026",
+  "location": "New York, NY",
+  "instructors": [],
+  "collaborators": [],
+  "role": "Individual",
+  "tags": [
+    "Rhino + Grasshopper",
+    "Ladybug Tools",
+    "sunlight analysis"
+  ],
+  "summary": "A parametric garden-planning tool that generates planting layouts from site boundaries, user needs and planting constraints.",
+  "description": [
+    "Parametric garden-planning tool that generates planting layouts from site boundaries, user needs, and planting constraints. Built in Rhino & Grasshopper with Ladybug Tools for NYC-specific sunlight analysis.",
+    "The tool compares layout options across seasons, showing how spatial choices — plant placement, path widths, bed orientation — change growing conditions through the year."
+  ],
+  "category": "computation",
+  "category_label": "Computation",
+  "cover": "cover.jpg",
+  "cover_caption": "Garden-scale model — seasonal sunlight hours and recommended plant groups per cell, Lower East Side Ecology Center",
+  "images": [],
+  "overview": [
+    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+  ]
+}

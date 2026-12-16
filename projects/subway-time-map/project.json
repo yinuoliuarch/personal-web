@@ -1,0 +1,31 @@
+{
+  "slug": "subway-time-map",
+  "title": "How Far Is New York, Really?",
+  "subtitle": "NYC Subway Time Map",
+  "context": "Interactive data visualization",
+  "year": 2026,
+  "term": "2026",
+  "location": "New York, NY",
+  "instructors": [],
+  "collaborators": [],
+  "role": "",
+  "tags": [
+    "data visualization",
+    "MTA GTFS",
+    "Customer Journey Metrics"
+  ],
+  "summary": "A map of the New York City subway drawn in travel time instead of distance.",
+  "description": [
+    "From any origin station, each branch traces the fastest route to the end of a subway line, turning only at transfers; rings mark every five minutes.",
+    "Times come from the MTA GTFS weekday schedule — running time between stations, waiting time at half the scheduled headway, and minimum transfer times. Yellow adds the time the schedule leaves out: the thick segment is the average extra platform and train time from MTA’s Customer Journey-Focused Metrics, the thin one a simulated bad day at the 90th percentile."
+  ],
+  "embed": "index.html",
+  "embed_hint": "Pick an origin, search a destination, drag to pan, scroll to zoom.",
+  "category": "data",
+  "category_label": "Data Visualization",
+  "cover": "cover.jpg",
+  "images": [],
+  "overview": [
+    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+  ]
+}

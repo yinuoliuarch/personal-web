@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Build the portfolio from site.json and projects/*/project.json.
+
+    python3 build.py            -> index.html (about + contact), work/index.html (project names),
+                                   work/<slug>/index.html (one per project)
+    python3 build.py --preview  -> same, but the home page goes to preview.html
+                                   (so the live index.html is not touched)
+
+A project page is laid out in lettered sections, like the thesis statement:
+  a  Brief            <- "summary"
+  b, c, ...           <- "chapters": [{"title": ..., "text": [...], "images": ["images/x.jpg", ...]}]
+If a project has no "chapters" yet, its "description" becomes one section and its
+images are grouped by kind (drawings, models, ...). An image file that is missing
+shows as an empty frame, so you can delete images and decide later.
+
+Edit the JSON files, then run this again. Standard library only.
+"""
+import json, sys, html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PREVIEW = "--preview" in sys.argv
+HOME_FILE = "preview.html" if PREVIEW else "index.html"
+IX = "index.html" if PREVIEW else ""  # local files need explicit index.html; the live site uses clean URLs
+LETTERS = "abcdefghijklmnopqrstuvwxyz"
+KIND_TITLES = [("photo", "Photographs"), ("drawing", "Drawings"), ("map", "Maps"), ("diagram", "Diagrams"),
+               ("collage", "Collages"), ("render", "Renderings"), ("model", "Models"), ("grid", "Studies")]
+
+def e(s):
+    return html.escape(str(s or ""), quote=True)
+
+def img_size(path):
+    """Width/height from a JPEG or PNG header, without Pillow."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(26)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+            f.seek(2)
+            while True:
+                marker = f.read(2)
+                if len(marker) < 2 or marker[0] != 0xFF:
+                    return None
+                if marker[1] in (0xC0, 0xC1, 0xC2):
+                    f.read(3)
+                    h = int.from_bytes(f.read(2), "big"); w = int.from_bytes(f.read(2), "big")
+                    return w, h
+                f.seek(int.from_bytes(f.read(2), "big") - 2, 1)
+    except OSError:
+        return None
+
+site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+
+def load(folder):
+    p = json.loads((ROOT / "projects" / folder / "project.json").read_text(encoding="utf-8"))
+    p["_dir"] = f"projects/{folder}"
+    return p
+
+groups = [(g["label"], [load(f) for f in g["projects"]]) for g in site["groups"]]
+flat = [p for _, ps in groups for p in ps]
+
+def year_of(p):
+    return p.get("term") or str(p.get("year") or "")
+
+def head(title, desc, up):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<link rel="stylesheet" href="{up}site.css">
+</head>
+"""
+
+def ext_links():
+    return "".join(
+        f'<a href="{e(l["href"])}"{" target=_blank rel=noopener" if l["href"].startswith("http") else ""}>{e(l["label"])} ↗</a>'
+        for l in site["links"])
+
+def write(rel, text):
+    out = ROOT / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+
+def bar(up, active, extra=""):
+    def item(href, label, key):
+        on = ' class="on" aria-current="page"' if key == active else ""
+        return f'<a href="{href}"{on}>{label}</a>'
+    return (f'<nav class="bar"><a class="me" href="{up}{HOME_FILE}">{e(site["name"])}</a>'
+            f'{item(up + HOME_FILE, "About", "about")}{item(up + "work/" + IX, "Projects", "projects")}'
+            f'{extra}</nav>')
+
+# ---------- home: about + contact, one screen ----------
+CN_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+           '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300&text=%E5%88%98%E4%B8%80%E8%AF%BA&display=swap" rel="stylesheet">')
+
+def home(bg="a"):
+    contact = "".join(
+        f'<li><span class="k">{e(l["label"])}</span><a href="{e(l["href"])}"{" target=_blank rel=noopener" if l["href"].startswith("http") else ""}>'
+        f'{e(l.get("text") or l["href"].replace("mailto:", "").replace("https://", "").replace("www.", "").rstrip("/"))}</a></li>'
+        for l in site["links"])
+    words = json.dumps(site.get("bounce_words", []), ensure_ascii=False)
+    return head(site["title"], site["intro"], "").replace("</head>", CN_FONT + "\n</head>") + f"""<body class="one" data-bg="{bg}">
+<div id="stage">
+<canvas id="bg" aria-hidden="true" data-words='{e(words)}'></canvas>
+{bar("", "about")}
+<main class="screen home">
+  <div class="left">
+    <h1 class="name"><span class="cn" lang="zh">{e(site["name_cn"])}</span><span class="en">{e(site["name"])}</span></h1>
+    <section id="about"><span class="lbl">About</span><p>{e(site["intro"])}</p></section>
+    <section id="contact"><span class="lbl">Contact</span><ul class="kv">{contact}<li><span class="k">Based in</span><span>{e(site["location"])}</span></li></ul></section>
+  </div>
+</main>
+</div><div id="spacer"></div>
+<script src="site.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
+"""
+
+# ---------- projects: names only ----------
+def projects_index():
+    items, pics = [], []
+    for k, p in enumerate(flat):
+        src = f'{p["_dir"]}/{p.get("cover", "cover.jpg")}'
+        yr = str(p.get("year") or "")
+        items.append(f'<li><a href="../work/{e(p["slug"])}/{IX}" data-k="{k}">{e(p["title"])}</a><sup>{e(yr)}</sup></li>')
+        if (ROOT / src).exists():
+            pics.append(f'<img src="../{e(src)}" alt="" data-k="{k}" loading="lazy">')
+    blocks = [f'<ul class="list">{"".join(items)}</ul>']
+    return head(f'Projects — {site["name"]}', site["intro"], "../") + f"""<body class="one">
+<div id="stage">
+{bar("../", "projects")}
+<main class="screen index">
+  <div class="left">
+    <h1 class="display">Projects</h1>
+    <div class="names">{"".join(blocks)}</div>
+  </div>
+  <div class="master" aria-hidden="true">{"".join(pics)}</div>
+</main>
+</div><div id="spacer"></div>
+<script src="../site.js"></script>
+</body>
+</html>
+"""
+
+# ---------- one project ----------
+def image_entry(p, ref):
+    """ref is a file path inside the project folder, or an images[] dict."""
+    meta = ref if isinstance(ref, dict) else next((i for i in p.get("images", []) if i.get("file") == ref), {"file": ref})
+    return meta
+
+def short_caption(im):
+    """2-3 words: an image's "short" field, else the part of its caption before a dash, else its first three words."""
+    if im.get("short"): return im["short"]
+    cap = (im.get("caption") or "").split(" — ")[0].split(" – ")[0]
+    words = cap.split()
+    return " ".join(words[:3]) if len(words) > 3 else cap
+
+def figure(p, im, num=""):
+    src = f'{p["_dir"]}/{im.get("file", "")}'
+    cap = short_caption(im)
+    if not im.get("file") or not (ROOT / src).exists():
+        return f'<figure class="ph" data-cap="{e(cap)}"><div class="box"><span>Image</span></div></figure>'
+    w, h = im.get("width"), im.get("height")
+    if not (w and h):
+        w, h = img_size(ROOT / src) or (4, 3)
+    return f'<figure data-cap="{e(cap)}"><img src="../../{e(src)}" alt="{e(cap)}" loading="lazy" width="{w}" height="{h}"></figure>'
+
+def chapters_of(p):
+    """List of (title, [paragraphs], [image dicts], extra_html)."""
+    out = []
+    if p.get("embed"):
+        src = f'../../{p["_dir"]}/{p["embed"]}'
+        cover = f'../../{p["_dir"]}/{p.get("cover", "cover.jpg")}'
+        live = (f'<div class="embed" data-src="{e(src)}" data-title="{e(p["title"])}">'
+                f'<div class="stage"><div class="frame"></div><button class="shield" type="button" style="background-image:url(&quot;{e(cover)}&quot;)"><span>Click to explore the map</span></button></div>'
+                f'<p class="ctl">{e(p.get("embed_hint"))} <a href="{e(src)}" target="_blank" rel="noopener">Open full page ↗</a></p></div>')
+        out.append(("Interactive map", [], [], live))
+    if p.get("chapters"):
+        for c in p["chapters"]:
+            out.append((c["title"], c.get("text", []), [image_entry(p, r) for r in c.get("images", [])], ""))
+        return out
+    if p.get("description"):
+        out.append(("Project description", p["description"], [], ""))
+    for s in p.get("sections", []):
+        txt = [s["text"]] + ([f'Credit: {s["credit"]}'] if s.get("credit") else [])
+        out.append((s["title"], txt, [], ""))
+    imgs = [i for i in p.get("images", []) if not i.get("is_hero")]
+    used = set()
+    for kind, title in KIND_TITLES:
+        group = [i for i in imgs if (i.get("kind") == kind or (kind == "render" and i.get("kind") == "hero"))]
+        if group:
+            out.append((title, [], group, "")); used.update(id(i) for i in group)
+    rest = [i for i in imgs if id(i) not in used]
+    if rest:
+        out.append(("Images", [], rest, ""))
+    if not imgs and not p.get("embed"):
+        out.append(("Images", [], [{"caption": ""}, {"caption": ""}], ""))
+    return out
+
+def project_page(p):
+    line = ", ".join(x for x in [p.get("context"), year_of(p)] if x)
+    details = []
+    if p.get("location"): details.append(("Location", p["location"]))
+    if p.get("role"): details.append(("Role", p["role"]))
+    if p.get("instructors"): details.append(("Instructors", ", ".join(p["instructors"])))
+    if p.get("collaborators"): details.append(("With", ", ".join(p["collaborators"])))
+    rows = ""  # location / role / instructors are kept in project.json but not shown
+    overview = p.get("overview") or [p.get("summary", "")]
+    desc = "".join(f"<p>{e(x)}</p>" for x in overview if x)
+    cover = {"file": p.get("cover", "cover.jpg"), "caption": cover_caption(p)}
+    imgs, extra = [cover], ""
+    for _, _, ims, ex in chapters_of(p):
+        imgs += ims; extra += ex
+    figs = "".join(figure(p, im) for im in imgs)
+    return head(f'{p["title"]} — {site["name"]}', p.get("summary", ""), "../../") + f"""<body class="split">
+<div id="stage">
+{bar("../../", "projects", f'<a class="here" href="./{IX}" aria-current="page">{e(p["title"])}</a>')}
+<main class="screen proj">
+  <div class="left">
+    <h1 class="display sel">{e(p["title"])}</h1>
+    <p class="line">{e(line)}</p>
+    <div class="desc">{desc}</div>
+    <ul class="kv details">{rows}<li><span class="k">Image</span><span class="cap-now" aria-live="polite"></span></li></ul>
+  </div>
+  <div class="stream">{extra}{figs}</div>
+</main>
+</div><div id="spacer"></div>
+<div class="lightbox" hidden><img alt=""><p></p></div>
+<script src="../../site.js"></script>
+</body>
+</html>
+"""
+
+def cover_caption(p):
+    if p.get("cover_caption"): return p["cover_caption"]
+    hero = next((i for i in p.get("images", []) if i.get("is_hero")), None)
+    return hero["caption"] if hero else ""
+
+# ---------- old about/ address: send to home ----------
+def about_redirect():
+    return f'''<!doctype html><meta charset="utf-8"><title>{e(site["name"])}</title>
+<meta http-equiv="refresh" content="0; url=../{HOME_FILE}"><link rel="canonical" href="../">'''
+
+write(HOME_FILE, home(site.get("home_bg", "a")))
+if PREVIEW:  # extra home variants to compare
+    for v in "abc":
+        write(f"preview-{v}.html", home(v))
+write("work/index.html", projects_index())
+for p in flat:
+    write(f'work/{p["slug"]}/index.html', project_page(p))
+write("about/index.html", about_redirect())
+print(f"wrote {HOME_FILE}, work/ (index + {len(flat)} projects), about/")
