@@ -28,8 +28,10 @@
   /* artboard grid */
   --board-w: 1440px; --board-h: 960px;
   --left: 100px;      /* left margin */
-  --top: 140px;       /* where every page title starts */
-  --left-w: 440px;    /* text column */
+  --top: 120px;       /* where every page title starts */
+  --bottom: 60px;     /* bottom margin */
+  --panel: #f1f1ed;   /* the viewer panel */
+  --left-w: 360px;    /* text column */
   --gap: 72px;        /* text column to image column */
 }
 * { box-sizing: border-box; }
@@ -75,7 +77,7 @@ html.clamped body { place-items: start; }
 .subt { font: var(--lead); color: var(--mute); margin: 4px 0 0; }
 
 /* ---------- left text column: same place on every page ---------- */
-.left { position: absolute; top: var(--top); bottom: 100px; left: var(--left); width: var(--left-w); z-index: 1;
+.left { position: absolute; top: var(--top); bottom: var(--bottom); left: var(--left); width: var(--left-w); z-index: 1;
   display: flex; flex-direction: column; }
 .left.wide { width: calc(var(--board-w) - 2 * var(--left)); }
 .left > section { margin-top: 34px; }
@@ -97,36 +99,43 @@ html.clamped body { place-items: start; }
 .names { margin-top: 34px; }
 .list { list-style: none; margin: 0; padding: 0; }
 .list li { font: 400 17px/1.75 var(--sans); }
-.list sup { font: var(--ui); font-size: 9.5px; vertical-align: 7px; margin-left: 5px; letter-spacing: .02em; }
 .list a { text-decoration: none; }
 .list a:hover, .list a:focus, .list a.on { background: var(--b); color: var(--b-on); outline: none; }
-/* the preview sits just right of the list and follows the hovered row */
-.master { position: absolute; top: var(--top); left: calc(var(--left) + var(--left-w)); width: 420px; height: 280px;
-  pointer-events: none; transition: top .25s cubic-bezier(.2,.8,.2,1); }
-.master img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+/* THE PANEL — one fixed viewer on the right of every project page (and the projects list).
+   It never changes size or place; each work is fitted inside it, whatever its ratio. */
+.panel { position: absolute; top: var(--top); left: calc(var(--left) + var(--left-w) + var(--gap)); right: var(--left);
+  bottom: calc(var(--bottom) + 32px); background: var(--panel); overflow: hidden; }
+.panel-bar { position: absolute; left: calc(var(--left) + var(--left-w) + var(--gap)); right: var(--left); bottom: var(--bottom);
+  display: flex; gap: 18px; align-items: baseline; margin: 0; font: var(--ui); }
+.panel-bar .sp { flex: 1; }
+.panel-bar span:first-child, .panel-bar button, .panel-bar a { text-transform: uppercase; letter-spacing: var(--track); }
+.panel-bar .cap-now { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.panel-bar a, .panel-bar button { text-decoration: none; }
+.panel-bar a:hover, .panel-bar button:hover { background: var(--b); color: var(--b-on); }
+
+/* images: one at a time */
+.viewer, .viewer figure { position: absolute; inset: 0; margin: 0; }
+.viewer figure { padding: 28px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.viewer figure.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+.viewer img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.viewer .ph .box { width: 100%; height: 100%; border: 1px dashed #cfcfc8; display: flex; align-items: center; justify-content: center; color: #b5b5ae; }
+.hit { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; }
+.hit.prev { left: 0; cursor: w-resize; } .hit.next { right: 0; cursor: e-resize; }
+
+/* film and live page fill the panel */
+.panel video { position: absolute; top: 0; bottom: 0; left: 50%; height: 100%; width: auto; max-width: 100%; transform: translateX(-50%); background: #000; }
+.panel iframe.win { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+.panel:fullscreen { background: #fff; }
+
+/* projects list: the panel shows the first project, then whichever name the pointer is on */
+.master img { position: absolute; inset: 28px; width: calc(100% - 56px); height: calc(100% - 56px); object-fit: contain; opacity: 0; transition: opacity .25s; }
 .master img.on { opacity: 1; }
 
-/* project page: all text on the left — title, one line, description; details at the foot */
+/* project page: all text on the left — title, one line, description */
 .proj .line { margin: 2px 0 0; }
 .proj .desc { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; margin-top: 30px; }
 .proj .desc::-webkit-scrollbar { display: none; }
 .proj .desc p { margin: 0 0 .9em; }
-.details { margin-top: 20px; }
-.details li { margin-bottom: 2px; }
-.details li { grid-template-columns: 110px minmax(0, 1fr); }
-.details .cap-now { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* always one line */
-
-/* project page: images scroll on the right, inside the board */
-/* images sit centred in the space right of the text; for now every image is shown in the same
-   3:2 frame (a placeholder size, so the page reads evenly until the images are edited) */
-:root { --frame-w: 480px; --frame-h: 320px; }
-.stream { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--left) + var(--left-w));
-  overflow-y: auto; scrollbar-width: none; padding: var(--top) var(--left) calc(var(--board-h) - var(--top) - var(--frame-h)) 0; }
-.stream::-webkit-scrollbar { display: none; }
-.stream figure, .stream .embed { width: var(--frame-w); margin: 0 0 160px auto; }  /* right edge on the board's right margin */
-.stream figure:last-child { margin-bottom: 0; }
-.stream img, .stream .ph .box { display: block; width: var(--frame-w); height: var(--frame-h); object-fit: cover; background: #efefeb; cursor: zoom-in; }
-.stream .ph .box { border: 1px dashed #cfcfc8; background: none; display: flex; align-items: center; justify-content: center; color: #b5b5ae; cursor: default; }
 
 /* live map */
 .embed { width: 100%; }
@@ -138,13 +147,6 @@ html.clamped body { place-items: start; }
 .embed.live .shield { display: none; }
 .embed .ctl { margin-top: 8px; color: var(--mute); }
 .embed .ctl a { color: var(--ink); }
-
-/* lightbox (outside the board, full window) */
-.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(252,252,250,.97); display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 10px; padding: 4vh 4vw; cursor: zoom-out; }
-.lightbox[hidden] { display: none; }
-.lightbox img { max-width: 100%; max-height: calc(100vh - 90px); object-fit: contain; }
-.lightbox p { font: var(--ui); color: var(--mute); text-align: center; max-width: 80ch; margin: 0; }
 
 /* ---------- phones and portrait tablets: no artboard, one stacked column ---------- */
 @media (max-width: 900px), (orientation: portrait) and (max-width: 1100px) {
@@ -159,9 +161,8 @@ html.clamped body { place-items: start; }
   #bg { position: fixed; }
   .master { display: none; }
   .proj .desc { overflow: visible; }
-  .details li:last-child { display: none; }
-  .stream { position: static; overflow: visible; padding: 48px 22px 80px; }
-  .stream figure, .stream .embed { width: auto; margin: 0 0 40px; }
-  .stream img, .stream .ph .box { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .panel { position: relative; top: auto; left: auto; right: auto; bottom: auto; margin: 32px 22px 0; height: 68vh; }
+  .panel-bar { position: static; margin: 8px 22px 64px; }
+  .viewer figure { padding: 14px; }
   .embed .stage { height: 60vh; }
 }

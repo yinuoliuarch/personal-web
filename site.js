@@ -14,88 +14,63 @@ function fitBoard() {
 fitBoard();
 window.addEventListener('resize', fitBoard);
 
-/* project page: the caption of the image in the middle of the image column is shown on the left */
+/* project page: the viewer — one image at a time inside the panel */
 (function () {
-  const stream = document.querySelector('.stream');
-  if (!stream) return;
-  const figs = [...stream.querySelectorAll('figure, .embed')];
-  const capNow = document.querySelector('.cap-now');
-  let last = null;
-  function frame() {
-    const box = stacked() ? { top: 0, bottom: window.innerHeight } : stream.getBoundingClientRect();
-    const mid = (box.top + box.bottom) / 2;
-    let best = null, bestD = Infinity;
-    figs.forEach(f => {
-      const r = f.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid);
-      if (d < bestD) { bestD = d; best = f; }
-    });
-    if (capNow && best !== last) { last = best; capNow.textContent = best ? (best.dataset.cap || '') : ''; }
+  const viewer = document.querySelector('.viewer');
+  if (!viewer) return;
+  const figs = [...viewer.querySelectorAll('figure')];
+  const count = document.querySelector('.panel-bar .count'), cap = document.querySelector('.panel-bar .cap-now');
+  const pad = n => String(n).padStart(2, '0');
+  let i = 0;
+  function show(k) {
+    i = (k + figs.length) % figs.length;
+    figs.forEach((f, n) => f.classList.toggle('on', n === i));
+    if (count) count.textContent = `${pad(i + 1)} / ${pad(figs.length)}`;
+    if (cap) cap.textContent = figs[i].dataset.cap || '';
+    [i + 1, i - 1].forEach(n => { const im = figs[(n + figs.length) % figs.length].querySelector('img'); if (im) im.loading = 'eager'; });
   }
-  let ticking = false;
-  const req = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); };
-  stream.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', req);
-  // on screens, scrolling anywhere on the page moves the images
-  document.addEventListener('wheel', ev => {
-    if (stacked() || document.documentElement.classList.contains('clamped') || stream.contains(ev.target) || ev.target.closest('.desc')) return;
-    stream.scrollTop += ev.deltaY; ev.preventDefault();
-  }, { passive: false });
+  document.querySelectorAll('.prev').forEach(b => b.addEventListener('click', () => show(i - 1)));
+  document.querySelectorAll('.next').forEach(b => b.addEventListener('click', () => show(i + 1)));
   document.addEventListener('keydown', ev => {
-    if (stacked()) return;
-    const step = { ArrowDown: 120, ArrowUp: -120, PageDown: 600, PageUp: -600, ' ': 600 }[ev.key];
-    if (step) { stream.scrollBy({ top: step, behavior: 'smooth' }); ev.preventDefault(); }
+    if (ev.key === 'ArrowRight') show(i + 1);
+    if (ev.key === 'ArrowLeft') show(i - 1);
   });
-  frame();
+  show(0);
 })();
-
-/* lightbox */
-(function () {
-  const lb = document.querySelector('.lightbox');
-  if (!lb) return;
-  const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
-  document.querySelectorAll('.stream img').forEach(img => {
-    img.addEventListener('click', () => {
-      lbImg.src = img.currentSrc || img.src;
-      const fc = img.closest('figure');
-      lbCap.textContent = fc ? (fc.dataset.cap || '') : img.alt;
-      lb.hidden = false;
-    });
-  });
-  lb.addEventListener('click', () => { lb.hidden = true; lbImg.src = ''; });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') lb.hidden = true; });
-})();
-
-/* live embed: load only when asked */
-document.querySelectorAll('.embed').forEach(box => {
-  box.querySelector('.shield').addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = box.dataset.src; f.title = box.dataset.title;
-    box.querySelector('.frame').appendChild(f);
-    box.classList.add('live');
-  });
-});
-
 
 /* projects page: hovering a name shows its image */
 (function () {
   const master = document.querySelector('.master');
   if (!master) return;
   const pics = [...master.querySelectorAll('img')];
+  if (pics[0]) pics[0].classList.add('on');  // the first project is shown until a name is pointed at
+  const rest = () => pics.forEach((im, n) => im.classList.toggle('on', n === 0));
   document.querySelectorAll('.list a').forEach(a => {
     const show = on => pics.forEach(im => im.classList.toggle('on', on && im.dataset.k === a.dataset.k));
-    // line the preview's centre up with the row, kept inside the board
-    const place = () => {
-      const stage = document.getElementById('stage');
-      const z = stage.getBoundingClientRect().height / stage.offsetHeight || 1;
-      const row = (a.getBoundingClientRect().top - stage.getBoundingClientRect().top) / z;
-      const h = master.offsetHeight, rowH = a.offsetHeight;
-      const top = Math.max(140, Math.min(stage.offsetHeight - 100 - h, row + rowH / 2 - h / 2));
-      master.style.top = top + 'px';
-    };
-    a.addEventListener('mouseenter', () => { place(); show(true); });
-    a.addEventListener('focus', () => { place(); show(true); });
-    a.addEventListener('mouseleave', () => show(false));
-    a.addEventListener('blur', () => show(false));
+    a.addEventListener('mouseenter', () => show(true));
+    a.addEventListener('focus', () => show(true));
+    a.addEventListener('mouseleave', rest);
+    a.addEventListener('blur', rest);
+  });
+})();
+
+/* project page with a live web page: render it at its desktop width, scaled to fit the panel; Enlarge = full screen */
+(function () {
+  const f = document.querySelector('.panel iframe.win');
+  if (!f) return;
+  const box = f.parentElement, W = +f.dataset.w || 1440;
+  function fit() {
+    const full = document.fullscreenElement === box;
+    const s = full ? 1 : box.clientWidth / W;
+    f.style.width = (full ? box.clientWidth : W) + 'px';
+    f.style.height = (box.clientHeight / s) + 'px';
+    f.style.transform = full ? 'none' : `scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', fit);
+  const btn = document.querySelector('.win-full');
+  if (btn) btn.addEventListener('click', () => {
+    if (box.requestFullscreen) box.requestFullscreen(); else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
   });
 })();

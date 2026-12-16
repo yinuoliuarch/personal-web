@@ -56,7 +56,10 @@ def load(folder):
     p["_dir"] = f"projects/{folder}"
     return p
 
-groups = [(g["label"], [load(f) for f in g["projects"]]) for g in site["groups"]]
+# "show" in site.json limits the site to those project folders (the others stay in projects/, hidden)
+SHOW = site.get("show")
+groups = [(g["label"], [load(f) for f in g["projects"] if not SHOW or f in SHOW]) for g in site["groups"]]
+groups = [(l, ps) for l, ps in groups if ps]
 flat = [p for _, ps in groups for p in ps]
 
 def year_of(p):
@@ -127,8 +130,7 @@ def projects_index():
     items, pics = [], []
     for k, p in enumerate(flat):
         src = f'{p["_dir"]}/{p.get("cover", "cover.jpg")}'
-        yr = str(p.get("year") or "")
-        items.append(f'<li><a href="../work/{e(p["slug"])}/{IX}" data-k="{k}">{e(p["title"])}</a><sup>{e(yr)}</sup></li>')
+        items.append(f'<li><a href="../work/{e(p["slug"])}/{IX}" data-k="{k}">{e(p["title"])}</a></li>')
         if (ROOT / src).exists():
             pics.append(f'<img src="../{e(src)}" alt="" data-k="{k}" loading="lazy">')
     blocks = [f'<ul class="list">{"".join(items)}</ul>']
@@ -140,7 +142,7 @@ def projects_index():
     <h1 class="display">Projects</h1>
     <div class="names">{"".join(blocks)}</div>
   </div>
-  <div class="master" aria-hidden="true">{"".join(pics)}</div>
+  <div class="panel master" aria-hidden="true">{"".join(pics)}</div>
 </main>
 </div><div id="spacer"></div>
 <script src="../site.js"></script>
@@ -166,10 +168,7 @@ def figure(p, im, num=""):
     cap = short_caption(im)
     if not im.get("file") or not (ROOT / src).exists():
         return f'<figure class="ph" data-cap="{e(cap)}"><div class="box"><span>Image</span></div></figure>'
-    w, h = im.get("width"), im.get("height")
-    if not (w and h):
-        w, h = img_size(ROOT / src) or (4, 3)
-    return f'<figure data-cap="{e(cap)}"><img src="../../{e(src)}" alt="{e(cap)}" loading="lazy" width="{w}" height="{h}"></figure>'
+    return f'<figure data-cap="{e(cap)}"><img src="../../{e(src)}" alt="{e(cap)}" loading="lazy"></figure>'
 
 def chapters_of(p):
     """List of (title, [paragraphs], [image dicts], extra_html)."""
@@ -217,7 +216,25 @@ def project_page(p):
     imgs, extra = [cover], ""
     for _, _, ims, ex in chapters_of(p):
         imgs += ims; extra += ex
-    figs = "".join(figure(p, im) for im in imgs)
+    # every project shows its work in the same fixed panel on the right
+    if p.get("window"):  # a live web page, e.g. the thesis statement
+        w = p["window"]
+        inner = f'<iframe class="win" src="{e(w["url"])}" title="{e(w.get("label", p["title"]))}" data-w="{int(w.get("render_width", 1440))}"></iframe>'
+        barhtml = (f'<span>{e(w.get("label", ""))}</span><span class="sp"></span>'
+                   f'<button type="button" class="win-full">Enlarge</button><a href="{e(w["url"])}" target="_blank" rel="noopener">Open in new tab ↗</a>')
+    elif p.get("video"):  # a film
+        v = p["video"]
+        inner = (f'<video src="../../{e(p["_dir"])}/{e(v["file"])}" poster="../../{e(p["_dir"])}/{e(v.get("poster", ""))}" '
+                 f'controls playsinline preload="metadata" style="aspect-ratio:{v.get("width", 16)}/{v.get("height", 9)}"></video>')
+        barhtml = f'<span>{e(v.get("label", "Film"))}</span>'
+    else:  # images: one at a time, flipped through
+        figs = "".join(figure(p, im) for im in imgs)
+        n = len(imgs)
+        inner = f'<div class="viewer">{figs}</div>' + ('<button type="button" class="hit prev" aria-label="Previous image"></button><button type="button" class="hit next" aria-label="Next image"></button>' if n > 1 else "")
+        barhtml = (f'<span class="count">01 / {n:02d}</span><span class="cap-now"></span><span class="sp"></span>'
+                   + ('<button type="button" class="go prev">←</button><button type="button" class="go next">→</button>' if n > 1 else ""))
+    right = f'<div class="panel">{inner}</div><p class="panel-bar">{barhtml}</p>'
+    image_row = ""
     return head(f'{p["title"]} — {site["name"]}', p.get("summary", ""), "../../") + f"""<body class="split">
 <div id="stage">
 {bar("../../", "projects", f'<a class="here" href="./{IX}" aria-current="page">{e(p["title"])}</a>')}
@@ -226,12 +243,10 @@ def project_page(p):
     <h1 class="display sel">{e(p["title"])}</h1>
     <p class="line">{e(line)}</p>
     <div class="desc">{desc}</div>
-    <ul class="kv details">{rows}<li><span class="k">Image</span><span class="cap-now" aria-live="polite"></span></li></ul>
   </div>
-  <div class="stream">{extra}{figs}</div>
+  {right}
 </main>
 </div><div id="spacer"></div>
-<div class="lightbox" hidden><img alt=""><p></p></div>
 <script src="../../site.js"></script>
 </body>
 </html>
@@ -252,6 +267,10 @@ if PREVIEW:  # extra home variants to compare
     for v in "abc":
         write(f"preview-{v}.html", home(v))
 write("work/index.html", projects_index())
+import shutil
+for d in (ROOT / "work").glob("*/"):  # pages of hidden or renamed projects
+    if d.is_dir() and d.name not in {p["slug"] for p in flat}:
+        shutil.rmtree(d)
 for p in flat:
     write(f'work/{p["slug"]}/index.html', project_page(p))
 write("about/index.html", about_redirect())

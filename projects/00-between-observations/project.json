@@ -1,7 +1,6 @@
 {
-  "slug": "between-observations",
-  "title": "Between Observations",
-  "subtitle": "Columbia GSAPP Thesis",
+  "slug": "anatomy-of-elsewhere",
+  "title": "An Anatomy of Elsewhere",
   "context": "Thesis, Columbia GSAPP",
   "year": 2026,
   "term": "2026–present",
@@ -23,6 +22,11 @@
   "cover": "cover.jpg",
   "images": [],
   "overview": [
-    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-  ]
+    "Cascade traces how a world no one can visit is read and reread, from a camera’s signal to archives and public discourses, asking why knowledge of a place we cannot reach, passed down from one reading to the next, leans toward what is closest to us: life. Through an archival atlas of Galileo’s images of Europa, two machine-reading tests and a short film, the project finds that this leaning begins in the language around them, using models trained on public language as a stand-in for how that language reads the images, and finding that it reads them as alive."
+  ],
+  "window": {
+    "url": "https://yinuoliuarch.github.io/cascade-submission-/statement.html#b",
+    "render_width": 1280,
+    "label": "Thesis statement"
+  }
 }
