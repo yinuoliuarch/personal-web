@@ -51,6 +51,12 @@ def img_size(path):
 
 site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 
+# version tags so browsers fetch the new CSS/JS after each change instead of a cached copy
+import hashlib
+def ver(name):
+    return hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]
+V = {n: ver(n) for n in ("site.css", "site.js", "home.js")}
+
 def load(folder):
     p = json.loads((ROOT / "projects" / folder / "project.json").read_text(encoding="utf-8"))
     p["_dir"] = f"projects/{folder}"
@@ -75,7 +81,7 @@ def head(title, desc, up):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<link rel="stylesheet" href="{up}site.css">
+<link rel="stylesheet" href="{up}site.css?v={V['site.css']}">
 </head>
 """
 
@@ -119,8 +125,8 @@ def home(bg="a"):
   </div>
 </main>
 </div><div id="spacer"></div>
-<script src="site.js"></script>
-<script src="home.js"></script>
+<script src="site.js?v={V['site.js']}"></script>
+<script src="home.js?v={V['home.js']}"></script>
 </body>
 </html>
 """
@@ -145,7 +151,7 @@ def projects_index():
   <div class="panel master" aria-hidden="true">{"".join(pics)}</div>
 </main>
 </div><div id="spacer"></div>
-<script src="../site.js"></script>
+<script src="../site.js?v={V['site.js']}"></script>
 </body>
 </html>
 """
@@ -247,7 +253,7 @@ def project_page(p):
   {right}
 </main>
 </div><div id="spacer"></div>
-<script src="../../site.js"></script>
+<script src="../../site.js?v={V['site.js']}"></script>
 </body>
 </html>
 """
