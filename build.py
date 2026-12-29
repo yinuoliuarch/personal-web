@@ -228,9 +228,9 @@ def project_page(p):
     # an overview item is a paragraph, or {"title": ..., "text": ...} for a titled one
     desc = "".join(f'<span class="lbl">{e(x["title"])}</span><p>{e(x["text"])}</p>' if isinstance(x, dict) else f"<p>{e(x)}</p>"
                    for x in overview if x)
-    # "facts" are [label, value] rows at the foot of the column; "tagline" opens the text, a size larger
+    # "facts" are [label, value] rows at the foot of the column, the same three on every project: Role, Context, Date; "tagline" opens the text on its own line
     facts = "".join(f'<li><span class="k">{e(k)}</span><span>{e(v)}</span></li>' for k, v in p.get("facts") or [["Project", line]])
-    if p.get("tagline"): desc = f'<p class="tagline">{e(p["tagline"])}</p>' + desc
+    if p.get("tagline"): desc = f'<p>{e(p["tagline"])}</p>' + desc
     cover = {"file": p.get("cover", "cover.jpg"), "caption": cover_caption(p)}
     imgs, extra = [cover], ""
     for _, _, ims, ex in chapters_of(p):

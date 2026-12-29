@@ -151,7 +151,6 @@ html.clamped #stage { margin-inline: auto; }  /* still centred when the window i
 .proj .desc { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; margin-top: 30px; }
 .proj .desc::-webkit-scrollbar { display: none; }
 .proj .desc p { margin: 0 0 .9em; }
-.proj .desc .tagline { font: var(--lead); letter-spacing: -.01em; margin-bottom: 16px; }
 /* the text column ends level with the work on the right */
 .proj .left { bottom: calc(var(--bottom) + 32px); }
 .proj .facts { flex: none; margin-top: 24px; font: var(--ui); }
