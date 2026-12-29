@@ -1,12 +1,13 @@
 {
   "slug": "latent-cloud",
   "title": "Latent Cloud",
-  "context": "",
+  "context": "Individual course project, Columbia GSAPP",
   "year": 2026,
   "term": "2026",
-  "summary": "A short vertical film.",
+  "summary": "A short film following heat from a data center's servers out to sea.",
   "overview": [
-    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    "Short film made in Blender and After Effects, 2:30.",
+    "Latent Cloud is about two clouds that rarely get mentioned together, the one that stores our data and the one in the sky. It follows the heat from a data center's servers as it moves into the cooling water, through pipes and heat exchangers and out to sea, where the film ends on a cloud hanging over the water. It was inspired by Tung-Hui Hu's A Prehistory of the Cloud and Diller + Scofidio's Blur Building."
   ],
   "cover": "cover.jpg",
   "video": {

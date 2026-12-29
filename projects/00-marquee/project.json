@@ -1,29 +1,32 @@
 {
   "slug": "marquee",
   "title": "Marquee",
-  "subtitle": "Getting people to the events they save",
-  "context": "CS3 VALIDATE Accelerator",
+  "subtitle": "For the things you don't RSVP to",
+  "context": "Center for Smart Streetscapes (CS3), VALIDATE Accelerator",
   "year": 2026,
   "term": "2026–present",
   "location": "New York, NY",
   "instructors": [],
   "collaborators": [],
-  "role": "Product Team Leader (2-person team: product + data)",
+  "role": "Product and design lead (two-person team)",
   "tags": [
     "product",
     "customer discovery",
     "prototyping"
   ],
-  "summary": "A cultural discovery and planning prototype for NYC — connecting interest selection to event browsing, visit scheduling and calendar export.",
+  "summary": "Marquee helps New Yorkers get to small events nearby that they can just walk into.",
   "description": [
-    "Led customer discovery and competitive positioning research to define target users and MVP scope.",
-    "Built an interactive prototype connecting interest selection and event browsing to visit scheduling and calendar export, working in a two-person team across product, design, and data."
+    "Marquee helps New Yorkers get to small events nearby that they can just walk into."
   ],
   "category": "product",
   "category_label": "Product",
   "cover": "cover.jpg",
   "images": [],
   "overview": [
-    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    "Product and design lead, two-person team.",
+    "For the things you don't RSVP to.",
+    "Marquee helps New Yorkers get to small events nearby that they can just walk into: a Saturday concert in the park, a book talk, an open studio.",
+    "Go now, or save it for later. Marquee reminds you once, while you can still walk there in time.",
+    "In our interviews, hosts said turnout was hard to predict, even with RSVPs. So the next day, Marquee asks one question: did you make it? The answers show hosts what they can't see from the door: who meant to come, and what got in the way."
   ]
 }
