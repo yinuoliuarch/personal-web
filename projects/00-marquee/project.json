@@ -36,8 +36,8 @@
         "file": "demo/index.html"
       },
       {
-        "label": "Now",
-        "file": "demo/index.html#now"
+        "label": "Saved",
+        "file": "demo/index.html#saved"
       }
     ]
   }
