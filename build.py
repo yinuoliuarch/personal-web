@@ -95,12 +95,9 @@ def write(rel, text):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
 
-def bar(up, here=None):
-    """The same banner on every page, home included: the name, then every project; the open page is the blue box."""
-    me = ' class="me here" aria-current="page"' if here is None else ' class="me"'
-    items = "".join(f'<a href="{up}work/{e(p["slug"])}/{IX}"' + (' class="here" aria-current="page"' if p["slug"] == here else "") + f'>{e(p["title"])}</a>'
-                    for p in flat)
-    return f'<nav class="bar"><a{me} href="{up or "./"}{HOME_FILE}">{e(site["name"])}</a>{items}</nav>'
+def bar(up):
+    """Project pages only: one link back to the home page, where the project list is."""
+    return f'<nav class="bar"><a href="{up}{HOME_FILE}">← Back</a></nav>'
 
 # ---------- home: about + contact, one screen ----------
 CN_FONT = '<link rel="stylesheet" href="name-cn.css">'
@@ -123,7 +120,6 @@ def home(bg="a"):
     return head(site["title"], site["intro"], "").replace("</head>", (CN_FONT if show_cn else "") + "\n</head>") + f"""<body class="one" data-bg="{bg}">
 <div id="stage">
 <canvas id="bg" aria-hidden="true" data-words='{e(words)}'></canvas>
-{bar("")}
 <main class="screen home">
   <div class="left">
     <h1 class="name"><span class="en">{e(site["name"])}</span>{cn}</h1>
@@ -263,7 +259,7 @@ def project_page(p):
     image_row = ""
     return head(f'{p["title"]} — {site["name"]}', p.get("summary", ""), "../../") + f"""<body class="split">
 <div id="stage">
-{bar("../../", p["slug"])}
+{bar("../../")}
 <main class="screen proj">
   <div class="left">
     <h1 class="display sel">{e(p["title"])}</h1>
