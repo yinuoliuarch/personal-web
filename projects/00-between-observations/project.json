@@ -28,5 +28,19 @@
     "url": "https://yinuoliuarch.github.io/cascade-submission-/statement.html#b",
     "render_width": 1280,
     "label": "Thesis statement"
-  }
+  },
+  "facts": [
+    [
+      "Role",
+      "Individual thesis"
+    ],
+    [
+      "School",
+      "Columbia GSAPP"
+    ],
+    [
+      "Date",
+      "2026–present"
+    ]
+  ]
 }

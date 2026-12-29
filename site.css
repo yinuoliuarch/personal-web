@@ -135,14 +135,11 @@ html.clamped #stage { margin-inline: auto; }  /* still centred when the window i
 .panel iframe.win { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
 .panel:fullscreen { background: #fff; }
 
-/* a working prototype in phones, no grey box; the screen keeps the app's 402 x 874 proportion.
-   Two phones fill the panel's width exactly, so both edges of the page line up with the other projects. */
-.panel:has(.phones) { background: none; }
-.phones { position: absolute; inset: 0; display: flex; justify-content: space-between; }
+/* a working prototype in a phone; the screen keeps the app's 402 x 874 proportion */
+.panel.bare { background: none; }  /* phone or film: no grey box, centred */
+.phones { position: absolute; inset: 0; display: flex; justify-content: center; }
 .phone { height: 100%; aspect-ratio: 422 / 894; padding: 8px; background: #111; border-radius: 52px; }
 .phone iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 44px; background: #0b0b0b; }
-.panel:has(.phones) + .panel-bar { justify-content: space-between; }
-.panel-bar .under { width: 353px; text-align: center; text-transform: uppercase; letter-spacing: var(--track); }
 
 /* projects list: the panel shows the first project, then whichever name the pointer is on */
 .master { background: none; }  /* no box: the image starts level with the page title */
@@ -154,6 +151,14 @@ html.clamped #stage { margin-inline: auto; }  /* still centred when the window i
 .proj .desc { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; margin-top: 30px; }
 .proj .desc::-webkit-scrollbar { display: none; }
 .proj .desc p { margin: 0 0 .9em; }
+.proj .desc .tagline { font: var(--lead); letter-spacing: -.01em; margin-bottom: 16px; }
+/* the text column ends level with the work on the right */
+.proj .left { bottom: calc(var(--bottom) + 32px); }
+.proj .facts { flex: none; margin-top: 24px; font: var(--ui); }
+.proj .facts li { grid-template-columns: 84px 1fr; margin-bottom: 5px; }
+.proj .facts li:last-child { margin-bottom: 0; }
+.proj .facts span { line-height: 1.5; }
+.proj .facts .k { color: var(--mute); }
 .proj .desc .lbl { margin-bottom: 4px; }
 .proj .desc .lbl ~ .lbl { margin-top: 8px; }
 
@@ -181,17 +186,17 @@ html.clamped #stage { margin-inline: auto; }  /* still centred when the window i
   #bg { position: fixed; }
   .master { display: none; }
   .home .left { bottom: auto; padding-bottom: 48px; }
+  .proj .left { bottom: auto; }
   .home #projects { margin-top: 34px; }
   .showing #bg { opacity: 1; }
   .proj .desc { overflow: visible; }
   .panel { position: relative; top: auto; left: auto; right: auto; bottom: auto; margin: 32px 22px 0; height: 68vh; }
+  .panel.bare { margin-bottom: 64px; }
   .panel-bar { position: static; margin: 8px 22px 64px; }
   .viewer figure { padding: 14px; }
   .phones { justify-content: center; }
   .phone { height: auto; width: min(100%, 320px); align-self: flex-start; }
-  .phone + .phone, .panel-bar .under + .under { display: none; }
   .panel:has(.phones) { height: auto; min-height: 0; display: flex; }
   .phones { position: static; width: 100%; }
-  .panel:has(.phones) + .panel-bar { justify-content: center; }
   .embed .stage { height: 60vh; }
 }

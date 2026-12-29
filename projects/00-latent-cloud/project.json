@@ -6,7 +6,6 @@
   "term": "2026",
   "summary": "A short film following heat from a data center's servers out to sea.",
   "overview": [
-    "Short film made in Blender and After Effects, 2:30.",
     "Latent Cloud is about two clouds that rarely get mentioned together, the one that stores our data and the one in the sky. It follows the heat from a data center's servers as it moves into the cooling water, through pipes and heat exchangers and out to sea, where the film ends on a cloud hanging over the water. It was inspired by Tung-Hui Hu's A Prehistory of the Cloud and Diller + Scofidio's Blur Building."
   ],
   "cover": "cover.jpg",
@@ -16,5 +15,27 @@
     "width": 720,
     "height": 1440
   },
-  "images": []
+  "images": [],
+  "facts": [
+    [
+      "Role",
+      "Individual course project"
+    ],
+    [
+      "School",
+      "Columbia GSAPP"
+    ],
+    [
+      "Tools",
+      "Blender, After Effects"
+    ],
+    [
+      "Length",
+      "2:30"
+    ],
+    [
+      "Date",
+      "2026"
+    ]
+  ]
 }

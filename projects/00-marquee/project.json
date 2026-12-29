@@ -23,10 +23,7 @@
   "cover": "cover.jpg",
   "images": [],
   "overview": [
-    "Product and design lead, two-person team.",
-    "For the things you don't RSVP to.",
-    "Marquee helps New Yorkers get to small events nearby that they can just walk into: a Saturday concert in the park, a book talk, an open studio.",
-    "Go now, or save it for later. Marquee reminds you once, while you can still walk there in time.",
+    "Marquee helps New Yorkers get to small events nearby that they can just walk into: a Saturday concert in the park, a book talk, an open studio. Go now, or save it for later. Marquee reminds you once, while you can still walk there in time.",
     "In our interviews, hosts said turnout was hard to predict, even with RSVPs. So the next day, Marquee asks one question: did you make it? The answers show hosts what they can't see from the door: who meant to come, and what got in the way."
   ],
   "phone": {
@@ -34,11 +31,26 @@
       {
         "label": "Discover",
         "file": "demo/index.html"
-      },
-      {
-        "label": "Saved",
-        "file": "demo/index.html#saved"
       }
     ]
-  }
+  },
+  "tagline": "For the things you don't RSVP to.",
+  "facts": [
+    [
+      "Role",
+      "Product and design lead"
+    ],
+    [
+      "Team",
+      "Two people"
+    ],
+    [
+      "Program",
+      "Center for Smart Streetscapes (CS3), VALIDATE Accelerator"
+    ],
+    [
+      "Date",
+      "2026–present"
+    ]
+  ]
 }

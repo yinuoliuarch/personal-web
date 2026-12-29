@@ -228,6 +228,9 @@ def project_page(p):
     # an overview item is a paragraph, or {"title": ..., "text": ...} for a titled one
     desc = "".join(f'<span class="lbl">{e(x["title"])}</span><p>{e(x["text"])}</p>' if isinstance(x, dict) else f"<p>{e(x)}</p>"
                    for x in overview if x)
+    # "facts" are [label, value] rows at the foot of the column; "tagline" opens the text, a size larger
+    facts = "".join(f'<li><span class="k">{e(k)}</span><span>{e(v)}</span></li>' for k, v in p.get("facts") or [["Project", line]])
+    if p.get("tagline"): desc = f'<p class="tagline">{e(p["tagline"])}</p>' + desc
     cover = {"file": p.get("cover", "cover.jpg"), "caption": cover_caption(p)}
     imgs, extra = [cover], ""
     for _, _, ims, ex in chapters_of(p):
@@ -241,22 +244,21 @@ def project_page(p):
     elif p.get("phone"):  # a working app prototype, shown inside a phone
         ph = p["phone"]
         src = f'../../{p["_dir"]}/'
-        # one phone per screen: the first stands at the panel's left edge, the last at its right edge
         inner = '<div class="phones">' + "".join(
             f'<div class="phone"><iframe src="{e(src + s["file"])}" title="{e(s["label"])}"></iframe></div>' for s in ph["screens"]) + '</div>'
-        barhtml = "".join(f'<span class="under">{e(s["label"])}</span>' for s in ph["screens"])
+        barhtml = ""  # the phone stands alone, no caption
     elif p.get("video"):  # a film
         v = p["video"]
         inner = (f'<video src="../../{e(p["_dir"])}/{e(v["file"])}" poster="../../{e(p["_dir"])}/{e(v.get("poster", ""))}" '
                  f'controls playsinline preload="metadata" style="aspect-ratio:{v.get("width", 16)}/{v.get("height", 9)}"></video>')
-        barhtml = f'<span>{e(v.get("label", "Film"))}</span>'
+        barhtml = ""
     else:  # images: one at a time, flipped through
         figs = "".join(figure(p, im) for im in imgs)
         n = len(imgs)
         inner = f'<div class="viewer">{figs}</div>' + ('<button type="button" class="hit prev" aria-label="Previous image"></button><button type="button" class="hit next" aria-label="Next image"></button>' if n > 1 else "")
         barhtml = (f'<span class="count">01 / {n:02d}</span><span class="cap-now"></span><span class="sp"></span>'
                    + ('<button type="button" class="go prev">←</button><button type="button" class="go next">→</button>' if n > 1 else ""))
-    right = f'<div class="panel">{inner}</div><p class="panel-bar">{barhtml}</p>'
+    right = f'<div class="panel">{inner}</div><p class="panel-bar">{barhtml}</p>' if barhtml else f'<div class="panel bare">{inner}</div>'
     image_row = ""
     return head(f'{p["title"]} — {site["name"]}', p.get("summary", ""), "../../") + f"""<body class="split">
 <div id="stage">
@@ -264,8 +266,8 @@ def project_page(p):
 <main class="screen proj">
   <div class="left">
     <h1 class="display sel">{e(p["title"])}</h1>
-    <p class="line">{e(line)}</p>
     <div class="desc">{desc}</div>
+    <ul class="kv facts">{facts}</ul>
   </div>
   {right}
 </main>
