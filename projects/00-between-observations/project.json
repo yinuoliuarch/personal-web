@@ -1,6 +1,6 @@
 {
   "slug": "anatomy-of-elsewhere",
-  "title": "An Anatomy of Elsewhere",
+  "title": "Cascade: Anatomy of an Elsewhere",
   "context": "Thesis, Columbia GSAPP",
   "year": 2026,
   "term": "2026–present",
@@ -12,7 +12,7 @@
     "NASA/JPL Galileo",
     "data visualization"
   ],
-  "summary": "A browser-based research atlas tracing how spacecraft observations of Europa become scientific interpretations, sometimes decades later.",
+  "summary": "A thesis on how knowledge of Europa, a moon of Jupiter, leans toward life as it is passed from one reading to the next.",
   "description": [
     "Browser-based interactive research atlas connecting NASA/JPL Galileo trajectory reconstructions, archival images, and publication timelines — tracing how spacecraft observations of Europa become scientific interpretations, sometimes decades later.",
     "Source labels distinguish archival material, computational reconstructions, and later interpretations; camera controls and persistent captions keep navigation legible."
@@ -22,7 +22,9 @@
   "cover": "cover.jpg",
   "images": [],
   "overview": [
-    "Cascade traces how a world no one can visit is read and reread, from a camera’s signal to archives and public discourses, asking why knowledge of a place we cannot reach, passed down from one reading to the next, leans toward what is closest to us: life. Through an archival atlas of Galileo’s images of Europa, two machine-reading tests and a short film, the project finds that this leaning begins in the language around them, using models trained on public language as a stand-in for how that language reads the images, and finding that it reads them as alive."
+    "No one has ever been to Europa, a moon of Jupiter, so what we know about it has been passed along from the Galileo spacecraft's images to archives, scientific papers, headlines and fiction. Somewhere along the way, that knowledge begins to lean toward life.",
+    "Working from an online atlas of Galileo's images, I asked an AI model to describe each frame, and among the ice and fractures it would sometimes find tissue, cells or a leaf. The project stays with these moments, and wonders how much of what we see in a distant place is carried there by the language we already have.",
+    "The research includes a two-minute film and will continue as an installation in spring 2027."
   ],
   "window": {
     "url": "https://yinuoliuarch.github.io/cascade-submission-/statement.html#b",
