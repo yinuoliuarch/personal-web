@@ -63,7 +63,7 @@
      and the name */
   let walls = [];
   function measureWalls() {
-    walls = [...document.querySelectorAll('.home section, .home .name')].map(el => {
+    walls = [...document.querySelectorAll('.home section, .home .name, .bar a')].map(el => {
       const r = el.getBoundingClientRect();
       const [l, t] = toBoard(r.left, r.top), [rr, b] = toBoard(r.right, r.bottom);
       return { l: l - 10, r: rr + 10, t: t - 8, b: b + 8 };

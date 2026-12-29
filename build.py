@@ -95,12 +95,12 @@ def write(rel, text):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
 
-def bar(up, active, extra=""):
-    def item(href, label, key):
-        on = ' class="on" aria-current="page"' if key == active else ""
-        return f'<a href="{href}"{on}>{label}</a>'
-    return (f'<nav class="bar"><a class="me" href="{up}{HOME_FILE}">{e(site["name"])}</a>'
-            f'{extra}</nav>')
+def bar(up, here=None):
+    """The same banner on every page, home included: the name, then every project; the open page is the blue box."""
+    me = ' class="me here" aria-current="page"' if here is None else ' class="me"'
+    items = "".join(f'<a href="{up}work/{e(p["slug"])}/{IX}"' + (' class="here" aria-current="page"' if p["slug"] == here else "") + f'>{e(p["title"])}</a>'
+                    for p in flat)
+    return f'<nav class="bar"><a{me} href="{up or "./"}{HOME_FILE}">{e(site["name"])}</a>{items}</nav>'
 
 # ---------- home: about + contact, one screen ----------
 CN_FONT = '<link rel="stylesheet" href="name-cn.css">'
@@ -123,6 +123,7 @@ def home(bg="a"):
     return head(site["title"], site["intro"], "").replace("</head>", (CN_FONT if show_cn else "") + "\n</head>") + f"""<body class="one" data-bg="{bg}">
 <div id="stage">
 <canvas id="bg" aria-hidden="true" data-words='{e(words)}'></canvas>
+{bar("")}
 <main class="screen home">
   <div class="left">
     <h1 class="name"><span class="en">{e(site["name"])}</span>{cn}</h1>
@@ -150,7 +151,7 @@ def projects_index():
     blocks = [f'<ul class="list">{"".join(items)}</ul>']
     return head(f'Projects — {site["name"]}', site["intro"], "../") + f"""<body class="one">
 <div id="stage">
-{bar("../", "projects")}
+{bar("../")}
 <main class="screen index">
   <div class="left">
     <h1 class="display">Projects</h1>
@@ -228,7 +229,7 @@ def project_page(p):
     # an overview item is a paragraph, or {"title": ..., "text": ...} for a titled one
     desc = "".join(f'<span class="lbl">{e(x["title"])}</span><p>{e(x["text"])}</p>' if isinstance(x, dict) else f"<p>{e(x)}</p>"
                    for x in overview if x)
-    # "facts" are [label, value] rows at the foot of the column, the same three on every project: Role, Context, Date; "tagline" opens the text on its own line
+    # "facts" are [label, value] rows at the foot of the column, the same two on every project: Role, Date; "tagline" opens the text on its own line
     facts = "".join(f'<li><span class="k">{e(k)}</span><span>{e(v)}</span></li>' for k, v in p.get("facts") or [["Project", line]])
     if p.get("tagline"): desc = f'<p>{e(p["tagline"])}</p>' + desc
     cover = {"file": p.get("cover", "cover.jpg"), "caption": cover_caption(p)}
@@ -262,7 +263,7 @@ def project_page(p):
     image_row = ""
     return head(f'{p["title"]} — {site["name"]}', p.get("summary", ""), "../../") + f"""<body class="split">
 <div id="stage">
-{bar("../../", "projects", f'<a class="here" href="./{IX}" aria-current="page">{e(p["title"])}</a>')}
+{bar("../../", p["slug"])}
 <main class="screen proj">
   <div class="left">
     <h1 class="display sel">{e(p["title"])}</h1>

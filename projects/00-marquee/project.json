@@ -24,7 +24,8 @@
   "images": [],
   "overview": [
     "Marquee helps New Yorkers get to small events nearby that they can simply walk into, like a Saturday concert in the park, a book talk or an open studio. They can go right away or save something for later, and Marquee sends one reminder while there is still time to walk there.",
-    "In our interviews, hosts said turnout was hard to predict even when people had RSVP'd, so the day after an event Marquee asks the people who saved it whether they made it. Their answers give hosts a sense of how many meant to come and what got in the way, which is hard to see from the door."
+    "In our interviews, hosts said turnout was hard to predict even when people had RSVP'd, so the day after an event Marquee asks the people who saved it whether they made it. Their answers give hosts a sense of how many meant to come and what got in the way, which is hard to see from the door.",
+    "The project is developed by a team of two in the VALIDATE Accelerator at the Center for Smart Streetscapes (CS3)."
   ],
   "phone": {
     "screens": [
@@ -38,11 +39,7 @@
   "facts": [
     [
       "Role",
-      "Product and design lead, team of two"
-    ],
-    [
-      "Context",
-      "VALIDATE Accelerator, Center for Smart Streetscapes (CS3)"
+      "Product and design lead, CS3 VALIDATE"
     ],
     [
       "Date",
