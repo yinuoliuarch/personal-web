@@ -83,7 +83,7 @@ html.clamped #stage { margin-inline: auto; }  /* still centred when the window i
 .home p { max-width: 440px; }
 /* English and Chinese name side by side, same size and colour */
 .name { display: flex; align-items: baseline; gap: 18px; margin: 0; font: var(--display); white-space: nowrap; }
-.name .en { text-transform: uppercase; letter-spacing: -.01em; }
+.name .en { letter-spacing: -.02em; }
 .name .cn { font: 500 .9em/1 "Name CN", "Noto Serif SC", "Songti SC", serif; letter-spacing: .04em; }
 .kv { list-style: none; margin: 0; padding: 0; }
 .kv li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; margin-bottom: 4px; }
