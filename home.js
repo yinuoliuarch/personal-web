@@ -60,10 +60,10 @@
   }
 
   /* the About and Contact text are obstacles: things bounce off them instead of covering the words
-     and the English name (they may still drift across the big Chinese name) */
+     and the name */
   let walls = [];
   function measureWalls() {
-    walls = [...document.querySelectorAll('.home section, .home .name .en')].map(el => {
+    walls = [...document.querySelectorAll('.home section, .home .name')].map(el => {
       const r = el.getBoundingClientRect();
       const [l, t] = toBoard(r.left, r.top), [rr, b] = toBoard(r.right, r.bottom);
       return { l: l - 10, r: rr + 10, t: t - 8, b: b + 8 };

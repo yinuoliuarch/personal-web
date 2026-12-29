@@ -100,12 +100,10 @@ def bar(up, active, extra=""):
         on = ' class="on" aria-current="page"' if key == active else ""
         return f'<a href="{href}"{on}>{label}</a>'
     return (f'<nav class="bar"><a class="me" href="{up}{HOME_FILE}">{e(site["name"])}</a>'
-            f'{item(up + HOME_FILE, "About", "about")}{item(up + "work/" + IX, "Projects", "projects")}'
             f'{extra}</nav>')
 
 # ---------- home: about + contact, one screen ----------
-CN_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-           '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300&text=%E5%88%98%E4%B8%80%E8%AF%BA&display=swap" rel="stylesheet">')
+CN_FONT = '<link rel="stylesheet" href="name-cn.css">'
 
 def home(bg="a"):
     contact = "".join(
@@ -113,16 +111,26 @@ def home(bg="a"):
         f'{e(l.get("text") or l["href"].replace("mailto:", "").replace("https://", "").replace("www.", "").rstrip("/"))}</a></li>'
         for l in site["links"])
     words = json.dumps(site.get("bounce_words", []), ensure_ascii=False)
-    return head(site["title"], site["intro"], "").replace("</head>", CN_FONT + "\n</head>") + f"""<body class="one" data-bg="{bg}">
+    show_cn = site.get("show_name_cn")  # set to true in site.json to bring the Chinese name back
+    cn = f'<span class="cn" lang="zh">{e(site["name_cn"])}</span>' if show_cn else ""
+    # project names bottom left; pointing at one swaps the drifting words for its cover
+    names, pics = "", ""
+    for k, p in enumerate(flat):
+        src = f'{p["_dir"]}/{p.get("cover", "cover.jpg")}'
+        names += f'<li><a href="work/{e(p["slug"])}/{IX}" data-k="{k}">{e(p["title"])}</a></li>'
+        if (ROOT / src).exists():
+            pics += f'<img src="{e(src)}" alt="" data-k="{k}">'
+    return head(site["title"], site["intro"], "").replace("</head>", (CN_FONT if show_cn else "") + "\n</head>") + f"""<body class="one" data-bg="{bg}">
 <div id="stage">
 <canvas id="bg" aria-hidden="true" data-words='{e(words)}'></canvas>
-{bar("", "about")}
 <main class="screen home">
   <div class="left">
-    <h1 class="name"><span class="cn" lang="zh">{e(site["name_cn"])}</span><span class="en">{e(site["name"])}</span></h1>
+    <h1 class="name"><span class="en">{e(site["name"])}</span>{cn}</h1>
     <section id="about"><span class="lbl">About</span><p>{e(site["intro"])}</p></section>
     <section id="contact"><span class="lbl">Contact</span><ul class="kv">{contact}<li><span class="k">Based in</span><span>{e(site["location"])}</span></li></ul></section>
+    <section id="projects"><span class="lbl">Projects</span><ul class="list">{names}</ul></section>
   </div>
+  <div class="panel master" aria-hidden="true">{pics}</div>
 </main>
 </div><div id="spacer"></div>
 <script src="site.js?v={V['site.js']}"></script>
@@ -217,7 +225,9 @@ def project_page(p):
     if p.get("collaborators"): details.append(("With", ", ".join(p["collaborators"])))
     rows = ""  # location / role / instructors are kept in project.json but not shown
     overview = p.get("overview") or [p.get("summary", "")]
-    desc = "".join(f"<p>{e(x)}</p>" for x in overview if x)
+    # an overview item is a paragraph, or {"title": ..., "text": ...} for a titled one
+    desc = "".join(f'<span class="lbl">{e(x["title"])}</span><p>{e(x["text"])}</p>' if isinstance(x, dict) else f"<p>{e(x)}</p>"
+                   for x in overview if x)
     cover = {"file": p.get("cover", "cover.jpg"), "caption": cover_caption(p)}
     imgs, extra = [cover], ""
     for _, _, ims, ex in chapters_of(p):
@@ -228,6 +238,13 @@ def project_page(p):
         inner = f'<iframe class="win" src="{e(w["url"])}" title="{e(w.get("label", p["title"]))}" data-w="{int(w.get("render_width", 1440))}"></iframe>'
         barhtml = (f'<span>{e(w.get("label", ""))}</span><span class="sp"></span>'
                    f'<button type="button" class="win-full">Enlarge</button><a href="{e(w["url"])}" target="_blank" rel="noopener">Open in new tab ↗</a>')
+    elif p.get("phone"):  # a working app prototype, shown inside a phone
+        ph = p["phone"]
+        src = f'../../{p["_dir"]}/'
+        # one phone per screen: the first stands at the panel's left edge, the last at its right edge
+        inner = '<div class="phones">' + "".join(
+            f'<div class="phone"><iframe src="{e(src + s["file"])}" title="{e(s["label"])}"></iframe></div>' for s in ph["screens"]) + '</div>'
+        barhtml = "".join(f'<span class="under">{e(s["label"])}</span>' for s in ph["screens"])
     elif p.get("video"):  # a film
         v = p["video"]
         inner = (f'<video src="../../{e(p["_dir"])}/{e(v["file"])}" poster="../../{e(p["_dir"])}/{e(v.get("poster", ""))}" '
@@ -272,7 +289,7 @@ write(HOME_FILE, home(site.get("home_bg", "a")))
 if PREVIEW:  # extra home variants to compare
     for v in "abc":
         write(f"preview-{v}.html", home(v))
-write("work/index.html", projects_index())
+write("work/index.html", about_redirect())  # the project list now lives on the home page
 import shutil
 for d in (ROOT / "work").glob("*/"):  # pages of hidden or renamed projects
     if d.is_dir() and d.name not in {p["slug"] for p in flat}:

@@ -43,10 +43,10 @@ window.addEventListener('resize', fitBoard);
   const master = document.querySelector('.master');
   if (!master) return;
   const pics = [...master.querySelectorAll('img')];
-  if (pics[0]) pics[0].classList.add('on');  // the first project is shown until a name is pointed at
-  const rest = () => pics.forEach((im, n) => im.classList.toggle('on', n === 0));
+  // nothing is shown until a name is pointed at; meanwhile the drifting words step aside
+  const rest = () => { pics.forEach(im => im.classList.remove('on')); document.body.classList.remove('showing'); };
   document.querySelectorAll('.list a').forEach(a => {
-    const show = on => pics.forEach(im => im.classList.toggle('on', on && im.dataset.k === a.dataset.k));
+    const show = () => { pics.forEach(im => im.classList.toggle('on', im.dataset.k === a.dataset.k)); document.body.classList.add('showing'); };
     a.addEventListener('mouseenter', () => show(true));
     a.addEventListener('focus', () => show(true));
     a.addEventListener('mouseleave', rest);

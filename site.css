@@ -50,6 +50,7 @@ body { display: grid; place-items: center; }
 /* window too small: board keeps a minimum size and the window scrolls (set by site.js) */
 html.clamped, html.clamped body { overflow: auto; }
 html.clamped body { place-items: start; }
+html.clamped #stage { margin-inline: auto; }  /* still centred when the window is short but wide */
 #spacer { display: none; }
 
 /* ---------- interface (mono) ---------- */
@@ -85,10 +86,10 @@ html.clamped body { place-items: start; }
 /* home */
 #bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .home p { max-width: 440px; }
-.name { position: relative; margin: 0; font-weight: 400; }
-.name .cn { position: absolute; left: -6px; top: -58px; font: 300 128px/1 "Noto Serif SC", "Songti SC", "STSong", serif;
-  color: #e7e7e1; letter-spacing: .02em; white-space: nowrap; z-index: -1; user-select: none; }
-.name .en { position: relative; display: block; font: var(--display); letter-spacing: -.02em; }
+/* English and Chinese name side by side, same size and colour */
+.name { display: flex; align-items: baseline; gap: 18px; margin: 0; font: var(--display); white-space: nowrap; }
+.name .en { text-transform: uppercase; letter-spacing: -.01em; }
+.name .cn { font: 500 .9em/1 "Name CN", "Noto Serif SC", "Songti SC", serif; letter-spacing: .04em; }
 .kv { list-style: none; margin: 0; padding: 0; }
 .kv li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; margin-bottom: 4px; }
 .kv .k { font: var(--ui); }
@@ -97,8 +98,15 @@ html.clamped body { place-items: start; }
 
 /* projects page: one list; hovering a name turns it blue and shows its image on the right */
 .names { margin-top: 34px; }
+/* home: name level with the top of the image area, project names level with its bottom */
+.home .left { bottom: calc(var(--bottom) + 32px); }
+.home #projects { margin-top: auto; }
+.home .master { pointer-events: none; z-index: 1; }
+#bg { transition: opacity .25s; }
+.showing #bg { opacity: 0; }
+.home .list li:last-child { margin-bottom: 0; }
 .list { list-style: none; margin: 0; padding: 0; }
-.list li { font: 400 17px/1.75 var(--sans); }
+.list li { font: var(--body); margin-bottom: 4px; }  /* same size as About and Contact */
 .list a { text-decoration: none; }
 .list a:hover, .list a:focus, .list a.on { background: var(--b); color: var(--b-on); outline: none; }
 /* THE PANEL — one fixed viewer on the right of every project page (and the projects list).
@@ -127,8 +135,18 @@ html.clamped body { place-items: start; }
 .panel iframe.win { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
 .panel:fullscreen { background: #fff; }
 
+/* a working prototype in phones, no grey box; the screen keeps the app's 402 x 874 proportion.
+   Two phones fill the panel's width exactly, so both edges of the page line up with the other projects. */
+.panel:has(.phones) { background: none; }
+.phones { position: absolute; inset: 0; display: flex; justify-content: space-between; }
+.phone { height: 100%; aspect-ratio: 422 / 894; padding: 8px; background: #111; border-radius: 52px; }
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 44px; background: #0b0b0b; }
+.panel:has(.phones) + .panel-bar { justify-content: space-between; }
+.panel-bar .under { width: 353px; text-align: center; text-transform: uppercase; letter-spacing: var(--track); }
+
 /* projects list: the panel shows the first project, then whichever name the pointer is on */
-.master img { position: absolute; inset: 28px; width: calc(100% - 56px); height: calc(100% - 56px); object-fit: contain; opacity: 0; transition: opacity .25s; }
+.master { background: none; }  /* no box: the image starts level with the page title */
+.master img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
 .master img.on { opacity: 1; }
 
 /* project page: all text on the left — title, one line, description */
@@ -136,6 +154,8 @@ html.clamped body { place-items: start; }
 .proj .desc { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; margin-top: 30px; }
 .proj .desc::-webkit-scrollbar { display: none; }
 .proj .desc p { margin: 0 0 .9em; }
+.proj .desc .lbl { margin-bottom: 4px; }
+.proj .desc .lbl ~ .lbl { margin-top: 8px; }
 
 /* live map */
 .embed { width: 100%; }
@@ -152,17 +172,26 @@ html.clamped body { place-items: start; }
 @media (max-width: 900px), (orientation: portrait) and (max-width: 1100px) {
   :root { --display: 500 30px/1.1 var(--sans); --lead: 400 18px/1.42 var(--sans); --body: 400 15px/1.6 var(--sans); }
   html, body { overflow: auto; height: auto; }
-  body { display: block; }
+  body { display: block; place-items: normal; }
   #stage { position: static; zoom: 1; width: auto; height: auto; overflow: visible; }
   .bar { position: fixed; padding: 16px 22px 12px; background: var(--ground); flex-wrap: wrap; gap: 14px; }
   .bar a.me { margin-right: 0; }
   .left, .left.wide { position: relative; top: auto; bottom: auto; left: auto; width: auto; margin: 0 22px; padding-top: 96px; display: block; }
-  .name .cn { font-size: 84px; top: -36px; }
+  .name { gap: 13px; }
   #bg { position: fixed; }
   .master { display: none; }
+  .home .left { bottom: auto; padding-bottom: 48px; }
+  .home #projects { margin-top: 34px; }
+  .showing #bg { opacity: 1; }
   .proj .desc { overflow: visible; }
   .panel { position: relative; top: auto; left: auto; right: auto; bottom: auto; margin: 32px 22px 0; height: 68vh; }
   .panel-bar { position: static; margin: 8px 22px 64px; }
   .viewer figure { padding: 14px; }
+  .phones { justify-content: center; }
+  .phone { height: auto; width: min(100%, 320px); align-self: flex-start; }
+  .phone + .phone, .panel-bar .under + .under { display: none; }
+  .panel:has(.phones) { height: auto; min-height: 0; display: flex; }
+  .phones { position: static; width: 100%; }
+  .panel:has(.phones) + .panel-bar { justify-content: center; }
   .embed .stage { height: 60vh; }
 }
