@@ -226,7 +226,9 @@ def project_page(p):
     desc = "".join(f'<span class="lbl">{e(x["title"])}</span><p>{e(x["text"])}</p>' if isinstance(x, dict) else f"<p>{e(x)}</p>"
                    for x in overview if x)
     # "facts" are [label, value] rows at the foot of the column, the same two on every project: Role, Date; "tagline" opens the text on its own line
-    facts = "".join(f'<li><span class="k">{e(k)}</span><span>{e(v)}</span></li>' for k, v in p.get("facts") or [["Project", line]])
+    # a fact can carry a third item, a web address, and its value becomes a link
+    facts = "".join(f'<li><span class="k">{e(k)}</span><span>' + (f'<a href="{e(u[0])}" target="_blank" rel="noopener">{e(v)} ↗</a>' if u else e(v)) + '</span></li>'
+                    for k, v, *u in p.get("facts") or [["Project", line]])
     if p.get("tagline"): desc = f'<p>{e(p["tagline"])}</p>' + desc
     cover = {"file": p.get("cover", "cover.jpg"), "caption": cover_caption(p)}
     imgs, extra = [cover], ""
