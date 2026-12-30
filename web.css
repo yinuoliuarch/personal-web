@@ -83,8 +83,9 @@ html:has(.home) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 .same > h1 { align-self: end; }
 .ghost { visibility: hidden; pointer-events: none; }
 .hero h1, .h1 { font: 400 var(--t6)/1.06 var(--sans); letter-spacing: -.035em; }
-.role { display: inline-flex; align-items: center; gap: .28em; font-weight: 400; letter-spacing: inherit; color: var(--b); text-align: left; }
+.role { display: inline-flex; align-items: center; min-height: 1.06em; vertical-align: bottom; gap: .28em; font-weight: 400; letter-spacing: inherit; color: var(--b); text-align: left; }
 .role i { display: inline-block; font-style: normal; }
+.role small, .role .sm { font-size: .82em; letter-spacing: -.02em; }
 .role svg { width: .5em; height: .5em; flex: none; transition: rotate .35s; }
 .role:hover svg { rotate: 180deg; }
 .intro { max-width: 640px; margin-top: 24px; font-size: var(--t3); line-height: 1.45; }

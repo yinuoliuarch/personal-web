@@ -7,7 +7,8 @@
 site.json
   "latest"   the project folders shown on the home page, in order
   "sections" the groups on the All work page: title and list of project folders
-  "roles"    the words the visitor can switch between at the top of the home page: label and intro.
+  "roles"    the words the visitor can switch between at the top of the home page: label and intro
+             ("small" is a word of the label set a little smaller, for capitals).
              The first is the default; yinuoliu.com/?as=<key> opens the site on another.
 project.json
   "blurb"    one line in the home page list
@@ -146,7 +147,7 @@ def home():
     slides = "".join(f'<section class="slide" id="{e(P[f]["slug"])}">{words(P[f], "", True)}{staged(P[f], "", True)}</section>\n' for f in site["latest"])
     swap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>'
     # invisible copies of every role's words, so the text keeps one height and the frog one size whichever is showing
-    ghosts = "".join(f'<div class="h1 ghost" aria-hidden="true">{e(site["name"])} is {e(r["article"])}<br><span class="role"><span>{e(r["label"])}</span>{swap}</span></div>' for r in R.values())
+    ghosts = "".join(f'<div class="h1 ghost" aria-hidden="true">{e(site["name"])} is {e(r["article"])}<br><span class="role"><span>{e(r["label"]).replace(r.get("small") or chr(0), "<small>" + r.get("small", "") + "</small>")}</span>{swap}</span></div>' for r in R.values())
     lines = "".join(f'<p class="intro ghost" aria-hidden="true">{e(r["intro"])}</p>' for r in R.values())
     body = f"""<main>
 <section class="hero">

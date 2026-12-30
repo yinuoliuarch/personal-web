@@ -97,22 +97,23 @@
     "product": {
       "article": "a",
       "label": "product designer",
-      "intro": "I like to start by talking to people, then build a working prototype early so I can see what's wrong with it."
+      "intro": "I go to a lot of concerts and theater, so I'm drawn to apps that help people get out the door. I came to product design from architecture, and work in Figma and Claude Code."
     },
     "computation": {
       "article": "a",
       "label": "computational designer",
-      "intro": "I write code to draw, sort and model things that would take too long by hand. I'm studying computational design at Columbia."
+      "intro": "I'm curious about maps, data and the odd things machine learning sees in pictures. I'm studying computational design at Columbia, mostly in Python, JavaScript and Grasshopper."
     },
     "3d": {
       "article": "a",
       "label": "3D artist",
-      "intro": "I model, light and animate in Blender, usually to show something that would be hard to photograph. I first learned 3D for architecture."
+      "intro": "I like light, atmosphere and slow movement. I picked up 3D in architecture school and now work mostly in Blender and After Effects, with some Houdini and Unreal Engine.",
+      "small": "3D"
     },
     "architecture": {
       "article": "an",
       "label": "architectural designer",
-      "intro": "I studied architecture at Cooper Union and worked in New York offices. I still help students with Rhino and Grasshopper at Columbia and Barnard."
+      "intro": "Streets and small public spaces interest me most. I studied at Cooper Union, worked in offices in New York and Shenzhen, and use Rhino, Grasshopper and Enscape."
     }
   },
   "latest": [

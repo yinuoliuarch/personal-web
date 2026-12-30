@@ -52,10 +52,12 @@ if (data) {
   let role;
   /* only one label is on the page at any time: the old one leaves letter by letter, then the new one comes in */
   const word = btn.querySelector('span'), art = document.querySelector('.art'), intro = document.querySelector('.intro:not(.ghost)'), arrow = btn.querySelector('svg');
-  const letters = t => { const s = document.createDocumentFragment(); t.split(' ').forEach((w, i) => { if (i) s.append(' '); const b = document.createElement('i'); [...w].forEach(c => { const l = document.createElement('i'); l.textContent = c; b.append(l); }); s.append(b); }); return s; };
+  const small = keys.map(k => R[k].small).filter(Boolean);
+  const letters = t => { const s = document.createDocumentFragment(); t.split(' ').forEach((w, i) => { if (i) s.append(' '); const b = document.createElement('i'); if (small.includes(w)) b.className = 'sm'; [...w].forEach(c => { const l = document.createElement('i'); l.textContent = c; b.append(l); }); s.append(b); }); return s; };
   const play = (t, frames, duration, easing) => { word.replaceChildren(letters(t)); const ls = $$('i i', word); return Promise.all(ls.map((l, i) => l.animate(frames, { duration, delay: 110 * i / ls.length, easing, fill: 'both' }).finished)); };
   let showing = '', turn = 0;
-  const put = k => { showing = R[k].label; word.textContent = showing; art.textContent = R[k].article; intro.textContent = R[k].intro; };
+  const plain = () => word.replaceChildren(...showing.split(/( )/).map(w => { if (!small.includes(w)) return w; const s = document.createElement('small'); s.textContent = w; return s; }));
+  const put = k => { showing = R[k].label; plain(); art.textContent = R[k].article; intro.textContent = R[k].intro; };
   const set = async (k, move) => {
     const me = ++turn, next = R[keys[(keys.indexOf(k) + 1) % keys.length]]; role = k;
     btn.setAttribute('aria-label', `${R[k].label}. Switch to ${next.label}`);
@@ -69,7 +71,7 @@ if (data) {
       arrow.animate([{ translate: `${x - arrow.getBoundingClientRect().left}px 0` }, { translate: '0 0' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
       intro.getAnimations().forEach(a => a.cancel()); intro.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
       await play(showing, [{ translate: '0 45%', opacity: 0 }, { translate: '0 0', opacity: 1 }], 260, 'cubic-bezier(.1,.6,.2,1)');
-      if (me === turn) word.textContent = showing;
+      if (me === turn) plain();
     } catch (e) { /* another click took over */ }
   };
   const asked = new URLSearchParams(location.search).get('as');
