@@ -97,23 +97,23 @@
     "product": {
       "article": "a",
       "label": "product designer",
-      "intro": "I go to a lot of concerts and theater, so I'm drawn to apps that help people get out the door. I came to product design from architecture, and work in Figma and Claude Code."
+      "intro": "I design apps and interactive tools in Figma and Claude Code, from user research to prototype. In 2026 I developed an app with a teammate in the VALIDATE accelerator at the Center for Smart Streetscapes."
     },
     "computation": {
       "article": "a",
       "label": "computational designer",
-      "intro": "I'm curious about maps, data and the odd things machine learning sees in pictures. I'm studying computational design at Columbia, mostly in Python, JavaScript and Grasshopper."
+      "intro": "I make data visualizations and interactive tools with Python, JavaScript and Grasshopper. I'm studying computational design at Columbia, where I'm also a teaching assistant in the Digital Architecture Lab."
     },
     "3d": {
       "article": "a",
       "label": "3D artist",
-      "intro": "I like light, atmosphere and slow movement. I picked up 3D in architecture school and now work mostly in Blender and After Effects, with some Houdini and Unreal Engine.",
+      "intro": "I make 3D models, renderings and animation in Blender, After Effects and Houdini. I built models for client reviews at an architecture office, and now teach modeling and rendering workshops at Columbia and Barnard.",
       "small": "3D"
     },
     "architecture": {
       "article": "an",
       "label": "architectural designer",
-      "intro": "Streets and small public spaces interest me most. I studied at Cooper Union, worked in offices in New York and Shenzhen, and use Rhino, Grasshopper and Enscape."
+      "intro": "I design buildings and public spaces, mostly in Rhino and Grasshopper. I studied at Cooper Union and worked at Alexander Gorlin Architects and Bone / Levine in New York, and at Capol in Shenzhen."
     }
   },
   "latest": [
