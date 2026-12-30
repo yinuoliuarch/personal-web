@@ -2,7 +2,6 @@
   "name": "Yinuo Liu",
   "name_cn": "刘一诺",
   "title": "Yinuo Liu",
-  "intro": "Computational designer trained in architecture, finishing an M.S. in Computational Design Practices at Columbia GSAPP in May 2027 after a B.Arch at The Cooper Union. I lead product development, build interactive prototypes and teach digital design tools, and I'm interested in spatial technology, from maps and city data to creative tools and games that change how people experience a place. I'm looking for product and design roles starting in summer 2027.",
   "location": "New York, NY",
   "email": "yinuo.liu.work@gmail.com",
   "links": [
@@ -17,49 +16,6 @@
     {
       "label": "GitHub",
       "href": "https://github.com/yinuoliuarch"
-    }
-  ],
-  "groups": [
-    {
-      "label": "Product & Data",
-      "projects": [
-        "00-marquee",
-        "subway-time-map"
-      ]
-    },
-    {
-      "label": "Computation & AI",
-      "projects": [
-        "00-tiny-greens",
-        "00-between-observations",
-        "00-latent-cloud",
-        "02-diffuse-blocks"
-      ]
-    },
-    {
-      "label": "Architecture",
-      "projects": [
-        "01-living-street",
-        "03-microscopic-infrastructures",
-        "04-young-israel-of-scarsdale"
-      ]
-    },
-    {
-      "label": "Research & Analysis",
-      "projects": [
-        "07-robin-hood-gardens",
-        "08-city-of-artists",
-        "09-space-block-kamishinjo",
-        "11-ikea-carbon-form"
-      ]
-    },
-    {
-      "label": "Making & Drawing",
-      "projects": [
-        "05-inflatable-chair",
-        "06-jau-bus-terminal-column",
-        "12-freehand-drawing"
-      ]
     }
   ],
   "education": [
@@ -135,28 +91,48 @@
       "list": "English, Mandarin Chinese"
     }
   ],
-  "bounce_words": [
-    "Rhino",
-    "Grasshopper",
-    "Python",
-    "Blender",
-    "Unity",
-    "GIS",
-    "Europa",
-    "MTA GTFS",
-    "Stable Diffusion",
-    "Ladybug",
-    "Product",
-    "Prototype",
-    "Data viz",
-    "Flushing",
-    "Sunlight",
-    "Concrete"
-  ],
-  "home_bg": "c",
-  "show": [
+  "open_to": "Open to product design and UX roles from summer 2027",
+  "about": "Trained in architecture, now designing interfaces. I build my own working prototypes with Claude Code and teach digital design tools at Columbia and Barnard.",
+  "roles": {
+    "product": {
+      "article": "a",
+      "label": "product designer",
+      "intro": "I'm designing Marquee, an app for small neighborhood events you can walk into. It started with my own habit of buying concert and Broadway tickets across too many apps."
+    },
+    "computation": {
+      "article": "a",
+      "label": "computational designer",
+      "intro": "I make things with code, like an atlas of 547 photos of one moon and an installation that reads wooden blocks through a webcam. I'm studying computational design at Columbia."
+    },
+    "architecture": {
+      "article": "an",
+      "label": "architectural designer",
+      "intro": "I studied architecture at Cooper Union and worked in New York offices before I started designing interfaces. I still help students with Rhino and Grasshopper at Columbia and Barnard."
+    }
+  },
+  "latest": [
     "00-marquee",
-    "00-between-observations",
-    "00-latent-cloud"
+    "00-between-observations"
+  ],
+  "sections": [
+    {
+      "title": "Product design",
+      "projects": [
+        "00-marquee"
+      ]
+    },
+    {
+      "title": "Maps and data",
+      "projects": [
+        "00-between-observations"
+      ]
+    },
+    {
+      "title": "Film and installation",
+      "projects": [
+        "00-latent-cloud",
+        "02-diffuse-blocks"
+      ]
+    }
   ]
 }

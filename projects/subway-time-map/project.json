@@ -26,6 +26,40 @@
   "cover": "cover.jpg",
   "images": [],
   "overview": [
-    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    "A map of the New York City subway drawn in travel time instead of distance."
+  ],
+  "blurb": "The subway map drawn in minutes instead of miles",
+  "tag": "Interactive",
+  "facts": [
+    [
+      "Year",
+      "2026"
+    ],
+    [
+      "Data",
+      "MTA GTFS weekday schedule, MTA Customer Journey-Focused Metrics"
+    ]
+  ],
+  "stage": {
+    "type": "live",
+    "src": "index.html",
+    "hint": "Click to use the map"
+  },
+  "go": "How it works",
+  "case": [
+    {
+      "title": "Reading the map",
+      "text": [
+        "From any origin station, each branch traces the fastest route to the end of a subway line, turning only at transfers. Rings mark every five minutes.",
+        "Pick an origin, search a destination, drag to pan and scroll to zoom."
+      ]
+    },
+    {
+      "title": "Where the minutes come from",
+      "text": [
+        "Times come from the MTA GTFS weekday schedule: running time between stations, waiting time at half the scheduled headway, and minimum transfer times.",
+        "Yellow adds the time the schedule leaves out. The thick segment is the average extra platform and train time from MTA's Customer Journey-Focused Metrics. The thin one is a simulated bad day at the 90th percentile."
+      ]
+    }
   ]
 }

@@ -12,7 +12,7 @@
     "NASA/JPL Galileo",
     "data visualization"
   ],
-  "summary": "A thesis on how knowledge of Europa, a moon of Jupiter, leans toward life as it is passed from one reading to the next.",
+  "summary": "An interactive atlas that lets people rearrange 547 images of Europa by time, flyby, map and region.",
   "description": [
     "Browser-based interactive research atlas connecting NASA/JPL Galileo trajectory reconstructions, archival images, and publication timelines — tracing how spacecraft observations of Europa become scientific interpretations, sometimes decades later.",
     "Source labels distinguish archival material, computational reconstructions, and later interpretations; camera controls and persistent captions keep navigation legible."
@@ -22,23 +22,103 @@
   "cover": "cover.jpg",
   "images": [],
   "overview": [
-    "No one has ever been to Europa, a moon of Jupiter, so what we know about it has been passed along from the Galileo spacecraft's images to archives, scientific papers, headlines and fiction. Somewhere along the way, that knowledge begins to lean toward life.",
-    "Working from an online atlas of Galileo's images, I asked an AI model to describe each frame, and among the ice and fractures it would sometimes find tissue, cells or a leaf. The project stays with these moments, and wonders how much of what we see in a distant place is carried there by the language we already have.",
-    "The research includes a two-minute film and will continue as an installation in spring 2027."
+    "An interactive atlas of 547 images of Europa, a moon of Jupiter. People can rearrange every frame by time, flyby, map and region, and see how two AI models read the same pictures.",
+    "NASA's Galileo spacecraft sent these frames back between 1996 and 2002. NASA's press releases used fifty of them, and for most people those fifty are Europa."
   ],
-  "window": {
-    "url": "https://yinuoliuarch.github.io/cascade-submission-/statement.html#b",
-    "render_width": 1280,
-    "label": "Thesis statement"
-  },
   "facts": [
+    [
+      "Years",
+      "2026–present"
+    ],
     [
       "Role",
       "Individual thesis, Columbia GSAPP"
     ],
     [
-      "Date",
-      "2026–present"
+      "Built with",
+      "Python, JavaScript, CLIP, Qwen2.5-VL"
+    ],
+    [
+      "Atlas",
+      "Open the live atlas",
+      "https://yinuoliuarch.github.io/cascade-submission-/atlas/"
+    ],
+    [
+      "Thesis",
+      "Read the statement",
+      "https://yinuoliuarch.github.io/cascade-submission-/statement.html"
     ]
-  ]
+  ],
+  "blurb": "An atlas for browsing 547 spacecraft images of one moon",
+  "case": [
+    {
+      "title": "Every view keeps all 547 frames",
+      "text": [
+        "The atlas opens with every frame on screen in the order it was taken. Changing the view moves the same frames into a new arrangement, so nobody has to guess what a filter has left out.",
+        "Clicking a group's name keeps that group lit in every other view. Here it is one flyby, E17, first among the other flybys and then on the map, where it turns out to cover the south and a narrow strip to the east."
+      ],
+      "figure": "images/follow.webp",
+      "caption": "The E17 flyby, 98 frames, followed from the flyby view to the map."
+    },
+    {
+      "title": "Frames without a place stay in view",
+      "text": [
+        "On the map, each frame sits near the longitude and latitude it shows, over contour lines drawn from the USGS map of Europa. The gaps are places with no frames in this set.",
+        "Some frames show the whole moon or mostly sky, so they have no single position. They line up below the map instead of disappearing."
+      ],
+      "figure": "images/map.webp",
+      "caption": "The map view, with unplaced frames in the rows underneath."
+    },
+    {
+      "title": "Color appears when a model speaks",
+      "text": [
+        "The photographs are gray, and so is most of the interface. Green marks what a model said about a frame.",
+        "I asked a general model, Qwen2.5-VL, to describe every frame without telling it what the frame was. In 144 of 547 it described something living, such as tissue, cells or a leaf. Sorting by the answer puts those on the left and the ones it read as a planet or moon on the right."
+      ],
+      "figure": "images/description.webp",
+      "caption": "All frames sorted by the model's description."
+    },
+    {
+      "title": "One frame can change its reading",
+      "text": [
+        "A second model, CLIP, compares a frame with twenty phrases taken from historical, scientific, press and fictional writing about Europa. The view enlarges the frame in steps, and the phrases beside it light up as the match changes.",
+        "Showing the picture and the phrases together lets a person see the reading shift as the sense of scale is lost."
+      ],
+      "figure": "images/enlargement.webp",
+      "caption": "Step 3 of 7 in the enlargement view. The strongest phrase is in black."
+    },
+    {
+      "title": "What comes next",
+      "text": [
+        "The research also includes a two-minute film, and it will continue as an installation in spring 2027."
+      ]
+    }
+  ],
+  "tag": "Interactive",
+  "go": "Read the case study",
+  "stage": {
+    "type": "views",
+    "items": [
+      [
+        "images/atlas-time.webp",
+        "By time"
+      ],
+      [
+        "images/atlas-flyby.webp",
+        "By flyby"
+      ],
+      [
+        "images/atlas-map.webp",
+        "On the map"
+      ],
+      [
+        "images/atlas-regions.webp",
+        "By named region"
+      ],
+      [
+        "images/atlas-description.webp",
+        "By what a model described"
+      ]
+    ]
+  }
 }

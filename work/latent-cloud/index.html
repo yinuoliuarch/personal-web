@@ -7,20 +7,24 @@
 <meta name="description" content="A short film following heat from a data center&#x27;s servers out to sea.">
 <meta property="og:title" content="Latent Cloud — Yinuo Liu">
 <meta property="og:description" content="A short film following heat from a data center&#x27;s servers out to sea.">
-<link rel="stylesheet" href="../../site.css?v=80e0cd42">
+<link rel="stylesheet" href="../../web.css?v=326e5d80">
+<script>(()=>{const slug=u=>(new URL(u).pathname.match(/work\/([^/]+)\/(index\.html)?$/)||[])[1],
+mark=(s,self)=>{document.querySelectorAll('[data-work]').forEach(x=>{const on=x.dataset.work===s&&!(self&&x.dataset.self!==undefined);
+x.style.viewTransitionName=on?(x.dataset.part||'work'):'none'})};
+addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){const to=slug(e.activation.entry.url),me=slug(location.href);mark(to||me)}});
+addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.href),from=window.navigation&&navigation.activation&&navigation.activation.from;
+mark(me||(from?slug(from.url):''));e.viewTransition.finished.finally(()=>mark(null))}})})()</script>
 </head>
-<body class="split">
-<div id="stage">
-<nav class="bar"><a href="../../index.html">← Back</a></nav>
-<main class="screen proj">
-  <div class="left">
-    <h1 class="display sel">Latent Cloud</h1>
-    <div class="desc"><p>Latent Cloud is a short film, made in Blender and After Effects, about two clouds that rarely get mentioned together, the one that stores our data and the one in the sky. It follows the heat from a data center&#x27;s servers as it moves into the cooling water, through pipes and heat exchangers and out to sea, where the film ends on a cloud hanging over the water. It was inspired by Tung-Hui Hu&#x27;s A Prehistory of the Cloud and Diller + Scofidio&#x27;s Blur Building.</p></div>
-    <ul class="kv facts"><li><span class="k">Role</span><span>Individual coursework, Columbia GSAPP</span></li><li><span class="k">Date</span><span>2026</span></li></ul>
-  </div>
-  <div class="panel bare"><video src="../../projects/00-latent-cloud/latent-cloud.mp4" poster="../../projects/00-latent-cloud/poster.jpg" controls playsinline preload="metadata" style="aspect-ratio:720/1440"></video></div>
+<body>
+<header class="bar"><a href="../../">Yinuo Liu</a>
+<nav><a href="../../work/">All work</a><a href="../../about/">About</a></nav><span></span>
+<a href="mailto:yinuo.liu.work@gmail.com">Contact</a></header>
+<main>
+<section class="slide" id="top"><div class="txt"><h1 data-work="latent-cloud" data-part="title">Latent Cloud</h1><p>A short film about two clouds that rarely get mentioned together, the one that stores our data and the one in the sky.</p><ul class="facts"><li><span>Year</span><span>2026</span></li><li><span>Role</span><span>Individual coursework, Columbia GSAPP</span></li><li><span>Made with</span><span>Blender, After Effects</span></li><li><span>Length</span><span>2:30</span></li></ul></div><div data-work="latent-cloud" class="stage"><video class="fill" data-loop muted loop playsinline preload="metadata" poster="../../projects/00-latent-cloud/cloud.jpg" src="../../projects/00-latent-cloud/cloud.mp4" aria-label="Latent Cloud, three silent excerpts"></video></div></section>
+<div class="story"><nav class="index" aria-label="Sections"></nav>
+<article><section class="part" id="s0"><h2>Watch the film</h2><p>It follows the heat from a data center&#x27;s servers as it moves into the cooling water, through pipes and heat exchangers and out to sea, where the film ends on a cloud hanging over the water.</p><p>It was inspired by Tung-Hui Hu&#x27;s A Prehistory of the Cloud and Diller + Scofidio&#x27;s Blur Building.</p><figure><video class="film" src="../../projects/00-latent-cloud/latent-cloud.mp4" poster="../../projects/00-latent-cloud/poster.jpg" controls playsinline preload="metadata"></video></figure></section>
+<nav class="next" aria-label="More projects"><a href="../diffuse-blocks/"><span class="thumb" data-work="diffuse-blocks"><img src="../../projects/02-diffuse-blocks/cover.jpg" alt="" width="1600" height="1000" loading=lazy></span><b>Diffuse Blocks</b><br><span class="mute">Wooden blocks and a webcam that turn into buildings</span></a><a href="../marquee/"><span class="thumb" data-work="marquee"><img src="../../projects/00-marquee/cover.jpg" alt="" width="1620" height="1080" loading=lazy></span><b>Marquee</b><br><span class="mute">An app for neighborhood events you can walk into</span></a></nav></article></div>
 </main>
-</div><div id="spacer"></div>
-<script src="../../site.js?v=a9278d04"></script>
+<script src="../../web.js?v=d1c54f23"></script>
 </body>
 </html>

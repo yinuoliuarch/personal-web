@@ -1,77 +1,78 @@
 #!/usr/bin/env python3
-"""Build the portfolio from site.json and projects/*/project.json.
+"""Build the portfolio from site.json and projects/*/project.json. Standard library only.
 
-    python3 build.py            -> index.html (about + contact), work/index.html (project names),
-                                   work/<slug>/index.html (one per project)
-    python3 build.py --preview  -> same, but the home page goes to preview.html
-                                   (so the live index.html is not touched)
+    python3 build.py            -> index.html, work/ (all work), about/, work/<slug>/
+    python3 build.py --local    -> the same, with links that also work when files are opened directly
 
-A project page is laid out in lettered sections, like the thesis statement:
-  a  Brief            <- "summary"
-  b, c, ...           <- "chapters": [{"title": ..., "text": [...], "images": ["images/x.jpg", ...]}]
-If a project has no "chapters" yet, its "description" becomes one section and its
-images are grouped by kind (drawings, models, ...). An image file that is missing
-shows as an empty frame, so you can delete images and decide later.
-
-Edit the JSON files, then run this again. Standard library only.
+site.json
+  "latest"   the project folders shown on the home page, in order
+  "sections" the groups on the All work page: title and list of project folders
+  "roles"    the words the visitor can switch between at the top of the home page: label and intro.
+             The first is the default; yinuoliu.com/?as=<key> opens the site on another.
+project.json
+  "blurb"    one line in the home page list
+  "tag"      what kind of work it is, on the All work page
+  "overview" the text beside the work              "facts"  [label, value, optional link] rows
+  "stage"    the work on the first screen:
+             {"type": "phones", "items": ["a.webp", {"live": "demo/index.html"}, "b.webp"]}
+             {"type": "live", "src": "index.html"}, {"type": "views", "items": [[file, caption], ...]},
+             {"type": "loop", "src": "loop.mp4", "poster": "loop.jpg"} or {"type": "image", "src": "cover.jpg"}
+  "case"     sections of the story: title, text[], and any of figure + caption, quote + quote_by, table,
+             phones [{"live": ... or "image": ..., "label": ...}]
+  Without "case", the story is the project's description, sections and images with their captions and credits.
 """
-import json, sys, html
+import hashlib, html, json, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PREVIEW = "--preview" in sys.argv
-HOME_FILE = "preview.html" if PREVIEW else "index.html"
-IX = "index.html" if PREVIEW else ""  # local files need explicit index.html; the live site uses clean URLs
-LETTERS = "abcdefghijklmnopqrstuvwxyz"
-KIND_TITLES = [("photo", "Photographs"), ("drawing", "Drawings"), ("map", "Maps"), ("diagram", "Diagrams"),
-               ("collage", "Collages"), ("render", "Renderings"), ("model", "Models"), ("grid", "Studies")]
+IX = "index.html" if "--local" in sys.argv else ""  # the live site uses clean URLs
 
-def e(s):
-    return html.escape(str(s or ""), quote=True)
-
-def img_size(path):
-    """Width/height from a JPEG or PNG header, without Pillow."""
-    try:
-        with open(path, "rb") as f:
-            head = f.read(26)
-            if head[:8] == b"\x89PNG\r\n\x1a\n":
-                return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
-            f.seek(2)
-            while True:
-                marker = f.read(2)
-                if len(marker) < 2 or marker[0] != 0xFF:
-                    return None
-                if marker[1] in (0xC0, 0xC1, 0xC2):
-                    f.read(3)
-                    h = int.from_bytes(f.read(2), "big"); w = int.from_bytes(f.read(2), "big")
-                    return w, h
-                f.seek(int.from_bytes(f.read(2), "big") - 2, 1)
-    except OSError:
-        return None
-
+def e(s): return html.escape(str(s if s is not None else ""), quote=True)
+def ver(name): return hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]
+V = {n: ver(n) for n in ("web.css", "web.js", "frog.js")}  # so browsers fetch the new file after a change
 site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 
-# version tags so browsers fetch the new CSS/JS after each change instead of a cached copy
-import hashlib
-def ver(name):
-    return hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]
-V = {n: ver(n) for n in ("site.css", "site.js", "home.js")}
+def img_size(path):
+    """Width and height from a JPEG, PNG or lossy WebP header."""
+    with open(path, "rb") as f:
+        head = f.read(30)
+        if head[:8] == b"\x89PNG\r\n\x1a\n":
+            return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+        if head[:4] == b"RIFF" and head[12:16] == b"VP8 ":
+            return int.from_bytes(head[26:28], "little") & 0x3fff, int.from_bytes(head[28:30], "little") & 0x3fff
+        f.seek(2)
+        while True:
+            m = f.read(2)
+            if len(m) < 2 or m[0] != 0xFF: return None
+            if m[1] in (0xC0, 0xC1, 0xC2):
+                f.read(3); h = int.from_bytes(f.read(2), "big"); return int.from_bytes(f.read(2), "big"), h
+            f.seek(int.from_bytes(f.read(2), "big") - 2, 1)
 
 def load(folder):
     p = json.loads((ROOT / "projects" / folder / "project.json").read_text(encoding="utf-8"))
-    p["_dir"] = f"projects/{folder}"
+    p["dir"] = f"projects/{folder}"
     return p
+folders = list(dict.fromkeys(site["latest"] + [f for s in site["sections"] for f in s["projects"]]))
+P = {f: load(f) for f in folders}
+def cover(p): return f'{p["dir"]}/{p.get("cover", "cover.jpg")}'
+def img(src, up, alt="", lazy=True, cls=""):
+    size = img_size(ROOT / src)
+    dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+    return f'<img src="{up}{e(src)}" alt="{e(alt)}"{dims}{" loading=lazy" if lazy else ""}{f" class={cls}" if cls else ""}>'
 
-# "show" in site.json limits the site to those project folders (the others stay in projects/, hidden)
-SHOW = site.get("show")
-groups = [(g["label"], [load(f) for f in g["projects"] if not SHOW or f in SHOW]) for g in site["groups"]]
-groups = [(l, ps) for l, ps in groups if ps]
-flat = [p for _, ps in groups for p in ps]
+# Opening a project grows its picture into the project page; going back shrinks it to where it was.
+# Browsers without page-to-page view transitions simply open the page.
+SWAP = """(()=>{const slug=u=>(new URL(u).pathname.match(/work\\/([^/]+)\\/(index\\.html)?$/)||[])[1],
+mark=(s,self)=>{document.querySelectorAll('[data-work]').forEach(x=>{const on=x.dataset.work===s&&!(self&&x.dataset.self!==undefined);
+x.style.viewTransitionName=on?(x.dataset.part||'work'):'none'})};
+addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){const to=slug(e.activation.entry.url),me=slug(location.href);mark(to||me)}});
+addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.href),from=window.navigation&&navigation.activation&&navigation.activation.from;
+mark(me||(from?slug(from.url):''));e.viewTransition.finished.finally(()=>mark(null))}})})()"""
 
-def year_of(p):
-    return p.get("term") or str(p.get("year") or "")
-
-def head(title, desc, up):
+# ---------- page shell ----------
+def page(title, desc, up, body, here="", cls=""):
+    home = f"{up}{IX}" or "./"
+    cur = lambda k: ' aria-current="page"' if k == here else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -81,221 +82,164 @@ def head(title, desc, up):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<link rel="stylesheet" href="{up}site.css?v={V['site.css']}">
+<link rel="stylesheet" href="{up}web.css?v={V['web.css']}">
+<script>{SWAP}</script>
 </head>
-"""
-
-def ext_links():
-    return "".join(
-        f'<a href="{e(l["href"])}"{" target=_blank rel=noopener" if l["href"].startswith("http") else ""}>{e(l["label"])} ↗</a>'
-        for l in site["links"])
-
-def write(rel, text):
-    out = ROOT / rel
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
-
-def bar(up):
-    """Project pages only: one link back to the home page, where the project list is."""
-    return f'<nav class="bar"><a href="{up}{HOME_FILE}">← Back</a></nav>'
-
-# ---------- home: about + contact, one screen ----------
-CN_FONT = '<link rel="stylesheet" href="name-cn.css">'
-
-def home(bg="a"):
-    contact = "".join(
-        f'<li><span class="k">{e(l["label"])}</span><a href="{e(l["href"])}"{" target=_blank rel=noopener" if l["href"].startswith("http") else ""}>'
-        f'{e(l.get("text") or l["href"].replace("mailto:", "").replace("https://", "").replace("www.", "").rstrip("/"))}</a></li>'
-        for l in site["links"])
-    words = json.dumps(site.get("bounce_words", []), ensure_ascii=False)
-    show_cn = site.get("show_name_cn")  # set to true in site.json to bring the Chinese name back
-    cn = f'<span class="cn" lang="zh">{e(site["name_cn"])}</span>' if show_cn else ""
-    # project names bottom left; pointing at one swaps the drifting words for its cover
-    names, pics = "", ""
-    for k, p in enumerate(flat):
-        src = f'{p["_dir"]}/{p.get("cover", "cover.jpg")}'
-        names += f'<li><a href="work/{e(p["slug"])}/{IX}" data-k="{k}">{e(p["title"])}</a></li>'
-        if (ROOT / src).exists():
-            pics += f'<img src="{e(src)}" alt="" data-k="{k}">'
-    return head(site["title"], site["intro"], "").replace("</head>", (CN_FONT if show_cn else "") + "\n</head>") + f"""<body class="one" data-bg="{bg}">
-<div id="stage">
-<canvas id="bg" aria-hidden="true" data-words='{e(words)}'></canvas>
-<main class="screen home">
-  <div class="left">
-    <h1 class="name"><span class="en">{e(site["name"])}</span>{cn}</h1>
-    <section id="about"><span class="lbl">About</span><p>{e(site["intro"])}</p></section>
-    <section id="contact"><span class="lbl">Contact</span><ul class="kv">{contact}<li><span class="k">Based in</span><span>{e(site["location"])}</span></li></ul></section>
-    <section id="projects"><span class="lbl">Projects</span><ul class="list">{names}</ul></section>
-  </div>
-  <div class="panel master" aria-hidden="true">{pics}</div>
-</main>
-</div><div id="spacer"></div>
-<script src="site.js?v={V['site.js']}"></script>
-<script src="home.js?v={V['home.js']}"></script>
+<body{f' class="{cls}"' if cls else ''}>
+<header class="bar"><a href="{home}">{e(site["name"])}</a>
+<nav><a href="{up}work/{IX}"{cur("work")}>All work</a><a href="{up}about/{IX}"{cur("about")}>About</a></nav><span></span>
+<a href="mailto:{e(site["email"])}">Contact</a></header>
+{body}
+<script src="{up}web.js?v={V['web.js']}"></script>
 </body>
 </html>
 """
 
-# ---------- projects: names only ----------
-def projects_index():
-    items, pics = [], []
-    for k, p in enumerate(flat):
-        src = f'{p["_dir"]}/{p.get("cover", "cover.jpg")}'
-        items.append(f'<li><a href="../work/{e(p["slug"])}/{IX}" data-k="{k}">{e(p["title"])}</a></li>')
-        if (ROOT / src).exists():
-            pics.append(f'<img src="../{e(src)}" alt="" data-k="{k}" loading="lazy">')
-    blocks = [f'<ul class="list">{"".join(items)}</ul>']
-    return head(f'Projects — {site["name"]}', site["intro"], "../") + f"""<body class="one">
-<div id="stage">
-{bar("../")}
-<main class="screen index">
-  <div class="left">
-    <h1 class="display">Projects</h1>
-    <div class="names">{"".join(blocks)}</div>
-  </div>
-  <div class="panel master" aria-hidden="true">{"".join(pics)}</div>
+# ---------- the work on a first screen ----------
+def phone(p, it, up, main=False, cur="Try it"):
+    cls = "phone main" if main else "phone"
+    if isinstance(it, dict):
+        src = f'{up}{p["dir"]}/{it["live"]}'
+        still = f' style="background-image:url({up}{e(p["dir"])}/{e(it["still"])})"' if it.get("still") else ""
+        return (f'<div class="{cls}"{still}><iframe src="{e(src)}" title="{e(it.get("label") or p["title"] + " prototype")}" loading="lazy"></iframe>'
+                f'<button type="button" class="shield" data-cur="{cur}" aria-label="Use the prototype"></button></div>')
+    return f'<div class="{cls}">{img(p["dir"] + "/" + it, up, "", True)}</div>'
+
+CAP = '<p class="cap mono"><span class="now"></span><span class="n"></span></p>'
+
+def stage(p, up, home):
+    s = p.get("stage") or {"type": "image", "src": p.get("cover", "cover.jpg")}
+    t, d = s["type"], p["dir"]
+    link = f'<a class="cover" data-cur="View" href="work/{e(p["slug"])}/{IX}" aria-label="{e(p["title"])}"></a>' if home else ""
+    if t == "phones":
+        return ('<div class="stage tallish"><div class="phones">' + "".join(phone(p, i, up, isinstance(i, dict)) for i in s["items"] if isinstance(i, dict) or not home)
+                + '</div></div>')
+    if t == "live":
+        return (f'<div class="stage live" data-src="{up}{e(d)}/{e(s["src"])}" data-title="{e(p["title"])}">{img(cover(p), up, p["title"], True, "fill")}'
+                f'<button type="button" class="shield" data-cur="Try it" aria-label="Use the interactive version"></button></div>')
+    if t == "views":
+        figs = "".join(f'<figure data-cap="{e(c)}">{img(f"{d}/{f}", up, c)}</figure>' for f, c in (s["items"][:1] if home else s["items"]))
+        nxt = link or '<button type="button" class="cover" data-cur="Next" aria-label="Next view"></button>'
+        return f'<div class="stage views">{figs}{"" if home else CAP}{nxt}</div>'
+    if t == "loop":
+        return (f'<div class="stage"><video class="fill" data-loop muted loop playsinline preload="metadata" poster="{up}{e(d)}/{e(s["poster"])}" '
+                f'src="{up}{e(d)}/{e(s["src"])}" aria-label="{e(p["title"])}, three silent excerpts"></video>{link}</div>')
+    return f'<div class="stage">{img(d + "/" + s["src"], up, p["title"], home, "fill")}{link}</div>'
+
+def staged(p, up, home):
+    return stage(p, up, home).replace('<div class="stage', f'<div data-work="{e(p["slug"])}" class="stage', 1)
+
+def words(p, up, home):
+    h = "h2" if home else "h1"
+    facts = "".join(f'<li><span>{e(k)}</span><span>' + (f'<a href="{e(u[0])}" target="_blank" rel="noopener">{e(v)} ↗</a>' if u else e(v)) + "</span></li>"
+                    for k, v, *u in (p["facts"][:2] if home else p["facts"]))
+    text = p["overview"][:1] if home else p["overview"]
+    go = (f'<a class="go" href="work/{e(p["slug"])}/{IX}">{e(p.get("go", "See the project"))} →</a>' if home else "")
+    return f'<div class="txt"><{h} data-work="{e(p["slug"])}" data-part="title">{e(p["title"])}</{h}>{"".join(f"<p>{e(t)}</p>" for t in text)}{go}<ul class="facts">{facts}</ul></div>'
+
+# ---------- home: who, the latest three, and the way to the rest ----------
+LINKS = "".join(f'<a href="{e(l["href"])}" target="_blank" rel="noopener">{e(l["label"])} ↗</a>' for l in site["links"] if l["href"].startswith("http"))
+MAIL = f'<a class="big" href="mailto:{e(site["email"])}">{e(site["email"])}</a><p class="out">{LINKS}</p>'
+
+def home():
+    R = site["roles"]; first = next(iter(R.values()))
+    slides = "".join(f'<section class="slide" id="{e(P[f]["slug"])}">{words(P[f], "", True)}{staged(P[f], "", True)}</section>\n' for f in site["latest"])
+    swap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>'
+    # invisible copies of every role's words, so the text keeps one height and the frog one size whichever is showing
+    ghosts = "".join(f'<div class="h1 ghost" aria-hidden="true">{e(site["name"])} is {e(r["article"])}<br><span class="role"><span>{e(r["label"])}</span>{swap}</span></div>' for r in R.values())
+    lines = "".join(f'<p class="intro ghost" aria-hidden="true">{e(r["intro"])}</p>' for r in R.values())
+    body = f"""<main>
+<section class="hero">
+<canvas class="frog" data-cur="Spin me" role="img" aria-label="A green frog, slowly turning"></canvas>
+<p class="here">{e(site["location"])}<br><span class="mute">{e(site["open_to"])}</span></p>
+<div><div class="same"><h1>{e(site["name"])} is <span class="art">{e(first["article"])}</span><br><button type="button" class="role"><span>{e(first["label"])}</span>{swap}</button></h1>{ghosts}</div>
+<div class="same"><p class="intro" aria-live="polite">{e(first["intro"])}</p>{lines}</div></div>
+</section>
+{slides}<section class="end"><a class="all" href="work/{IX}">All work →</a>
+<div class="rest">{"".join(row(f, "", "work/") for f in folders if f not in site["latest"])}</div><div class="contact">{MAIL}</div></section>
 </main>
-</div><div id="spacer"></div>
-<script src="../site.js?v={V['site.js']}"></script>
-</body>
-</html>
-"""
+<script src="frog.js?v={V['frog.js']}"></script>
+<script type="application/json" id="roles">{json.dumps(R, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>"""
+    return page(site["title"], first["intro"], "", body, "", "home")
+
+def thumb(p, up): return f'<span class="thumb" data-work="{e(p["slug"])}">{img(cover(p), up)}</span>'
+
+def row(f, up, at):
+    p = P[f]
+    return (f'<a class="row" href="{at}{e(p["slug"])}/{IX}">{thumb(p, up)}<span><b data-work="{e(p["slug"])}" data-part="title">{e(p["title"])}</b><span class="mute">{e(p["blurb"])}</span></span>'
+            f'<span class="mute kind">{e(p.get("tag"))}</span><span class="mute year">{e(p["facts"][0][1])}</span></a>')
+
+# ---------- all work: one list in groups ----------
+def all_work():
+    out = ""
+    for s in site["sections"]:
+        rows = "".join(row(f, "../", "") for f in s["projects"])
+        out += f'<section class="group"><h2>{e(s["title"])}</h2><div>{rows}</div></section>'
+    return page(f'All work — {site["name"]}', "All work by " + site["name"], "../", f'<main class="plain"><h1>All work</h1>{out}</main>', "work")
+
+def about():
+    jobs = "".join(f'<li><span>{e(x["org"])}</span><span>{e(x["role"])}</span><span class="mute">{e(x["dates"].split(" · ")[0])}</span></li>' for x in site["experience"])
+    edu = "".join(f'<li><span>{e(x["name"])}</span><span>{e(x["sub"].split(" · ")[0])}</span><span class="mute">{e(x["sub"].split(" · ")[1])}</span></li>' for x in site["education"])
+    group = lambda t, c: f'<section class="group"><h2>{t}</h2><div>{c}</div></section>'
+    body = (f'<main class="plain"><h1>About</h1>' + group("", f'<p class="lead">{e(site["about"])}</p>') + group("Experience", f'<ul class="cv">{jobs}</ul>')
+            + group("Education", f'<ul class="cv">{edu}</ul>') + group("Contact", MAIL) + "</main>")
+    return page(f'About — {site["name"]}', site["about"], "../", body, "about")
 
 # ---------- one project ----------
-def image_entry(p, ref):
-    """ref is a file path inside the project folder, or an images[] dict."""
-    meta = ref if isinstance(ref, dict) else next((i for i in p.get("images", []) if i.get("file") == ref), {"file": ref})
-    return meta
+def zoom(p, file, up, cap, pad=False):
+    size = img_size(ROOT / p["dir"] / file)
+    tall = size and size[1] > size[0] * 1.25
+    return (f'<figure{" class=tall" if tall else ""}><button type="button" class="zoom{" pad" if pad else ""}" aria-label="Enlarge image">{img(p["dir"] + "/" + file, up, cap)}</button>'
+            f'<figcaption>{e(cap)}</figcaption></figure>')
 
-def short_caption(im):
-    """2-3 words: an image's "short" field, else the part of its caption before a dash, else its first three words."""
-    if im.get("short"): return im["short"]
-    cap = (im.get("caption") or "").split(" — ")[0].split(" – ")[0]
-    words = cap.split()
-    return " ".join(words[:3]) if len(words) > 3 else cap
+def part(p, i, s, up):
+    out = f'<section class="part" id="s{i}"><h2>{e(s["title"])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in s.get("text", []))
+    if s.get("quote"): out += f'<blockquote><p>{e(s["quote"])}</p><footer>{e(s.get("quote_by"))}</footer></blockquote>'
+    out += "".join(f"<p>{e(t)}</p>" for t in s.get("after", []))
+    if s.get("table"): out += '<dl class="pairs">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(t)}</dd></div>" for a, t in s["table"]) + "</dl>"
+    if s.get("figure"): out += zoom(p, s["figure"], up, s.get("caption"), True)
+    if s.get("phones"): out += '<div class="trio">' + "".join(f'<div>{phone(p, x if "live" in x else x["image"], up)}<p>{e(x["label"])}</p></div>' for x in s["phones"]) + "</div>"
+    if s.get("film"):
+        f = s["film"]; out += f'<figure><video class="film" src="{up}{e(p["dir"])}/{e(f["file"])}" poster="{up}{e(p["dir"])}/{e(f["poster"])}" controls playsinline preload="metadata"></video></figure>'
+    if s.get("images"):
+        cells = ""
+        for im in s["images"]:
+            w, h = img_size(ROOT / p["dir"] / im["file"])
+            by = f' Drawn by {im["credit"]}.' if im.get("credit") and p.get("collaborators") else ""
+            cells += zoom(p, im["file"], up, im.get("caption", "") + ("." if by else "") + by).replace("<figure", '<figure', 1).replace("<figure>", '<figure class="wide">' if w > h * 1.7 else "<figure>", 1)
+        out += f'<div class="pics">{cells}</div>'
+    return out + "</section>"
 
-def figure(p, im, num=""):
-    src = f'{p["_dir"]}/{im.get("file", "")}'
-    cap = short_caption(im)
-    if not im.get("file") or not (ROOT / src).exists():
-        return f'<figure class="ph" data-cap="{e(cap)}"><div class="box"><span>Image</span></div></figure>'
-    return f'<figure data-cap="{e(cap)}"><img src="../../{e(src)}" alt="{e(cap)}" loading="lazy"></figure>'
-
-def chapters_of(p):
-    """List of (title, [paragraphs], [image dicts], extra_html)."""
-    out = []
-    if p.get("embed"):
-        src = f'../../{p["_dir"]}/{p["embed"]}'
-        cover = f'../../{p["_dir"]}/{p.get("cover", "cover.jpg")}'
-        live = (f'<div class="embed" data-src="{e(src)}" data-title="{e(p["title"])}">'
-                f'<div class="stage"><div class="frame"></div><button class="shield" type="button" style="background-image:url(&quot;{e(cover)}&quot;)"><span>Click to explore the map</span></button></div>'
-                f'<p class="ctl">{e(p.get("embed_hint"))} <a href="{e(src)}" target="_blank" rel="noopener">Open full page ↗</a></p></div>')
-        out.append(("Interactive map", [], [], live))
-    if p.get("chapters"):
-        for c in p["chapters"]:
-            out.append((c["title"], c.get("text", []), [image_entry(p, r) for r in c.get("images", [])], ""))
-        return out
-    if p.get("description"):
-        out.append(("Project description", p["description"], [], ""))
-    for s in p.get("sections", []):
-        txt = [s["text"]] + ([f'Credit: {s["credit"]}'] if s.get("credit") else [])
-        out.append((s["title"], txt, [], ""))
-    imgs = [i for i in p.get("images", []) if not i.get("is_hero")]
-    used = set()
-    for kind, title in KIND_TITLES:
-        group = [i for i in imgs if (i.get("kind") == kind or (kind == "render" and i.get("kind") == "hero"))]
-        if group:
-            out.append((title, [], group, "")); used.update(id(i) for i in group)
-    rest = [i for i in imgs if id(i) not in used]
-    if rest:
-        out.append(("Images", [], rest, ""))
-    if not imgs and not p.get("embed"):
-        out.append(("Images", [], [{"caption": ""}, {"caption": ""}], ""))
+def story(p):
+    if p.get("case"): return p["case"]
+    out = [{"title": "The project", "text": p.get("description", [])}]
+    out += [{"title": s["title"], "text": [s["text"]] + ([f'By {s["credit"]}.'] if s.get("credit") else [])} for s in p.get("sections") or []]
+    if p.get("images"): out.append({"title": "Drawings and images", "images": p["images"]})
     return out
 
-def project_page(p):
-    line = ", ".join(x for x in [p.get("context"), year_of(p)] if x)
-    details = []
-    if p.get("location"): details.append(("Location", p["location"]))
-    if p.get("role"): details.append(("Role", p["role"]))
-    if p.get("instructors"): details.append(("Instructors", ", ".join(p["instructors"])))
-    if p.get("collaborators"): details.append(("With", ", ".join(p["collaborators"])))
-    rows = ""  # location / role / instructors are kept in project.json but not shown
-    overview = p.get("overview") or [p.get("summary", "")]
-    # an overview item is a paragraph, or {"title": ..., "text": ...} for a titled one
-    desc = "".join(f'<span class="lbl">{e(x["title"])}</span><p>{e(x["text"])}</p>' if isinstance(x, dict) else f"<p>{e(x)}</p>"
-                   for x in overview if x)
-    # "facts" are [label, value] rows at the foot of the column, the same two on every project: Role, Date; "tagline" opens the text on its own line
-    # a fact can carry a third item, a web address, and its value becomes a link
-    facts = "".join(f'<li><span class="k">{e(k)}</span><span>' + (f'<a href="{e(u[0])}" target="_blank" rel="noopener">{e(v)} ↗</a>' if u else e(v)) + '</span></li>'
-                    for k, v, *u in p.get("facts") or [["Project", line]])
-    if p.get("tagline"): desc = f'<p>{e(p["tagline"])}</p>' + desc
-    cover = {"file": p.get("cover", "cover.jpg"), "caption": cover_caption(p)}
-    imgs, extra = [cover], ""
-    for _, _, ims, ex in chapters_of(p):
-        imgs += ims; extra += ex
-    # every project shows its work in the same fixed panel on the right
-    if p.get("window"):  # a live web page, e.g. the thesis statement
-        w = p["window"]
-        inner = f'<iframe class="win" src="{e(w["url"])}" title="{e(w.get("label", p["title"]))}" data-w="{int(w.get("render_width", 1440))}"></iframe>'
-        barhtml = (f'<span>{e(w.get("label", ""))}</span><span class="sp"></span>'
-                   f'<button type="button" class="win-full">Enlarge</button><a href="{e(w["url"])}" target="_blank" rel="noopener">Open in new tab ↗</a>')
-    elif p.get("phone"):  # a working app prototype, shown inside a phone
-        ph = p["phone"]
-        src = f'../../{p["_dir"]}/'
-        inner = '<div class="phones">' + "".join(
-            f'<div class="phone"><iframe src="{e(src + s["file"])}" title="{e(s["label"])}"></iframe></div>' for s in ph["screens"]) + '</div>'
-        barhtml = ""  # the phone stands alone, no caption
-    elif p.get("video"):  # a film
-        v = p["video"]
-        inner = (f'<video src="../../{e(p["_dir"])}/{e(v["file"])}" poster="../../{e(p["_dir"])}/{e(v.get("poster", ""))}" '
-                 f'controls playsinline preload="metadata" style="aspect-ratio:{v.get("width", 16)}/{v.get("height", 9)}"></video>')
-        barhtml = ""
-    else:  # images: one at a time, flipped through
-        figs = "".join(figure(p, im) for im in imgs)
-        n = len(imgs)
-        inner = f'<div class="viewer">{figs}</div>' + ('<button type="button" class="hit prev" aria-label="Previous image"></button><button type="button" class="hit next" aria-label="Next image"></button>' if n > 1 else "")
-        barhtml = (f'<span class="count">01 / {n:02d}</span><span class="cap-now"></span><span class="sp"></span>'
-                   + ('<button type="button" class="go prev">←</button><button type="button" class="go next">→</button>' if n > 1 else ""))
-    right = f'<div class="panel">{inner}</div><p class="panel-bar">{barhtml}</p>' if barhtml else f'<div class="panel bare">{inner}</div>'
-    image_row = ""
-    return head(f'{p["title"]} — {site["name"]}', p.get("summary", ""), "../../") + f"""<body class="split">
-<div id="stage">
-{bar("../../")}
-<main class="screen proj">
-  <div class="left">
-    <h1 class="display sel">{e(p["title"])}</h1>
-    <div class="desc">{desc}</div>
-    <ul class="kv facts">{facts}</ul>
-  </div>
-  {right}
-</main>
-</div><div id="spacer"></div>
-<script src="../../site.js?v={V['site.js']}"></script>
-</body>
-</html>
-"""
+def project_page(f):
+    p, up = P[f], "../../"
+    parts = story(p)
+    mates = folders
+    k = mates.index(f); nxt = [P[mates[(k + j) % len(mates)]] for j in (1, 2) if len(mates) > j]
+    index = "".join(f'<a href="#s{i}">{e(s["title"])}</a>' for i, s in enumerate(parts)) if len(parts) > 1 else ""
+    more = "".join(f'<a href="../{e(q["slug"])}/{IX}">{thumb(q, up)}<b>{e(q["title"])}</b><br><span class="mute">{e(q["blurb"])}</span></a>' for q in nxt)
+    body = f"""<main>
+<section class="slide" id="top">{words(p, up, False)}{staged(p, up, False)}</section>
+<div class="story"><nav class="index" aria-label="Sections">{index}</nav>
+<article>{"".join(part(p, i, s, up) for i, s in enumerate(parts))}
+<nav class="next" aria-label="More projects">{more}</nav></article></div>
+</main>"""
+    return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, body)
 
-def cover_caption(p):
-    if p.get("cover_caption"): return p["cover_caption"]
-    hero = next((i for i in p.get("images", []) if i.get("is_hero")), None)
-    return hero["caption"] if hero else ""
+def write(rel, text):
+    out = ROOT / rel; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(text, encoding="utf-8")
 
-# ---------- old about/ address: send to home ----------
-def about_redirect():
-    return f'''<!doctype html><meta charset="utf-8"><title>{e(site["name"])}</title>
-<meta http-equiv="refresh" content="0; url=../{HOME_FILE}"><link rel="canonical" href="../">'''
-
-write(HOME_FILE, home(site.get("home_bg", "a")))
-if PREVIEW:  # extra home variants to compare
-    for v in "abc":
-        write(f"preview-{v}.html", home(v))
-write("work/index.html", about_redirect())  # the project list now lives on the home page
-import shutil
-for d in (ROOT / "work").glob("*/"):  # pages of hidden or renamed projects
-    if d.is_dir() and d.name not in {p["slug"] for p in flat}:
-        shutil.rmtree(d)
-for p in flat:
-    write(f'work/{p["slug"]}/index.html', project_page(p))
-write("about/index.html", about_redirect())
-print(f"wrote {HOME_FILE}, work/ (index + {len(flat)} projects), about/")
+write("index.html", home())
+slugs = {p["slug"] for p in P.values()}
+for d in (ROOT / "work").glob("*/"):  # pages of projects no longer shown
+    if d.name not in slugs: shutil.rmtree(d)
+for f in folders: write(f'work/{P[f]["slug"]}/index.html', project_page(f))
+write("work/index.html", all_work())
+write("about/index.html", about())
+print(f"wrote index.html and {len(folders)} projects")

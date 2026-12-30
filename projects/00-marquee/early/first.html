@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marquee app prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#f4f2f0,#161413);--ink:light-dark(#111,#f4f2f0);--mut:light-dark(#62605e,#aaa5a1);--line:light-dark(#d7d5d4,#3b3734);--card:light-dark(#fff,#211e1c);--off:light-dark(#dedbd8,#322e2b);--red:light-dark(#c93412,#ff7350);--on:light-dark(#fff,#161413)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Space Grotesk',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.08}h2{font-size:28px;line-height:1.1}h3{font-size:20px;line-height:1.2}
+button,input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:10px}
+button,.btn{border:1px solid var(--ink);background:none;padding:9px 16px;cursor:pointer;font-weight:500;text-align:center;text-decoration:none;display:block}
+.pri{background:var(--red);border-color:var(--red);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.m{color:var(--mut)}.s{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1040px;margin:auto;padding:28px 16px;display:grid;grid-template-columns:390px minmax(0,1fr);gap:56px;align-items:start}
+#phone{height:760px;border:9px solid #111;border-radius:46px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+#bar{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:14px;font-weight:700}
+#app{flex:1;overflow-y:auto;padding:12px 18px 22px;display:flex;flex-direction:column;gap:16px}
+#app>*{flex:none}#nav{display:flex;border-top:1px solid var(--line)}#nav button{flex:1;border:0;border-radius:0;min-height:56px}#nav [aria-current=true]{color:var(--red);font-weight:700}
+.sign{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:20px;color:var(--mut);background:radial-gradient(circle,#aaa5a1 2.6px,transparent 3px) 0 0/16px 16px,var(--off)}
+.sign>span{display:block;background:var(--bg);border-radius:4px;padding:14px}
+.sign b{display:block;font-size:21px;line-height:1.15;margin-bottom:6px}
+.sign.lit{background:radial-gradient(circle,#ffe9a8 3px,transparent 4px) 0 0/16px 16px,#d63a16;box-shadow:0 5px 22px #e03e1a55}
+.sign.lit>span{background:#fffdf6;color:#111}.sign.big b{font-size:31px}.sign.done{opacity:.6}
+.row{display:flex;gap:10px}.row>*{flex:1}.gap{display:grid;gap:10px}
+.fact{display:grid;grid-template-columns:86px 1fr;gap:6px 12px}.fact dt{color:var(--mut)}.fact dd{margin:0;font-weight:500}dl{margin:0}
+.note{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 22px #0002;display:grid;gap:6px}
+.time{font-size:64px;font-weight:500;line-height:1;text-align:center;padding:26px 0 0}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}input{width:100%;background:var(--card);border:1px solid var(--line);padding:8px 12px;font-size:16px;color:var(--ink)}
+.side{display:grid;gap:22px;padding-top:12px}
+#steps{display:grid;gap:8px}#steps button{display:grid;text-align:left;border-color:var(--line);padding:12px 16px}#steps [aria-current=true]{border-color:var(--red);background:var(--card)}
+#log{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px}#rows p{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:7px 0;font-size:15px}#rows span:last-child{text-align:right;color:var(--mut)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:12px}#phone{height:700px;width:100%;max-width:390px;margin:auto}}
+main{display:block;max-width:none;margin:0;padding:0}.side{display:none!important}#phone{width:402px!important;height:874px!important;max-width:none!important;border:0;border-radius:0;box-shadow:none;margin:0!important}body{overflow:hidden}</style>
+<main>
+<section id="phone" aria-label="Phone prototype"><div id="bar"><span id="clk"></span><span id="day"></span></div><div id="app" aria-live="polite"></div><nav id="nav"></nav></section>
+<section class="side">
+<div class="gap"><h1>From saved to actually there</h1><p class="m">Tap through the phone, or jump to a moment below. Events are samples.</p></div>
+<div id="steps"></div>
+<div id="log"><h3>What this session recorded</h3><div id="rows"></div><div class="row"><button data-a="copy" id="copy">Copy results</button><button data-a="reset">Start over</button></div></div>
+</section></main>
+<script>{
+const $=i=>document.getElementById(i),KEY='marquee-proto-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const on=(n,h,m)=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(h,m,0,0);return iso(d)};
+const fresh=()=>({view:'link',focus:'a',clock:0,draft:{},ev:[
+{id:'a',t:'Night Shift: Live Tape Loops',v:'Tin Ceiling Hall',ar:'Ridgewood',at:on(3,20,0),trip:42,by:'@tinceilinghall',st:'new'},
+{id:'b',t:'Drawing the River, artist talk',v:'Pier House Gallery',ar:'Red Hook',at:on(5,18,30),trip:55,st:'saved'},
+{id:'c',t:'Brass in the Boiler Room',v:'Furnace 9',ar:'Gowanus',at:on(6,21,0),trip:35,st:'going'},
+{id:'d',t:'Paper Cities, opening night',v:'Long Table Projects',ar:'Chinatown',at:on(10,18,0),trip:25,st:'saved'}]});
+const WHY=['Too far','Bad timing','No one to go with','Forgot','Too tired','Cost or sold out'];
+let S;
+const E=id=>S.ev.find(e=>e.id===id),F=()=>E(S.focus);
+const D=e=>new Date(e.at),hm=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),dt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const leave=e=>new Date(D(e)-(e.trip+10)*6e4);
+const now=()=>{if(!S.clock)return new Date();if(S.clock===1)return new Date(leave(F())-15*6e4);const d=D(F());d.setDate(d.getDate()+1);d.setHours(10,0);return d};
+const cal=e=>{const f=d=>iso(d).replace(/[-:]/g,'')+'00',q=new URLSearchParams({action:'TEMPLATE',text:e.t,dates:f(D(e))+'/'+f(new Date(+D(e)+72e5)),location:e.v+', '+e.ar,details:'Leave by '+hm(leave(e))});return'https://calendar.google.com/calendar/render?'+q};
+const sign=(e,big)=>`<${big?'div':'button'} class="sign ${e.st==='going'||e.out==='went'?'lit':''} ${big?'big':''} ${e.out||e.st==='out'?'done':''}" ${big?'':`data-a="open" data-id="${e.id}"`}><span><b>${esc(e.t)}</b>${dt(D(e))}, ${hm(D(e))}<br>${esc(e.v)}${e.ar?', '+esc(e.ar):''}</span></${big?'div':'button'}>`;
+const V={
+link(){const e=E('a');return`<p><b>${e.by}</b> <span class="m">shared an event</span></p>${sign({...e,st:'going'},1)}<p>One room, four tape machines, no two nights alike.</p><p class="m">You found it in a post. Save it here and Marquee reminds you in time to get there. No download.</p>${e.st==='new'?'<button class="pri" data-a="save">Remind me</button>':'<p><b>Saved.</b> It stays grey until you decide.</p><button class="pri" data-a="go" data-v="list">See my events</button>'}`},
+list(){const L=S.ev.filter(e=>e.st!=='new').sort((a,b)=>a.at<b.at?-1:1),g=L.filter(e=>e.st==='going'&&!e.out),s=L.filter(e=>e.st==='saved'&&!e.out),o=L.filter(e=>e.out||e.st==='out');
+const b=(h,l)=>l.length?`<h3>${h}</h3>${l.map(e=>sign(e)).join('')}`:'';return`<h2>My events</h2>${b('Going',g)}${b('Undecided',s)}${b('Past and passed',o)}`},
+event(){const e=F(),go=e.st==='going';return`${sign(e,1)}<dl class="fact"><dt>Starts</dt><dd>${dt(D(e))}, ${hm(D(e))}</dd><dt>Trip</dt><dd>About ${e.trip} min</dd><dt>Leave by</dt><dd>${hm(leave(e))}</dd></dl>${e.out?`<p><b>${e.out==='went'?'You went.':'You didn’t make it: '+esc(e.why||'no reason given')+'.'}</b></p>`:go?`<p>You’re going. We’ll nudge you before it’s time to leave.</p><a class="btn pri" target="_blank" rel="noopener" href="${esc(cal(e))}">Add to Google Calendar</a><button data-a="st" data-v="saved">Back to undecided</button>`:`<button class="pri" data-a="st" data-v="going">I’m going</button><button data-a="st" data-v="out">Not this one</button>`}`},
+remind(){const e=F(),go=e.st==='going';return`<p class="time">${hm(now()).replace(/ .M/,'')}</p><p class="m" style="text-align:center">${dt(now())}</p><div class="note"><b>${go?'Leave by '+hm(leave(e)):'Still thinking about it?'}</b><p>${esc(e.t)} starts at ${hm(D(e))}. ${esc(e.v)} is about ${e.trip} min away.</p></div>${go?'<button class="pri" data-a="way">I’m on my way</button><button data-a="cant">Can’t make it</button>':'<button class="pri" data-a="st" data-v="going">I’m going</button><button data-a="cant">Not tonight</button>'}`},
+way(){return`<h2>Have a good one.</h2>${sign({...F(),st:'going'},1)}<p>We’ll check in tomorrow. Nothing to do until then.</p>`},
+after(){const e=F();return e.out?`<h2>${e.out==='went'?'Glad you made it.':'Thanks, that helps.'}</h2>${sign(e,1)}<p>${e.out==='went'?'It stays lit in your history.':'Recorded: '+esc(e.why||'no reason given')+'.'}</p><button data-a="go" data-v="list">Back to my events</button>`:`<h2>Did you make it?</h2>${sign(e,1)}<div class="row"><button class="pri" data-a="went">I went</button><button data-a="cant">I didn’t</button></div>`},
+why(){return`<h2>What got in the way?</h2><p class="m">One tap. Pick the main one.</p><div class="gap">${WHY.map(w=>`<button data-a="why" data-v="${w}">${w}</button>`).join('')}</div>`},
+add(){const d=S.draft,f=(k,l,t,x='')=>`<label>${l}<input id="f-${k}" data-k="${k}" type="${t}" value="${esc(d[k]||'')}" ${x}></label>`;return`<h2>Add an event you found</h2><form id="form" class="gap">${f('t','Event name','text','required maxlength="80"')}${f('v','Venue or address','text','required maxlength="80"')}${f('d','Date','date','required')}${f('h','Start time','time','required')}${f('trip','Trip time in minutes','number','required min="1" max="240" inputmode="numeric"')}<button class="pri">Save as undecided</button></form>`}};
+const STEPS=[['link','Save it','Tap Remind me on a promoter’s post'],['event','Decide','Grey means undecided, lit means going'],['remind','Day of','A nudge timed to the trip'],['after','Next day','Did you go, and if not, why?']];
+const res=e=>e.st==='new'?'Not saved':e.out==='went'?'Went':e.out?'Missed: '+(e.why||'no reason given'):{saved:'Undecided',going:'Going',out:'Passed'}[e.st];
+function save(){}
+function draw(top=true){const n=now();$('clk').textContent=hm(n);$('day').textContent=dt(n);$('app').innerHTML=V[S.view]();if(top)$('app').scrollTop=0;
+$('nav').innerHTML=[['list','My events'],['add','Add event']].map(([v,l])=>`<button data-a="go" data-v="${v}" aria-current="${S.view===v}">${l}</button>`).join('');
+const cur=S.view==='way'?'remind':S.view==='why'?(S.clock===1?'remind':'after'):S.view;
+$('steps').innerHTML=STEPS.map(([v,l,d])=>`<button data-a="step" data-v="${v}" aria-current="${cur===v}"><b>${l}</b><span class="m s">${d}</span></button>`).join('');
+$('rows').innerHTML=S.ev.map(e=>`<p><span>${esc(e.t)}</span><span>${esc(res(e))}</span></p>`).join('');save()}
+const A={
+save(){E('a').st='saved';S.focus='a'},
+go(v){S.view=v;if(v==='list'||v==='add')S.clock=0},
+open(v,id){S.focus=id;S.view='event';S.clock=0},
+st(v){const e=F();e.st=v;if(v==='out'){S.view='list'}},
+step(v){if(v!=='link'){const a=E('a');if(a.st==='new'){a.st='saved';S.focus='a'}}S.clock={remind:1,after:2}[v]||0;S.view=v},
+way(){S.view='way'},cant(){S.view='why'},
+went(){F().out='went';S.view='after'},
+why(v){Object.assign(F(),{out:'missed',why:v});S.clock=2;S.view='after'},
+reset(){S=fresh()}};
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='copy'){const t=S.ev.map(e=>[e.t,dt(D(e)),e.trip+' min',res(e)].join('\t')).join('\n');try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked, select the list'}return}
+A[a](b.dataset.v,b.dataset.id);draw()});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S.draft[k]=e.target.value;save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const d=S.draft,id='u'+Date.now();S.ev.push({id,t:d.t.trim(),v:d.v.trim(),ar:'',at:d.d+'T'+d.h,trip:+d.trip,st:'saved'});S.draft={};S.focus=id;S.clock=0;S.view='event';draw()});
+const boot=d=>{S=d?.ev?d:null;if(!S)try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S?.ev||!V[S.view])S=fresh();draw()};
+S=fresh();const at=location.hash.slice(1);if(V[at])A.step(at);draw();
+}</script></body></html>

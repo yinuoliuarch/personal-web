@@ -122,6 +122,22 @@
     }
   ],
   "overview": [
-    "Placeholder project description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    "At Alexander Gorlin Architects, I hand-built a 24 × 44″ HO-scale model of the synagogue and contributed axonometric drawings and interior renderings."
+  ],
+  "blurb": "A hand-built model and drawings for a synagogue",
+  "tag": "Office work",
+  "facts": [
+    [
+      "Year",
+      "Fall 2025"
+    ],
+    [
+      "Office",
+      "Alexander Gorlin Architects"
+    ],
+    [
+      "Role",
+      "Physical model (lead builder), axonometric drawings, interior renderings"
+    ]
   ]
 }
