@@ -97,17 +97,22 @@
     "product": {
       "article": "a",
       "label": "product designer",
-      "intro": "I'm designing Marquee, an app for small neighborhood events you can walk into. It started with my own habit of buying concert and Broadway tickets across too many apps."
+      "intro": "I like to start by talking to people, then build a working prototype early so I can see what's wrong with it."
     },
     "computation": {
       "article": "a",
       "label": "computational designer",
-      "intro": "I make things with code, like an atlas of 547 photos of one moon and an installation that reads wooden blocks through a webcam. I'm studying computational design at Columbia."
+      "intro": "I write code to draw, sort and model things that would take too long by hand. I'm studying computational design at Columbia."
+    },
+    "3d": {
+      "article": "a",
+      "label": "3D artist",
+      "intro": "I model, light and animate in Blender, usually to show something that would be hard to photograph. I first learned 3D for architecture."
     },
     "architecture": {
       "article": "an",
       "label": "architectural designer",
-      "intro": "I studied architecture at Cooper Union and worked in New York offices before I started designing interfaces. I still help students with Rhino and Grasshopper at Columbia and Barnard."
+      "intro": "I studied architecture at Cooper Union and worked in New York offices. I still help students with Rhino and Grasshopper at Columbia and Barnard."
     }
   },
   "latest": [

@@ -1,5 +1,5 @@
-/* The frog on the first screen. One shape made of rounded volumes, drawn three ways:
-   0 solid (product), 1 dots (computational), 2 section lines (architectural).
+/* The frog on the first screen. One shape made of rounded volumes, drawn four ways, in the order of the roles in site.json:
+   0 solid (product), 1 dots (computational), 2 polished metal (3D), 3 section lines (architectural).
    It turns slowly by itself, can be dragged around, and hops when clicked. */
 (() => {
   const cv = document.querySelector('.frog'); if (!cv) return;
@@ -70,6 +70,16 @@ vec3 draw(float s, vec2 px) {
   }
   if (!look(px, lit, p, rim, n)) return GROUND;
   float k = mark(p);
+  if (s > 1.5 && s < 2.5) {
+    if (k == 1.) return INK; if (k == 3.) return vec3(.06, .12, .02);
+    vec3 v = vec3(0., 0., -1.); v.yz = rot(-P) * v.yz; v.xz = rot(Y) * v.xz;
+    vec3 r = reflect(v, n); r.xz = rot(-Y) * r.xz; float h = r.y + .16 * sin(r.x * 3.2 + .6);
+    vec3 c = mix(vec3(.10, .24, .03), LIME, smoothstep(-.75, -.1, h));
+    c = mix(c, vec3(.05, .13, .02), smoothstep(-.10, .0, h)); c = mix(c, vec3(.80, .96, .52), smoothstep(.10, .34, h));
+    c = mix(c, vec3(.42, .68, .08), smoothstep(.45, .85, h)); c = mix(c, vec3(1.), smoothstep(.90, .94, dot(r, normalize(vec3(-.5, .62, .6)))));
+    c = mix(c, vec3(.93, 1., .78), pow(1. - clamp(rim, 0., 1.), 3.) * .7);
+    return k == 2. ? GROUND : c;
+  }
   if (s < .5) {
     vec3 c = mix(vec3(.273, .443, .090), LIME, smoothstep(.25, .6, lit)); c = mix(c, vec3(.860, .954, .672), smoothstep(.72, 1., lit) * .75);
     c += vec3(.5) * smoothstep(.985, .998, lit);
