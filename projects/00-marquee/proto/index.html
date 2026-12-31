@@ -74,6 +74,10 @@ button,a,label{-webkit-tap-highlight-color:transparent}button:active:not(.open),
 #ph.day #rack .cd:not(.mid) .po,#ph.day #rack .cd:not(.mid) .art.k-p{background:none!important}#ph.day #rack .cd:not(.mid) .sh{opacity:0!important}
 #ph.day #rack .cd:not(.mid) .art.k-p .im{opacity:.1!important;top:0}#ph.day #rack .cd .art.k-p .im{transition:opacity .2s}
 #ph.day #rack .cd:has(.k-p:not(.no)) .fs :is(b,h2){color:#f1efe8!important}#ph.day #rack .cd:has(.k-p:not(.no)) .fs :is(span,small){color:#d6d3ca!important}
+/* saving a poster lights it up, like the sign */
+#ph.day #rack .po.lit:has(.k-p:not(.no)) h1{color:#fffdf6!important;text-shadow:0 0 3px #fffdf680,0 0 14px #fff3d099,0 0 34px #ffe9b880,0 0 70px #ffdf9c59!important}
+#ph.day #rack .po.lit:has(.k-p:not(.no)) .st{color:#ffc25c!important;text-shadow:0 0 12px #ffb54799,0 0 30px #ffb54766!important}
+#ph.day #rack .cd:not(.was):has(.k-p:not(.no)) .fs h2{color:#fffdf6!important;text-shadow:0 0 10px #fff3d08c,0 0 24px #ffe9b859!important}
 /* the frosted bar */
 .gl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#fff}.gl img{position:absolute;inset:-50px;width:calc(100% + 100px);height:calc(100% + 100px);object-fit:cover;object-position:50% 46%;filter:blur(24px) saturate(1.25)}.gl::after{content:"";position:absolute;inset:0;background:#eceef0c7}
 .sh1{position:relative;isolation:isolate}#ph.day .top:has(.gl){background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.sh1 .gl{bottom:auto;height:calc(var(--top) + 52px)}
