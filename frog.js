@@ -116,11 +116,7 @@ void main() {
     raf = 0; slow = now - last > 34 && now - last < 400 ? slow + 1 : Math.max(slow - 1, 0);
     if (slow > 20 && dpr > .75) { dpr = dpr > 1 ? 1 : .75; slow = 0; size(); }
     const dt = Math.min((now - last) / 1000, .05); last = now;
-    if (bait && !held) { /* something tasty: turn and look at it */
-      const b = cv.getBoundingClientRect(), tau = Math.PI * 2, lim = (v, a, z) => Math.max(a, Math.min(z, v));
-      const ty = lim(-(bait.x - b.left - b.width / 2) / innerWidth * 2.6, -1.15, 1.15), tp = lim(.2 - (bait.y - b.top - b.height * .4) / innerHeight * .7, .04, .42);
-      const d = ((ty - yaw) % tau + tau * 1.5) % tau - Math.PI, k = Math.min(dt * 4.5, 1); yaw += d * k; pitch += (tp - pitch) * k; spin = 0;
-    } else if (!held) { spin += (.45 - spin) * Math.min(dt * 1.5, 1); yaw += spin * dt; pitch += (.22 - pitch) * Math.min(dt * 1.5, 1); }
+    if (!held) { spin += (.45 - spin) * Math.min(dt * 1.5, 1); yaw += spin * dt; pitch += (.22 - pitch) * Math.min(dt * 1.5, 1); }
     if (wipe < 1) wipe = Math.min(wipe + dt / .7, 1);
     if (hop < 1) hop = Math.min(hop + dt / .5, 1);
     paint(); wake();
@@ -131,7 +127,6 @@ void main() {
   const size = () => { cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); paint(); };
   new ResizeObserver(size).observe(cv);
 
-  let bait = null; document.addEventListener('bait', e => { bait = e.detail; });
   let held = false, x = 0, y = 0, far = 0;
   cv.addEventListener('pointerdown', e => { held = true; far = 0; x = e.clientX; y = e.clientY; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => {

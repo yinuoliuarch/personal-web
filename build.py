@@ -65,8 +65,11 @@ def img(src, up, alt="", lazy=True, cls=""):
 # Opening a project grows its picture into the project page; going back shrinks it to where it was.
 # Browsers without page-to-page view transitions simply open the page.
 SWAP = """(()=>{const slug=u=>(new URL(u).pathname.match(/work\\/([^/]+)\\/(index\\.html)?$/)||[])[1],
-mark=(s,self)=>{document.querySelectorAll('[data-work]').forEach(x=>{const on=x.dataset.work===s&&!(self&&x.dataset.self!==undefined);
-x.style.viewTransitionName=on?(x.dataset.part||'work'):'none'})};
+seen=x=>{const r=x.getBoundingClientRect();return Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))},
+mark=s=>{const all=[...document.querySelectorAll('[data-work]')];all.forEach(x=>{x.style.viewTransitionName='none';const im=x.querySelector('.fill,figure img');if(im)im.style.viewTransitionName='none'});
+if(!s)return;for(const part of ['title','work']){/* a work can be on home twice, as a slide and as a row: only the one in view moves */
+const x=all.filter(x=>x.dataset.work===s&&(x.dataset.part||'work')===part).sort((a,b)=>seen(b)-seen(a))[0];if(!x)continue;x.style.viewTransitionName=part;
+const im=part==='work'&&(x.querySelector('.fill')||x.querySelector('figure.on img')||x.querySelector('figure img'));if(im)im.style.viewTransitionName='pic'}};
 addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){const to=slug(e.activation.entry.url),me=slug(location.href);mark(to||me)}});
 addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.href),from=window.navigation&&navigation.activation&&navigation.activation.from;
 mark(me||(from?slug(from.url):''));e.viewTransition.finished.finally(()=>mark(null))}})})()"""
@@ -94,7 +97,7 @@ def page(title, desc, up, body, here="", cls="", css="", js=""):
 <header class="bar"><a href="{home}">{e(site["name"])}</a>
 <nav><a href="{f"{up}{IX}#work" if up else "#work"}">Work</a>{PLAY.format(up=up, on=cur("playground"))}</nav><span></span>
 <button type="button" class="jot" aria-haspopup="dialog">Leave a note</button></header>
-<dialog class="note" aria-label="Leave a note"><form method="dialog" data-to="{e(site["email"])}"><textarea name="note" rows="5" maxlength="1200" placeholder="Hello, a question, a frog fact…" aria-label="Your note" required></textarea>
+<dialog class="jotter" aria-label="Leave a note"><form method="dialog" data-to="{e(site["email"])}"><textarea name="note" rows="5" maxlength="1200" placeholder="Hello, a question, a frog fact…" aria-label="Your note" required></textarea>
 <input name="who" maxlength="80" placeholder="Your name, if you like" aria-label="Your name, optional" autocomplete="name"><p><small>Opens your mail app with the note filled in.</small><button class="go">Send</button></p></form></dialog>
 {body}
 {js}<script src="{up}web.js?v={V['web.js']}"></script>
@@ -117,7 +120,8 @@ CAP = '<p class="cap mono"><span class="now"></span><span class="n"></span></p>'
 def stage(p, up, home):
     s = p.get("stage") or {"type": "image", "src": p.get("cover", "cover.jpg")}
     t, d = s["type"], p["dir"]
-    link = f'<a class="cover" data-cur="View" href="work/{e(p["slug"])}/{IX}" aria-label="{e(p["title"])}"></a>' if home else ""
+    go = p.get("go", "See the project"); verb = go.split()[0] if go.split()[0] in ("Read", "Watch") else "View"
+    link = f'<a class="cover" data-cur="{verb}" href="work/{e(p["slug"])}/{IX}" aria-label="{e(go)}: {e(p["title"])}"></a>' if home else ""
     if t == "phones":
         return ('<div class="stage tallish"><div class="phones">' + "".join(phone(p, i, up, isinstance(i, dict)) for i in s["items"] if isinstance(i, dict) or not home)
                 + '</div></div>')
@@ -142,10 +146,6 @@ def words(p, up, home):
                     for k, v, *u in (p["facts"][:2] if home else p["facts"]))
     text = p["overview"][:1] if home else p["overview"]
     title = f'<{h} data-work="{e(p["slug"])}" data-part="title">{e(p["title"])}</{h}>'
-    if home:
-        go = p.get("go", "See the project")
-        verb = go.split()[0] if go.split()[0] in ("Read", "Watch") else "View"
-        title = f'<div class="name">{title}<a class="go" href="work/{e(p["slug"])}/{IX}" aria-label="{e(go)}: {e(p["title"])}">{verb}</a></div>'
     return f'<div class="txt">{title}{"".join(f"<p>{e(t)}</p>" for t in text)}<ul class="facts">{facts}</ul></div>'
 
 # ---------- home: who, the latest three, and the way to the rest ----------

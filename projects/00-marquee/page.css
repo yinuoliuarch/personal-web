@@ -8,7 +8,7 @@
 :root { --sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; --s: 13px; --g: 48px; }
 
 /* ---------- the homepage split, held in place: words left, work right ---------- */
-.txt.panel p { font-size: var(--t1); line-height: 1.5; }
+@media (max-height: 760px) { .txt.panel p { font-size: var(--t1); line-height: 1.5; } }
 @media (min-width: 901px) {
   .story { padding: var(--bar) var(--edge) 24px; }
   .panel { position: sticky; top: var(--bar); align-self: start; height: calc(100dvh - var(--bar) - 24px); min-height: 0; }

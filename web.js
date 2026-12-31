@@ -30,14 +30,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const look = () => {
     const at = document.elementFromPoint(x, y), go = !!lens.length && scrollY < innerHeight * .4 && !!at?.closest('.hero, .bar'), t = go ? null : at?.closest('[data-cur]');
     document.documentElement.classList.toggle('aim', go);
-    document.dispatchEvent(new CustomEvent('bait', { detail: go && !at.closest('canvas') ? { x, y } : null }));
     if (go) { const s = at.closest('canvas') ? 44 : at.closest('h1') ? 76 : at.closest('a, button') ? 52 : at.closest('p') ? 40 : 22; lens.forEach(l => l.style.setProperty('--d', s + 'px')); }
     if (t) cur.textContent = t.dataset.cur;
     cur.classList.toggle('show', !!t);
   };
   document.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; [cur, ...lens].forEach(l => { l.style.translate = `${x}px ${y}px`; }); look(); });
   addEventListener('scroll', look, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { cur.classList.remove('show'); document.documentElement.classList.remove('aim'); document.dispatchEvent(new CustomEvent('bait', { detail: null })); });
+  document.documentElement.addEventListener('pointerleave', () => { cur.classList.remove('show'); document.documentElement.classList.remove('aim'); });
 }
 
 /* a set of views of one interface: a click goes to the next */
@@ -123,7 +122,7 @@ $$('.zoom').forEach(b => b.addEventListener('click', () => {
 }));
 
 /* ---------- leave a note ---------- */
-const jot = document.querySelector('.jot'), note = document.querySelector('.note');
+const jot = document.querySelector('.jot'), note = document.querySelector('.jotter');
 if (jot && note) {
   const form = note.querySelector('form');
   jot.addEventListener('click', () => { note.showModal(); form.note.focus(); });
