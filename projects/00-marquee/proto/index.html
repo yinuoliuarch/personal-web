@@ -74,6 +74,9 @@ button,a,label{-webkit-tap-highlight-color:transparent}button:active:not(.open),
 #ph.day #rack .cd:not(.mid) .po,#ph.day #rack .cd:not(.mid) .art.k-p{background:none!important}#ph.day #rack .cd:not(.mid) .sh{opacity:0!important}
 #ph.day #rack .cd:not(.mid) .art.k-p .im{opacity:.1!important;top:0}#ph.day #rack .cd .art.k-p .im{transition:opacity .2s}
 #ph.day #rack .cd:has(.k-p:not(.no)) .fs :is(b,h2){color:#f1efe8!important}#ph.day #rack .cd:has(.k-p:not(.no)) .fs :is(span,small){color:#d6d3ca!important}
+/* the frosted bar */
+.gl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#fff}.gl img{position:absolute;inset:-50px;width:calc(100% + 100px);height:calc(100% + 100px);object-fit:cover;object-position:50% 46%;filter:blur(24px) saturate(1.25)}.gl::after{content:"";position:absolute;inset:0;background:#eceef0c7}
+.sh1{position:relative;isolation:isolate}#ph.day .top:has(.gl){background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.sh1 .gl{bottom:auto;height:calc(var(--top) + 52px)}
 /* the camera */
 .pg.cm{padding:0!important;display:flex;flex-direction:column;overflow:hidden!important}.cam{position:relative;flex:1;width:100%;overflow:hidden;display:block;background:#8d8a83;text-align:center}
 .wall{position:absolute;inset:-6%;display:grid;place-items:center;transform:perspective(900px) rotateY(-7deg) rotate(1.2deg) scale(1.08);background:radial-gradient(120% 80% at 30% 20%,#fff3 0,#0000 55%),linear-gradient(200deg,#0000 55%,#0005),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='5' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .09 .9 0 0 0 -.36'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),#a39f96}

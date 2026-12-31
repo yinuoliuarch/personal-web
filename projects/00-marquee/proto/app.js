@@ -238,10 +238,16 @@ function lay() {
   }
   for (const c of R.N) { const a = c.i - p; c.el.style.transform = `translate3d(-50%,${y(a) - 15}px,0)`; c.el.style.opacity = cl(2 - Math.abs(a - 0.5) * 1.4, 0, 1); }
 }
+// the bar on top is frosted glass: it takes its light from the poster under it
+function glass() {
+  const im = document.querySelector('.first .art .im') || ($('rack') && R && document.querySelector(`#rack .cd[data-i="${cl(Math.round(R.p), 0, R.n - 1)}"] .art .im`)), bar = document.querySelector('#view .top, #view .sh1'); if (!bar) return;
+  const old = bar.querySelector('.gl'), src = im && !S.map ? im.getAttribute('src') : ''; if (old?.dataset.s === src) return; old?.remove(); if (!src) return;
+  const g = document.createElement('span'); g.className = 'gl'; g.dataset.s = src; g.setAttribute('aria-hidden', 'true'); const p = im.cloneNode(); p.removeAttribute('style'); p.className = ''; g.append(p); bar.prepend(g);
+}
 // a spring that keeps the speed of the finger; timed by the clock, so it feels the same on every screen
 function glide(to, v = 0) {
   cancelAnimationFrame(R.f); const r = R; r.to = cl(Math.round(to), 0, r.n - 1); r.v = v; let t0 = 0;
-  const done = () => { r.p = r.to; r.v = 0; r.k = r.C?.[r.p]?.el.dataset.k; lay(); };
+  const done = () => { r.p = r.to; r.v = 0; setTimeout(glass); r.k = r.C?.[r.p]?.el.dataset.k; lay(); };
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return done();
   const go = (t) => { if (r !== R) return; let dt = t0 ? Math.min(0.05, (t - t0) / 1000) : 1 / 60; t0 = t; for (; dt > 0; dt -= 0.004) { const h = Math.min(dt, 0.004); r.v += (170 * (r.to - r.p) - 25 * r.v) * h; r.p += r.v * h; } if (Math.abs(r.to - r.p) < 0.0015 && Math.abs(r.v) < 0.02) return done(); lay(); r.f = requestAnimationFrame(go); };
   r.f = requestAnimationFrame(go);
@@ -297,6 +303,7 @@ function draw() {
   if (same) v.querySelector('.scr').scrollTop = sc; 
   if (S.tab === 'discover' && S.map) wireMap(); if (S.tab === 'saved') wireRack();
   const n = mineShows().filter((x) => !past(x)).length;
+  glass();
   $('tabs').innerHTML = [['discover', 'Discover', 'compass'], ['saved', 'Saved', 'mark']].map(([k, t, i]) => `<button data-tab="${k}" aria-current="${S.tab === k}">${ico(i)}${t}${k === 'saved' && n ? `<i>${n}</i>` : ''}</button>`).join('');
   $('moments').innerHTML = MOMENTS.map((m, i) => `<button data-m="${i}" aria-pressed="${i === S.m}"><b>${m.b}</b>${m.s}</button>`).join('');
 }
