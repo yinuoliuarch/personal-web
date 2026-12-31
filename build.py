@@ -90,6 +90,9 @@ def page(title, desc, up, body, here="", cls="", css="", js=""):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}web.css?v={V['web.css']}">
 {css}<script>{SWAP}</script>
 </head>
