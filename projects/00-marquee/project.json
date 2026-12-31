@@ -50,6 +50,8 @@
     ]
   ],
   "blurb": "An app for neighborhood events you can walk into",
+  "page": true,
+  "scripts": ["proto/poster-layout.js"],
   "case": [
     {
       "title": "People save more than they go to",

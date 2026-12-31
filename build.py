@@ -20,6 +20,7 @@ project.json
              {"type": "loop", "src": "loop.mp4", "poster": "loop.jpg"} or {"type": "image", "src": "cover.jpg"}
   "case"     sections of the story: title, text[], and any of figure + caption, quote + quote_by, table,
              phones [{"live": ... or "image": ..., "label": ...}]
+  "page"     true: the page is written by hand in page.html ({dir} is the project folder), with its own page.css and page.js
   Without "case", the story is the project's description, sections and images with their captions and credits.
 """
 import hashlib, html, json, shutil, sys
@@ -71,7 +72,7 @@ addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.hr
 mark(me||(from?slug(from.url):''));e.viewTransition.finished.finally(()=>mark(null))}})})()"""
 
 # ---------- page shell ----------
-def page(title, desc, up, body, here="", cls=""):
+def page(title, desc, up, body, here="", cls="", css="", js=""):
     home = f"{up}{IX}" or "./"
     cur = lambda k: ' aria-current="page"' if k == here else ""
     return f"""<!doctype html>
@@ -84,14 +85,14 @@ def page(title, desc, up, body, here="", cls=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <link rel="stylesheet" href="{up}web.css?v={V['web.css']}">
-<script>{SWAP}</script>
+{css}<script>{SWAP}</script>
 </head>
 <body{f' class="{cls}"' if cls else ''}>
 <header class="bar"><a href="{home}">{e(site["name"])}</a>
 <nav><a href="{up}work/{IX}"{cur("work")}>All work</a><a href="{up}about/{IX}"{cur("about")}>About</a></nav><span></span>
 <a href="mailto:{e(site["email"])}">Contact</a></header>
 {body}
-<script src="{up}web.js?v={V['web.js']}"></script>
+{js}<script src="{up}web.js?v={V['web.js']}"></script>
 </body>
 </html>
 """
@@ -220,6 +221,11 @@ def story(p):
 
 def project_page(f):
     p, up = P[f], "../../"
+    if p.get("page"):
+        d = p["dir"]; own = lambda n: f'{up}{d}/{n}?v={ver(d + "/" + n)}'
+        return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, (ROOT / d / "page.html").read_text(encoding="utf-8").replace("{dir}", up + d).rstrip(),
+                    css=f'<link rel="stylesheet" href="{own("page.css")}">\n',
+                    js="".join(f'<script src="{own(n)}"></script>\n' for n in p.get("scripts", []) + ["page.js"]))
     parts = story(p)
     mates = folders
     k = mates.index(f); nxt = [P[mates[(k + j) % len(mates)]] for j in (1, 2) if len(mates) > j]
