@@ -116,4 +116,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .lamp img + img { animation: none; } .gone span { transition: none; } }
 .panel .facts li { border: 0; padding: 3px 0; }
-.trio.one .phone iframe { border-radius: 36px; }
+/* a frosted bar inside two rounded clips shows square corners, so the panel does not clip: the phone is cut to a round top by itself */
+.part .trio.one { position: relative; overflow: visible; }
+.trio.one .phone { height: 390px; aspect-ratio: auto; border-radius: 22px 22px 0 0; box-shadow: none; background-size: 232px auto; background-position: 0 0; }
+.trio.one .phone iframe { height: 676px; } /* the whole app fits the part that shows */
+.trio.one::before { content: ""; position: absolute; left: calc(50% - 121px); top: 35px; width: 242px; height: 395px; border-radius: 27px 27px 0 0; background: #111; }
