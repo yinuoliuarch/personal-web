@@ -175,8 +175,8 @@ function stack(t) {
 }
 const setTitle = (t) => (memo[t] ||= stack(t || ' '));
 function poster(e, when, starts, H, lit) {
-  const L = setTitle(e.t), g = Math.round(75 + L.height);
-  return `<div class="po${lit ? ' lit' : ''}" style="height:${H}px;--g:${g}px;--pi:${ink(e)}">${art(e, 1)}<div class="sh" style="background:linear-gradient(180deg,rgb(var(--k)/.92) 0,rgb(var(--k)/.88) ${g - 8}px,rgb(var(--k)/.6) calc(${g + 14}px + var(--hz)),rgb(var(--k)/0) calc(${g + 40}px + var(--hz)*2.8))"></div><div class="bd"><div class="wn"><span>${when}</span><span class="st" style="color:${starts ? 'var(--ink)' : 'var(--mut)'}">${starts ? `Starts ${starts}` : 'Time not listed'}</span></div><h1 class="big" aria-label="${esc(e.t)}">${L.lines.map((l) => `<span class="ln" aria-hidden="true" style="height:${l.size * CAP}px"><span style="font-size:${l.size}px;font-stretch:${SHAPE}%;line-height:${l.size * CAP}px">${esc(l.text)}</span></span>`).join('')}</h1><p class="pl" style="line-height:22px">${esc(e.p)}</p></div></div>`;
+  const L = setTitle(e.t), g = Math.round(104 + L.height);
+  return `<div class="po${lit ? ' lit' : ''}" style="height:${H}px;--g:${g}px;--pi:${ink(e)}">${art(e, 1)}<div class="sh" style="background:linear-gradient(180deg,rgb(var(--k)/.92) 0,rgb(var(--k)/.88) ${g - 8}px,rgb(var(--k)/.6) calc(${g + 14}px + var(--hz)),rgb(var(--k)/0) calc(${g + 40}px + var(--hz)*2.8))"></div><div class="bd"><div class="wn"><span>${when}</span></div><h1 class="big" aria-label="${esc(e.t)}">${L.lines.map((l) => `<span class="ln" aria-hidden="true" style="height:${l.size * CAP}px"><span style="font-size:${l.size}px;font-stretch:${SHAPE}%;line-height:${l.size * CAP}px">${esc(l.text)}</span></span>`).join('')}</h1><p class="st big">${starts ? `Starts ${starts}.` : 'Time not listed.'}</p><p class="pl" style="line-height:22px">${esc(e.p)}</p></div></div>`;
 }
 const whenOf = (x) => { const o = dayName(x.d); return o.includes('Oct') ? o : `${o}, Oct ${x.d}`; };
 const scaled = (html, H, w) => `<div class="crop" style="width:${w}px;height:${H * w / 402}px"><div style="transform:scale(${w / 402});transform-origin:0 0;width:402px">${html}</div></div>`;
