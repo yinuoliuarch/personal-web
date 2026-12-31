@@ -269,4 +269,12 @@ blockquote { margin: 40px 0; padding-left: 24px; border-left: 3px solid var(--b)
 ::view-transition-old(pic), ::view-transition-new(pic) { width: 100%; height: 100%; object-fit: cover; animation-duration: .75s; }
 ::view-transition-old(work), ::view-transition-new(work) { width: 100%; height: 100%; object-fit: cover; }
 ::view-transition-old(title), ::view-transition-new(title) { width: auto; height: 100%; }
+/* nothing to follow: one page fades into the other */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: ease; }
+html:active-view-transition-type(fade)::view-transition-group(*), html:active-view-transition-type(fade)::view-transition-old(*), html:active-view-transition-type(fade)::view-transition-new(*) { animation-duration: .35s; animation-timing-function: ease; }
+@keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
+html:active-view-transition-type(fade)::view-transition { background: #fcfcfa; }
+html:active-view-transition-type(fade)::view-transition-old(*) { animation: vt-out .16s ease both; mix-blend-mode: normal; }
+html:active-view-transition-type(fade)::view-transition-new(*) { animation: vt-in .32s .12s ease both; mix-blend-mode: normal; }
+html:active-view-transition-type(fade)::view-transition-old(bar), html:active-view-transition-type(fade)::view-transition-new(bar) { animation-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
