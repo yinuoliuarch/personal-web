@@ -131,3 +131,12 @@ if (jot && note) {
 /* playground: the frog has four skins */
 const skin = document.querySelector('.skin');
 if (skin) { let k = 0; skin.addEventListener('click', () => document.dispatchEvent(new CustomEvent('role', { detail: k = (k + 1) % 4 }))); }
+
+/* home: the first work shows its top edge; if nobody scrolls for a while it lifts once */
+const peek = document.querySelector('.peek');
+if (peek) {
+  const top = () => document.documentElement.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', top, { passive: true }); top();
+  peek.addEventListener('click', e => { e.preventDefault(); document.querySelector(peek.hash).scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); });
+  if (!calm) setTimeout(() => { if (scrollY < 24) document.querySelector(peek.hash).animate([{ translate: '0 0' }, { translate: '0 -18px', easing: 'ease-in-out' }, { translate: '0 0' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, 4000);
+}
