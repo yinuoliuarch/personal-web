@@ -84,7 +84,7 @@
 @keyframes lamp { 0%, 14% { opacity: 0; } 17% { opacity: .8; } 19% { opacity: .35; } 24%, 90% { opacity: 1; } 100% { opacity: 0; } }
 /* decisions */
 .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; } .why dt { font-size: var(--s); color: var(--mute); margin-bottom: 4px !important; } .why dd { text-wrap: pretty; } .why > div:nth-child(3) dd { font-weight: 500; }
-.gone { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); margin-top: 56px; } .gone > p { font-size: 24px; line-height: 34px; letter-spacing: -.01em; } .gone > p:last-child { grid-column: span 2; margin: 0; } .gone span { display: block; transition: color .7s calc(var(--n) * .12s); }
+.gone { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); margin-top: 40px; } .gone > p { font-size: 22px; line-height: 28px; letter-spacing: -.01em; } .gone > p:last-child { grid-column: span 2; margin: 0; } .gone span { display: block; transition: color .7s calc(var(--n) * .12s); }
 .gone p:not(.b) span:nth-child(1) { color: #4a4a46; } .gone p:not(.b) span:nth-child(2) { color: #6d6d68; } .gone p:not(.b) span:nth-child(3) { color: #8e8e88; } .gone p:not(.b) span:nth-child(4) { color: #a9a9a3; } .gone p:not(.b) span:nth-child(5) { color: #c1c1bb; } .gone p:not(.b) span:nth-child(6) { color: #d5d5cf; } .gone p:not(.b) span:nth-child(7) { color: #e5e5e0; }
 .gone .b span:nth-child(1) { color: #8e8e88; } .gone .b span:nth-child(2) { color: #a4a49e; } .gone .b span:nth-child(3) { color: #b8b8b2; } .gone .b span:nth-child(4) { color: #c9c9c3; } .gone .b span:nth-child(5) { color: #d7d7d1; } .gone .b span:nth-child(6) { color: #e2e2dd; } .gone .b span:nth-child(7) { color: #ecece8; }
 .part .gone.whole span { color: var(--ink); }
@@ -116,8 +116,15 @@
 }
 @media (prefers-reduced-motion: reduce) { .lamp img + img { animation: none; } .gone span { transition: none; } }
 .panel .facts li { border: 0; padding: 3px 0; }
-/* a frosted bar inside two rounded clips shows square corners, so the panel does not clip: the phone is cut to a round top by itself */
-.part .trio.one { position: relative; overflow: visible; }
-.trio.one .phone { height: 390px; aspect-ratio: auto; border-radius: 22px 22px 0 0; box-shadow: none; background-size: 232px auto; background-position: 0 0; }
-.trio.one .phone iframe { height: 676px; } /* the whole app fits the part that shows */
-.trio.one::before { content: ""; position: absolute; left: calc(50% - 121px); top: 35px; width: 242px; height: 395px; border-radius: 27px 27px 0 0; background: #111; }
+/* the first screen arrives as the poster wall, the same picture as on home, and turns into the app */
+.stage.open > .fill { animation: wall .7s 1.15s both; } @keyframes wall { to { opacity: 0; } }
+.app { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: min(3.2cqw, 34px); margin: 0; padding: 0; list-style: none; --w: min(20.6cqw, (100cqh - 132px) * .46); }
+.app li { width: var(--w); animation: rise .8s calc(1.45s + var(--n) * .09s) cubic-bezier(.2,.8,.2,1) both; } @keyframes rise { from { opacity: 0; translate: 0 36px; } }
+.app img { display: block; width: 100%; height: auto; border-radius: calc(var(--w) * .105); box-shadow: 0 0 0 4px #111; margin-bottom: 18px; }
+.app b, .app span { display: block; font-size: 14px; line-height: 1.45; } .app b { font-weight: 600; } .app span { color: var(--mute); text-wrap: balance; }
+.part .trio.one { display: grid; justify-items: center; } .trio.one img { width: 232px; height: auto; border-radius: 24px; box-shadow: 0 0 0 5px #111; }
+@media (max-width: 900px) { .stage.open { container-type: normal; aspect-ratio: auto; } .stage.open > .fill { display: none; } .app { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 24px; --w: 100%; } .app img { border-radius: 18px; } }
+@media (prefers-reduced-motion: reduce) { .stage.open > .fill { animation: none; opacity: 0; } .app li { animation: none; } }
+/* the statement is as tall as the list: its first capital and last baseline sit on the first and last rows */
+.part .gone > .say { font-size: 64px; line-height: 70px; letter-spacing: -.035em; margin: -8px 0 0 -2px; }
+@container (max-width: 900px) { .part .gone > .say { font-size: 52px !important; } }
