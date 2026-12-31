@@ -161,22 +161,23 @@ function mini(x) {
 
 // ---- the poster: every title set by the same rules
 const memo = {};
-// A title is a stack: one letter shape throughout, and every line sized so it runs from edge to edge. The best break is the one whose lines stay closest in size.
-const W_ = 362, SHAPE = 92, CAP = 0.7, GAP = 9, SMALL_ = /^(A|AN|AND|AT|BY|DE|FOR|FROM|IN|OF|ON|OR|THE|TO|WITH|&)$/;
+// Every line has the same height and runs from edge to edge: the letters get narrower or wider to fill it. The best break keeps them closest to their normal width.
+const W_ = 362, TALL = 62, LO = 64, HI = 122, CAP = 0.7, GAP = 9, SMALL_ = /^(A|AN|AND|AT|BY|DE|FOR|FROM|IN|OF|ON|OR|THE|TO|WITH|&)$/;
 function stack(t) {
   const m = domMeasure(), w = t.toUpperCase().replace(/[“”"]/g, '').trim().split(/\s+/), N = PosterLayout.NAMES.filter((n) => w.join(' ').includes(n)); let best = null;
+  const set = (text) => { const at = (s) => m(text, TALL, s); if (at(LO) >= W_) return { text, size: TALL * W_ / at(LO), wide: LO }; if (at(HI) <= W_) return { text, size: Math.min(80, TALL * W_ / at(HI)), wide: HI }; let lo = LO, hi = HI; for (let i = 0; i < 12; i++) { const k = (lo + hi) / 2; if (at(k) > W_) hi = k; else lo = k; } return { text, size: TALL, wide: lo }; };
   for (let c = 0; c < 1 << Math.min(w.length - 1, 9); c++) {
     const L = [[w[0]]]; w.slice(1).forEach((q, i) => (c >> i & 1 ? L.push([q]) : L.at(-1).push(q))); if (L.length > 4) continue;
-    const lines = L.map((l) => l.join(' ')), size = lines.map((l) => Math.min(84, W_ / m(l, 100, SHAPE) * 100)), H = size.reduce((s, v) => s + v * CAP, 0) + GAP * (L.length - 1);
-    const cost = Math.log(Math.max(...size) / Math.min(...size)) + Math.max(0, H - 150) / 40 + Math.max(0, 28 - Math.min(...size)) / 12 + [0.5, 0.15, 0, 0.15][L.length - 1] + 0.6 * N.filter((n) => !lines.some((l) => l.includes(n))).length + 0.8 * L.filter((l) => l.every((q) => SMALL_.test(q))).length + size.filter((s) => s === 84).length * 0.3;
-    if (!best || cost < best.cost) best = { cost, height: H, lines: lines.map((text, i) => ({ text, size: size[i] })) };
+    const lines = L.map((l) => set(l.join(' '))), n = lines.length, H = lines.reduce((s, l) => s + l.size * CAP, 0) + GAP * (n - 1), S = lines.map((l) => l.size);
+    const cost = lines.reduce((s, l) => s + Math.abs(Math.log(l.wide / 95)), 0) / n + 2 * Math.log(Math.max(...S) / Math.min(...S)) + 2 * Math.log(TALL / Math.min(TALL, ...S)) + Math.max(0, H - 165) / 40 + [0.5, 0.15, 0, 0.15][n - 1] + 0.6 * N.filter((k) => !lines.some((l) => l.text.includes(k))).length + 0.8 * L.filter((l) => l.every((q) => SMALL_.test(q))).length;
+    if (!best || cost < best.cost) best = { cost, height: H, lines };
   }
   m.done(); return best;
 }
 const setTitle = (t) => (memo[t] ||= stack(t || ' '));
 function poster(e, when, starts, H, lit) {
   const L = setTitle(e.t), g = Math.round(104 + L.height);
-  return `<div class="po${lit ? ' lit' : ''}" style="height:${H}px;--g:${g}px;--pi:${ink(e)}">${art(e, 1)}<div class="sh" style="background:linear-gradient(180deg,rgb(var(--k)/.92) 0,rgb(var(--k)/.88) ${g - 8}px,rgb(var(--k)/.6) calc(${g + 14}px + var(--hz)),rgb(var(--k)/0) calc(${g + 40}px + var(--hz)*2.8))"></div><div class="bd"><div class="wn"><span>${when}</span></div><h1 class="big" aria-label="${esc(e.t)}">${L.lines.map((l) => `<span class="ln" aria-hidden="true" style="height:${l.size * CAP}px"><span style="font-size:${l.size}px;font-stretch:${SHAPE}%;line-height:${l.size * CAP}px">${esc(l.text)}</span></span>`).join('')}</h1><p class="st big">${starts ? `Starts ${starts}.` : 'Time not listed.'}</p><p class="pl" style="line-height:22px">${esc(e.p)}</p></div></div>`;
+  return `<div class="po${lit ? ' lit' : ''}" style="height:${H}px;--g:${g}px;--pi:${ink(e)}">${art(e, 1)}<div class="sh" style="background:linear-gradient(180deg,rgb(var(--k)/.92) 0,rgb(var(--k)/.88) ${g - 8}px,rgb(var(--k)/.6) calc(${g + 14}px + var(--hz)),rgb(var(--k)/0) calc(${g + 40}px + var(--hz)*2.8))"></div><div class="bd"><div class="wn"><span>${when}</span></div><h1 class="big" aria-label="${esc(e.t)}">${L.lines.map((l) => `<span class="ln" aria-hidden="true" style="height:${l.size * CAP}px"><span style="font-size:${l.size}px;font-stretch:${l.wide}%;line-height:${l.size * CAP}px">${esc(l.text)}</span></span>`).join('')}</h1><p class="st big">${starts ? `Starts ${starts}.` : 'Time not listed.'}</p><p class="pl" style="line-height:22px">${esc(e.p)}</p></div></div>`;
 }
 const whenOf = (x) => { const o = dayName(x.d); return o.includes('Oct') ? o : `${o}, Oct ${x.d}`; };
 const scaled = (html, H, w) => `<div class="crop" style="width:${w}px;height:${H * w / 402}px"><div style="transform:scale(${w / 402});transform-origin:0 0;width:402px">${html}</div></div>`;
