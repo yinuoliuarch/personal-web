@@ -161,10 +161,22 @@ function mini(x) {
 
 // ---- the poster: every title set by the same rules
 const memo = {};
-const setTitle = (t) => { if (!memo[t]) { const m = domMeasure(); memo[t] = layoutTitle(t || ' ', m) || { size: 34, height: 24, lines: [{ before: '', text: t.toUpperCase().slice(0, 26), after: '', stretch: 62 }] }; m.done(); } return memo[t]; };
+// A title is a stack: one letter shape throughout, and every line sized so it runs from edge to edge. The best break is the one whose lines stay closest in size.
+const W_ = 362, SHAPE = 92, CAP = 0.7, GAP = 9, SMALL_ = /^(A|AN|AND|AT|BY|DE|FOR|FROM|IN|OF|ON|OR|THE|TO|WITH|&)$/;
+function stack(t) {
+  const m = domMeasure(), w = t.toUpperCase().replace(/[“”"]/g, '').trim().split(/\s+/), N = PosterLayout.NAMES.filter((n) => w.join(' ').includes(n)); let best = null;
+  for (let c = 0; c < 1 << Math.min(w.length - 1, 9); c++) {
+    const L = [[w[0]]]; w.slice(1).forEach((q, i) => (c >> i & 1 ? L.push([q]) : L.at(-1).push(q))); if (L.length > 4) continue;
+    const lines = L.map((l) => l.join(' ')), size = lines.map((l) => Math.min(84, W_ / m(l, 100, SHAPE) * 100)), H = size.reduce((s, v) => s + v * CAP, 0) + GAP * (L.length - 1);
+    const cost = Math.log(Math.max(...size) / Math.min(...size)) + Math.max(0, H - 150) / 40 + Math.max(0, 28 - Math.min(...size)) / 12 + [0.5, 0.15, 0, 0.15][L.length - 1] + 0.6 * N.filter((n) => !lines.some((l) => l.includes(n))).length + 0.8 * L.filter((l) => l.every((q) => SMALL_.test(q))).length + size.filter((s) => s === 84).length * 0.3;
+    if (!best || cost < best.cost) best = { cost, height: H, lines: lines.map((text, i) => ({ text, size: size[i] })) };
+  }
+  m.done(); return best;
+}
+const setTitle = (t) => (memo[t] ||= stack(t || ' '));
 function poster(e, when, starts, H, lit) {
-  const L = setTitle(e.t), g = 72 + L.height, h = L.size * 0.7, sm = (t) => (t ? `<span style="font-size:${L.size / 2}px;font-stretch:100%;line-height:${h / 2}px">${esc(t)}</span>` : '');
-  return `<div class="po${lit ? ' lit' : ''}" style="height:${H}px;--g:${g}px">${art(e, 1)}<div class="sh" style="background:linear-gradient(180deg,rgb(var(--k)/.92) 0,rgb(var(--k)/.88) ${g - 8}px,rgb(var(--k)/.6) calc(${g + 14}px + var(--hz)),rgb(var(--k)/0) calc(${g + 40}px + var(--hz)*2.8))"></div><div class="bd"><div style="font-weight:500;line-height:22px;margin-bottom:12px">${when}</div><h1 class="big" aria-label="${esc(e.t)}">${L.lines.map((l) => `<span class="ln" aria-hidden="true" style="height:${h}px">${sm(l.before)}<span style="font-size:${L.size}px;font-stretch:${l.stretch}%;line-height:${h}px">${esc(l.text)}</span>${sm(l.after)}</span>`).join('')}</h1><p class="st big" style="color:${starts ? 'var(--ink)' : 'var(--mut)'}">${starts ? `Starts ${starts}.` : 'Time not listed.'}</p><p class="pl" style="line-height:22px">${esc(e.p)}</p></div></div>`;
+  const L = setTitle(e.t), g = Math.round(75 + L.height);
+  return `<div class="po${lit ? ' lit' : ''}" style="height:${H}px;--g:${g}px;--pi:${ink(e)}">${art(e, 1)}<div class="sh" style="background:linear-gradient(180deg,rgb(var(--k)/.92) 0,rgb(var(--k)/.88) ${g - 8}px,rgb(var(--k)/.6) calc(${g + 14}px + var(--hz)),rgb(var(--k)/0) calc(${g + 40}px + var(--hz)*2.8))"></div><div class="bd"><div class="wn"><span>${when}</span><span class="st" style="color:${starts ? 'var(--ink)' : 'var(--mut)'}">${starts ? `Starts ${starts}` : 'Time not listed'}</span></div><h1 class="big" aria-label="${esc(e.t)}">${L.lines.map((l) => `<span class="ln" aria-hidden="true" style="height:${l.size * CAP}px"><span style="font-size:${l.size}px;font-stretch:${SHAPE}%;line-height:${l.size * CAP}px">${esc(l.text)}</span></span>`).join('')}</h1><p class="pl" style="line-height:22px">${esc(e.p)}</p></div></div>`;
 }
 const whenOf = (x) => { const o = dayName(x.d); return o.includes('Oct') ? o : `${o}, Oct ${x.d}`; };
 const scaled = (html, H, w) => `<div class="crop" style="width:${w}px;height:${H * w / 402}px"><div style="transform:scale(${w / 402});transform-origin:0 0;width:402px">${html}</div></div>`;
@@ -257,7 +269,7 @@ let D = null;
 const SAMPLE = { t: 'Stoop Sing-Along', d: 24, h: 21, p: 'E 7th St, Aves A to B', c: [3.5, 7], g: 'kmic', sample: 1 };
 function addPage() {
   const nav = `<div class="nav"><button data-close aria-label="Close">${ico('x')}</button><span>Add a poster</span><i style="width:44px"></i></div>`;
-  if (!D) return `<div class="pg">${nav}<p class="lead">Seen a poster on the street? Photograph it, check four things, and it joins the map.</p><div class="fly" role="img" aria-label="Sample poster"><div class="flyer"><p>NEIGHBORS!! rain or shine (we hope)</p><b>Stoop<br>Sing-Along</b><p>bring a chair, a song &amp; something to share</p><p class="u">SAT. OCT 24<br>9 o’clock until the neighbors complain</p><p>E 7th btw A and B, look for the lights. All ages. No auditions. Kazoo provided.</p><p>questions? ask Lou</p></div></div><p class="lead" style="padding-top:8px;font-size:14.5px">A sample poster, not a real event.</p><div class="pad"><button class="btn" data-add="sample">Use the sample poster</button><label class="btn o">${ico('cam')}Choose a photo<input type="file" id="photo" accept="image/*"></label></div></div>`;
+  if (!D) return `<div class="pg cm">${nav}<button class="cam" data-add="sample" aria-label="Camera view. Tap to use the poster in it"><span class="wall"><i class="old"></i><i class="old b"></i><span class="flyer"><p>NEIGHBORS!! rain or shine (we hope)</p><b>Stoop<br>Sing-Along</b><p>bring a chair, a song &amp; something to share</p><p class="u">SAT. OCT 24<br>9 o’clock until the neighbors complain</p><p>E 7th btw A and B, look for the lights. All ages. No auditions. Kazoo provided.</p><p>questions? ask Lou</p></span></span><span class="vf"><i></i><i></i><i></i><i></i></span><small>Fit the poster in the frame</small></button><div class="pad bot"><label class="btn">${ico('cam')}Choose a photo<input type="file" id="photo" accept="image/*"></label></div></div>`;
   const W = $('ph').clientWidth, hrs = Array.from({ length: 31 }, (_, i) => 8 + i / 2);
   return `<div class="pg">${nav}<div id="live"></div>
   <label class="f"><span>What</span><input id="ft" maxlength="60" value="${esc(D.t)}" placeholder="Name of the event" autocomplete="off"></label>
