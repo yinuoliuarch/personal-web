@@ -24,14 +24,20 @@ let cur = null;
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); document.body.append(cur);
   let x = -99, y = -99;
+  /* first screen of home: the pointer is a solid dot that works as a lens. The first layer turns what is under it
+     to grey and flips it, the second adds blue, so paper shows blue and black letters show white. */
+  const lens = document.querySelector('.home .hero') ? ['lens', 'lens tint'].map(c => { const d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; }) : [];
   const look = () => {
-    const t = document.elementFromPoint(x, y)?.closest('[data-cur]');
+    const at = document.elementFromPoint(x, y), go = !!lens.length && scrollY < innerHeight * .4 && !!at?.closest('.hero, .bar'), t = go ? null : at?.closest('[data-cur]');
+    document.documentElement.classList.toggle('aim', go);
+    document.dispatchEvent(new CustomEvent('bait', { detail: go && !at.closest('canvas') ? { x, y } : null }));
+    if (go) { const s = at.closest('canvas') ? 44 : at.closest('h1') ? 76 : at.closest('a, button') ? 52 : at.closest('p') ? 40 : 22; lens.forEach(l => l.style.setProperty('--d', s + 'px')); }
     if (t) cur.textContent = t.dataset.cur;
     cur.classList.toggle('show', !!t);
   };
-  document.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.style.translate = `${x}px ${y}px`; look(); });
+  document.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; [cur, ...lens].forEach(l => { l.style.translate = `${x}px ${y}px`; }); look(); });
   addEventListener('scroll', look, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('show'));
+  document.documentElement.addEventListener('pointerleave', () => { cur.classList.remove('show'); document.documentElement.classList.remove('aim'); document.dispatchEvent(new CustomEvent('bait', { detail: null })); });
 }
 
 /* a set of views of one interface: a click goes to the next */
@@ -132,11 +138,9 @@ if (jot && note) {
 const skin = document.querySelector('.skin');
 if (skin) { let k = 0; skin.addEventListener('click', () => document.dispatchEvent(new CustomEvent('role', { detail: k = (k + 1) % 4 }))); }
 
-/* home: the first work shows its top edge; if nobody scrolls for a while it lifts once */
-const peek = document.querySelector('.peek');
-if (peek) {
-  const top = () => document.documentElement.classList.toggle('scrolled', scrollY > 24);
-  addEventListener('scroll', top, { passive: true }); top();
-  peek.addEventListener('click', e => { e.preventDefault(); document.querySelector(peek.hash).scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); });
-  if (!calm) setTimeout(() => { if (scrollY < 24) document.querySelector(peek.hash).animate([{ translate: '0 0' }, { translate: '0 -18px', easing: 'ease-in-out' }, { translate: '0 0' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, 4000);
-}
+/* home: the way down */
+const down = document.querySelector('.down');
+if (down) down.addEventListener('click', e => { e.preventDefault(); document.querySelector(down.hash).scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); });
+/* a click on the empty part of the first screen goes down too */
+const hero = document.querySelector('.home .hero');
+if (hero && down) hero.addEventListener('click', e => { if (matchMedia('(hover: hover)').matches && !e.target.closest('a, button, canvas') && !String(getSelection())) down.click(); });

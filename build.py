@@ -92,7 +92,7 @@ def page(title, desc, up, body, here="", cls="", css="", js=""):
 </head>
 <body{f' class="{cls}"' if cls else ''}>
 <header class="bar"><a href="{home}">{e(site["name"])}</a>
-<nav><a href="{f"{up}{IX}#work" if up else "#work"}">{"Work" if up else "Work ↓"}</a>{PLAY.format(up=up, on=cur("playground"))}</nav><span></span>
+<nav><a href="{f"{up}{IX}#work" if up else "#work"}">Work</a>{PLAY.format(up=up, on=cur("playground"))}</nav><span></span>
 <button type="button" class="jot" aria-haspopup="dialog">Leave a note</button></header>
 <dialog class="note" aria-label="Leave a note"><form method="dialog" data-to="{e(site["email"])}"><textarea name="note" rows="5" maxlength="1200" placeholder="Hello, a question, a frog fact…" aria-label="Your note" required></textarea>
 <input name="who" maxlength="80" placeholder="Your name, if you like" aria-label="Your name, optional" autocomplete="name"><p><small>Opens your mail app with the note filled in.</small><button class="go">Send</button></p></form></dialog>
@@ -161,12 +161,12 @@ def home():
     lines = "".join(f'<p class="intro ghost" aria-hidden="true">{e(r["intro"])}</p>' for r in R.values())
     body = f"""<main>
 <section class="hero">
-<canvas class="frog" data-cur="Spin me" role="img" aria-label="A green frog, slowly turning"></canvas>
+<canvas class="frog" role="img" aria-label="A green frog, slowly turning"></canvas>
 <div class="here"><p class="reach"><a class="mail" href="mailto:{e(site["email"])}">{e(site["email"])}</a><span class="out">{LINKS}</span></p>
 <p>{e(site["location"])}<br><span class="mute">{e(site["open_to"])}</span></p></div>
 <div><div class="same"><h1>{e(site["name"])} is <span class="art">{e(first["article"])}</span><br><button type="button" class="role"><span>{e(first["label"])}</span>{swap}</button></h1>{ghosts}</div>
 <div class="same"><p class="intro" aria-live="polite">{e(first["intro"])}</p>{lines}</div></div>
-<a class="peek" href="#{e(P[site["latest"][0]]["slug"])}" data-cur="See the work" aria-label="See the work"></a>
+<a class="down" href="#{e(P[site["latest"][0]]["slug"])}">Selected work <i aria-hidden="true">↓</i></a>
 </section>
 {slides}<section class="end" id="work" aria-label="All work">{work_list()}</section>
 </main>

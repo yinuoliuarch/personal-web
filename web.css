@@ -71,6 +71,11 @@ ul { list-style: none; }
 .cur { position: fixed; left: 0; top: 0; z-index: 50; padding: 8px 13px; margin: 14px 0 0 14px; border-radius: 99px; background: var(--b); color: var(--b-on);
   font: 500 var(--t1)/1 var(--sans); pointer-events: none; scale: 0; transition: scale .18s ease-out; }
 .cur.show { scale: 1; }
+/* first screen of home: the pointer is a solid dot, and what it passes over shows white on blue */
+.lens { --d: 22px; position: fixed; left: 0; top: 0; z-index: 60; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; pointer-events: none; opacity: 0;
+  transition: width .28s cubic-bezier(.2,.8,.2,1), height .28s cubic-bezier(.2,.8,.2,1), margin .28s cubic-bezier(.2,.8,.2,1), opacity .15s; -webkit-backdrop-filter: grayscale(1) invert(1) contrast(1.25); backdrop-filter: grayscale(1) invert(1) contrast(1.25); }
+.lens.tint { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--b); mix-blend-mode: lighten; box-shadow: 0 0 0 1px var(--b); }
+.aim .lens { opacity: 1; } .aim, .aim .hero, .aim .hero *, .aim .bar, .aim .bar * { cursor: none !important; }
 [data-cur] { cursor: pointer; }
 
 /* ---------- home ---------- */
@@ -84,7 +89,7 @@ html:has(.home) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 .frog { grid-column: 2; width: auto; height: calc(100% + 24px); aspect-ratio: 1.36; max-width: 100%; justify-self: end; align-self: end; display: block; touch-action: pan-y; cursor: grab; }
 .frog:active { cursor: grabbing; }
 .here { grid-column: 1; }
-.same { display: grid; }
+.same { display: grid; justify-items: start; }
 .same > * { grid-area: 1 / 1; }
 .same > h1 { align-self: end; }
 .ghost { visibility: hidden; pointer-events: none; }
@@ -111,22 +116,16 @@ html:has(.home) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 .out { display: flex; gap: 24px; margin-top: 16px; }
 .out a:hover { color: var(--b); }
 
-/* the first screen stops short, so the top of the first work shows below it */
-@media (min-width: 901px) {
-  .home { --peek: clamp(64px, 9.5vh, 88px); }
-  .home .hero { position: relative; height: calc(100vh - var(--peek)); height: calc(100dvh - var(--peek)); min-height: 500px; padding-bottom: 48px; }
-  .home .hero + .slide { margin-top: calc(-1 * var(--bar)); }
-  .peek { position: absolute; z-index: 4; left: 0; right: 0; top: 100%; height: var(--peek); }
-  .scrolled .peek { display: none; }
-  /* until the page moves, only the picture shows: the words wait, and the picture sits higher in its panel */
-  .home .hero + .slide .txt { transition: opacity .45s .1s; } .home .hero + .slide .stage > .fill { transition: translate .7s cubic-bezier(.2,.7,.2,1), opacity .6s; }
-  html:not(.scrolled) .home .hero + .slide .txt:not(:focus-within) { opacity: 0; } html:not(.scrolled) .home .hero + .slide .stage > .fill { opacity: .5; translate: 0 calc(24px - (100dvh - var(--bar) - 24px) * .09); }
-}
+/* a quiet way down, level with the last line of the intro */
+.hero { position: relative; } 
+.down { position: absolute; right: var(--edge); bottom: 40px; font-weight: 600; line-height: 1.45; } .down:hover { color: var(--b); }
+.down i { display: inline-block; font-style: normal; animation: down 2.6s ease-in-out 3s 3; } @keyframes down { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 5px; } }
+@media (max-width: 900px) { .down { display: none; } }
+@media (prefers-reduced-motion: reduce) { .down i { animation: none; } }
 
-/* home is set one step heavier, and so is the bar on every page, so it does not change between pages */
-.bar { font-weight: 600; } .jot { font-weight: 600; }
+/* titles and interface text are heavier than reading text; the bar is the same on every page */
+.bar, .jot { font-weight: 600; }
 .home .hero h1, .home .hero .h1, .home .role { font-weight: 500; }
-.home .intro, .home .txt p, .home .here, .home .facts, .home .row .mute, .home .kind, .home .year { font-weight: 500; }
 .home .mail, .home .out a, .home .txt h2, .home .row b, .home .group h2, .go { font-weight: 600; }
 
 /* ---------- all work and about: groups down the page ---------- */
