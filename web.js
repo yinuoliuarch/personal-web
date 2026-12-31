@@ -115,3 +115,19 @@ $$('.zoom').forEach(b => b.addEventListener('click', () => {
   d.addEventListener('click', () => d.close()); d.addEventListener('close', () => d.remove());
   document.body.append(d); d.showModal(); if (cur) cur.classList.remove('show');
 }));
+
+/* ---------- leave a note ---------- */
+const jot = document.querySelector('.jot'), note = document.querySelector('.note');
+if (jot && note) {
+  const form = note.querySelector('form');
+  jot.addEventListener('click', () => { note.showModal(); form.note.focus(); });
+  note.addEventListener('click', e => { if (e.target === note) note.close(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const who = form.who.value.trim();
+    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(who ? `A note from ${who}` : 'A note from your website')}&body=${encodeURIComponent(form.note.value.trim())}`;
+    note.close(); document.dispatchEvent(new Event('hop'));
+  });
+}
+/* playground: the frog has four skins */
+const skin = document.querySelector('.skin');
+if (skin) { let k = 0; skin.addEventListener('click', () => document.dispatchEvent(new CustomEvent('role', { detail: k = (k + 1) % 4 }))); }

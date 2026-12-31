@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the portfolio from site.json and projects/*/project.json. Standard library only.
 
-    python3 build.py            -> index.html, work/ (all work), about/, work/<slug>/
+    python3 build.py            -> index.html, work/<slug>/, playground/
     python3 build.py --local    -> the same, with links that also work when files are opened directly
 
 site.json
@@ -71,6 +71,9 @@ addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){const to=slug
 addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.href),from=window.navigation&&navigation.activation&&navigation.activation.from;
 mark(me||(from?slug(from.url):''));e.viewTransition.finished.finally(()=>mark(null))}})})()"""
 
+# the Playground page and its link exist only once site.json has a "play" entry
+PLAY = f'<a href="{{up}}playground/{IX}"{{on}}>Playground</a>' if site.get("play") else ""
+
 # ---------- page shell ----------
 def page(title, desc, up, body, here="", cls="", css="", js=""):
     home = f"{up}{IX}" or "./"
@@ -89,8 +92,10 @@ def page(title, desc, up, body, here="", cls="", css="", js=""):
 </head>
 <body{f' class="{cls}"' if cls else ''}>
 <header class="bar"><a href="{home}">{e(site["name"])}</a>
-<nav><a href="{up}work/{IX}"{cur("work")}>All work</a><a href="{up}about/{IX}"{cur("about")}>About</a></nav><span></span>
-<a href="mailto:{e(site["email"])}">Contact</a></header>
+<nav><a href="{f"{up}{IX}#work" if up else "#work"}">Work</a>{PLAY.format(up=up, on=cur("playground"))}</nav><span></span>
+<button type="button" class="jot" aria-haspopup="dialog">Leave a note</button></header>
+<dialog class="note" aria-label="Leave a note"><form method="dialog" data-to="{e(site["email"])}"><textarea name="note" rows="5" maxlength="1200" placeholder="Hello, a question, a frog fact…" aria-label="Your note" required></textarea>
+<input name="who" maxlength="80" placeholder="Your name, if you like" aria-label="Your name, optional" autocomplete="name"><p><small>Opens your mail app with the note filled in.</small><button class="go">Send</button></p></form></dialog>
 {body}
 {js}<script src="{up}web.js?v={V['web.js']}"></script>
 </body>
@@ -162,8 +167,7 @@ def home():
 <div><div class="same"><h1>{e(site["name"])} is <span class="art">{e(first["article"])}</span><br><button type="button" class="role"><span>{e(first["label"])}</span>{swap}</button></h1>{ghosts}</div>
 <div class="same"><p class="intro" aria-live="polite">{e(first["intro"])}</p>{lines}</div></div>
 </section>
-{slides}<section class="end"><a class="all" href="work/{IX}">All work →</a>
-<div class="rest">{"".join(row(f, "", "work/") for f in folders if f not in site["latest"])}</div><div class="contact">{MAIL}</div></section>
+{slides}<section class="end" id="work" aria-label="All work">{work_list()}</section>
 </main>
 <script src="frog.js?v={V['frog.js']}"></script>
 <script type="application/json" id="roles">{json.dumps(R, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>"""
@@ -177,20 +181,34 @@ def row(f, up, at):
             f'<span class="mute kind">{e(p.get("tag"))}</span><span class="mute year">{e(p["facts"][0][1])}</span></a>')
 
 # ---------- all work: one list in groups ----------
-def all_work():
+def work_list():
     out = ""
     for s in site["sections"]:
-        rows = "".join(row(f, "../", "") for f in s["projects"])
+        rows = "".join(row(f, "", "work/") for f in s["projects"])
         out += f'<section class="group"><h2>{e(s["title"])}</h2><div>{rows}</div></section>'
-    return page(f'All work — {site["name"]}', "All work by " + site["name"], "../", f'<main class="plain"><h1>All work</h1>{out}</main>', "work")
+    return out
 
-def about():
-    jobs = "".join(f'<li><span>{e(x["org"])}</span><span>{e(x["role"])}</span><span class="mute">{e(x["dates"].split(" · ")[0])}</span></li>' for x in site["experience"])
-    edu = "".join(f'<li><span>{e(x["name"])}</span><span>{e(x["sub"].split(" · ")[0])}</span><span class="mute">{e(x["sub"].split(" · ")[1])}</span></li>' for x in site["education"])
-    group = lambda t, c: f'<section class="group"><h2>{t}</h2><div>{c}</div></section>'
-    body = (f'<main class="plain"><h1>About</h1>' + group("", f'<p class="lead">{e(site["about"])}</p>') + group("Experience", f'<ul class="cv">{jobs}</ul>')
-            + group("Education", f'<ul class="cv">{edu}</ul>') + group("Contact", MAIL) + "</main>")
-    return page(f'About — {site["name"]}', site["about"], "../", body, "about")
+# ---------- playground: small things, each one can be used ----------
+def playground():
+    def tile(x):
+        k = x["kind"]
+        if k == "frog": top = '<canvas class="frog" data-cur="Drag me" role="img" aria-label="A green frog, slowly turning"></canvas>'
+        elif k == "type": top = '<div class="set"><div class="sheet"><p id="ttl" aria-live="polite"></p></div><label>Type any event name<input id="nm" maxlength="60" value="Frog Karaoke in the Garden" autocomplete="off"></label></div>'
+        else: top = img("images/play/" + x["src"], "../", x["title"])
+        text = f'<b>{e(x["title"])}</b><span class="mute">{e(x["text"])}</span>'
+        if k == "frog": text += '<button type="button" class="skin">Change its skin</button>'
+        if x.get("href"):
+            out = x["href"].startswith("http"); h = x["href"] if out else "../" + x["href"]
+            return f'<a class="toy {k}" data-cur="Open" href="{e(h)}" target="_blank" rel="noopener"><span class="pic">{top}</span><span class="cap2">{text}</span></a>'
+        return f'<div class="toy {"pet" if k == "frog" else k}"><div class="pic">{top}</div><p class="cap2">{text}</p></div>'
+    body = (f'<main class="play"><div class="txt"><h1>Playground</h1><p>{e(site["play"]["text"])}</p></div><div class="toys">' + "".join(tile(x) for x in site["play"]["items"]) + "</div></main>")
+    own = lambda n: f'../{n}?v={ver(n)}'
+    return page(f'Playground — {site["name"]}', site["play"]["text"], "../", body, "playground", "",
+                js=f'<script src="{own("projects/00-marquee/proto/poster-layout.js")}"></script>\n<script src="{own("projects/00-marquee/page.js")}"></script>\n<script src="../frog.js?v={V["frog.js"]}"></script>\n')
+
+# old addresses go to the home page
+def moved(to):
+    return f'<!doctype html>\n<html lang="en"><meta charset="utf-8"><title>{e(site["name"])}</title><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="https://yinuoliu.com/"><a href="{to}">{e(site["name"])}</a></html>\n'
 
 # ---------- one project ----------
 def zoom(p, file, up, cap, pad=False):
@@ -252,6 +270,7 @@ slugs = {p["slug"] for p in P.values()}
 for d in (ROOT / "work").glob("*/"):  # pages of projects no longer shown
     if d.name not in slugs: shutil.rmtree(d)
 for f in folders: write(f'work/{P[f]["slug"]}/index.html', project_page(f))
-write("work/index.html", all_work())
-write("about/index.html", about())
+write("work/index.html", moved("../#work"))
+write("about/index.html", moved("../"))
+if site.get("play"): write("playground/index.html", playground())
 print(f"wrote index.html and {len(folders)} projects")
