@@ -196,7 +196,7 @@ function eventPage(x) {
 }
 
 // ---- saved
-const mineShows = () => S.saved.map(byKey).filter(Boolean).sort((a, b) => a.d - b.d || (a.h ?? 99) - (b.h ?? 99));
+const mineShows = () => S.saved.map(byKey).filter((x) => x && (S.kind === 'All' || x.e.k === S.kind)).sort((a, b) => a.d - b.d || (a.h ?? 99) - (b.h ?? 99));
 const past = (x) => x.d < now().d || (x.d === now().d && state(x).s === 'over');
 const WHY = ['Too far', 'Ran late', 'Changed my mind', 'Couldn’t find it'];
 // One poster open, the others folded above and below it. p is the position in the row, whole numbers when at rest.
@@ -209,8 +209,9 @@ function foot(x) {
 }
 function savedView() {
   const A = mineShows(), n = A.filter((x) => !past(x)).length;
+  if (!A.length && S.kind !== 'All') return `<div class="scr">${top_()}<div class="empty"><p>Nothing saved of this type.</p></div></div>`;
   if (!A.length) return `<div class="scr"><div class="sh1"><h1 class="big">Saved</h1></div><div class="empty" style="padding-top:20px"><h2 class="big">Nothing saved yet</h2><p>Save something. We tell you once, when it is time to leave.</p><button class="btn" data-tab="discover">See what’s on</button></div></div>`;
-  return `<div class="scr" style="overflow:hidden"><div class="sh1"><h1 class="big">${n ? `${n} saved` : 'Saved'}</h1></div><div id="rack" tabindex="0" role="group" aria-label="Saved posters. Swipe up or down, or use the arrow keys">${A.map((x, i) => `<article class="cd${past(x) ? ' was' : ''}" data-i="${i}" data-k="${x.k}">${poster(x.e, whenOf(x), x.h === null ? '' : clock(x.h), 760, !past(x))}<i class="dm"></i><div class="fs"><span><b>${dayName(x.d).replace(', Oct', '')}</b>${x.h === null ? 'Time not listed' : clock(x.h)}</span><div><h2 class="big">${esc(x.e.t)}</h2><small>${past(x) && S.ans[x.k]?.done ? (S.ans[x.k].yes ? 'You made it' : 'Missed it') : esc(x.e.p)}</small></div></div><div class="cf">${foot(x)}</div><i class="eg"></i></article>`).join('')}${A.map((x, i) => (clash(A[i - 1], x) ? `<p class="cl2" data-i="${i}">${clash(A[i - 1], x)}</p>` : '')).join('')}</div></div>`;
+  return `<div class="scr" style="overflow:hidden">${top_()}<div id="rack" tabindex="0" role="group" aria-label="Saved posters. Swipe up or down, or use the arrow keys">${A.map((x, i) => `<article class="cd${past(x) ? ' was' : ''}" data-i="${i}" data-k="${x.k}">${poster(x.e, whenOf(x), x.h === null ? '' : clock(x.h), 760, !past(x))}<i class="dm"></i><div class="fs"><span><b>${dayName(x.d).replace(', Oct', '')}</b>${x.h === null ? 'Time not listed' : clock(x.h)}</span><div><h2 class="big">${esc(x.e.t)}</h2><small>${past(x) && S.ans[x.k]?.done ? (S.ans[x.k].yes ? 'You made it' : 'Missed it') : esc(x.e.p)}</small></div></div><div class="cf">${foot(x)}</div><i class="eg"></i></article>`).join('')}${A.map((x, i) => (clash(A[i - 1], x) ? `<p class="cl2" data-i="${i}">${clash(A[i - 1], x)}</p>` : '')).join('')}</div></div>`;
 }
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 // Only positions and opacity change while the cards move; sizes are set once, so the phone never has to redo the layout.
@@ -335,7 +336,7 @@ document.addEventListener('click', (ev) => {
   if (d.tab) { S.tab = d.tab; draw(); return; }
   if (d.types !== undefined) { const q = document.querySelector('.scr'), far = !S.map && q.scrollTop > 40; S.types = far || !S.types; opened = S.types; draw(); opened = 0; document.querySelector('.scr').scrollTop = 0; return; }
   if (d.kind) { S.kind = d.kind; S.sel = null; V = null; draw(); document.querySelector('.scr').scrollTop = 0; $('view').querySelector(`.kr [data-kind="${d.kind}"]`)?.focus({ preventScroll: true }); return; }
-  if (d.map) { S.map = d.map === '1'; draw(); return; }
+  if (d.map) { S.map = d.map === '1'; if (S.map) S.tab = 'discover'; draw(); return; }
   if (d.here !== undefined) { V = null; drawMap(); return; }
   if (d.zoom) { V.s *= +d.zoom; drawMap(); return; }
   if (d.pin) { const Q = mapList().filter((x) => x.e.c.join() === byKey(d.pin).e.c.join()); if (Q.length > 1) { S.sel = Q.some((x) => x.k === S.sel) ? S.sel : d.pin; drawMap(); toCard(true); $('sheet').innerHTML = `<div role="dialog" aria-label="${esc(Q[0].e.p)}" class="plc">${SX}<h2>${esc(Q[0].e.p)}</h2>${Q.map((x) => row(x, true)).join('')}</div>`; return; } const L = mapList().filter((x) => x.e.c.join() === byKey(d.pin).e.c.join()), i = L.findIndex((x) => x.k === S.sel); S.sel = i >= 0 ? L[(i + 1) % L.length].k : d.pin; drawMap(); toCard(true); return; }
