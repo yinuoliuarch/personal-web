@@ -157,7 +157,8 @@ def home():
     body = f"""<main>
 <section class="hero">
 <canvas class="frog" data-cur="Spin me" role="img" aria-label="A green frog, slowly turning"></canvas>
-<p class="here">{e(site["location"])}<br><span class="mute">{e(site["open_to"])}</span></p>
+<div class="here"><p class="reach"><a class="mail" href="mailto:{e(site["email"])}">{e(site["email"])}</a><span class="out">{LINKS}</span></p>
+<p>{e(site["location"])}<br><span class="mute">{e(site["open_to"])}</span></p></div>
 <div><div class="same"><h1>{e(site["name"])} is <span class="art">{e(first["article"])}</span><br><button type="button" class="role"><span>{e(first["label"])}</span>{swap}</button></h1>{ghosts}</div>
 <div class="same"><p class="intro" aria-live="polite">{e(first["intro"])}</p>{lines}</div></div>
 </section>

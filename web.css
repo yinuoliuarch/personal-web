@@ -94,7 +94,11 @@ html:has(.home) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 .role svg { width: .5em; height: .5em; flex: none; transition: rotate .35s; }
 .role:hover svg { rotate: 180deg; }
 .intro { max-width: 640px; margin-top: 24px; font-size: var(--t3); line-height: 1.45; }
-.here { font-size: var(--t1); padding-right: 40px; }
+.here { font-size: var(--t1); padding-right: 24px; }
+.reach { margin-bottom: 24px; }
+.mail { font-size: var(--t3); letter-spacing: -.015em; white-space: nowrap; }
+.mail:hover { color: var(--b); }
+.reach .out { gap: 16px; margin-top: 4px; }
 .end { display: grid; grid-template: auto 1fr / calc(var(--side) - var(--edge)) minmax(0, 1fr); padding: calc(var(--bar) + 40px) var(--edge) 40px; }
 .end .all { padding-top: 12px; }
 .contact { grid-column: 2; align-self: end; }
