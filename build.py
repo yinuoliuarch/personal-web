@@ -94,7 +94,7 @@ def page(title, desc, up, body, here="", cls="", css="", js=""):
 <header class="bar"><a href="{home}">{e(site["name"])}</a>
 <nav><a href="{f"{up}{IX}#work" if up else "#work"}">Work</a>{PLAY.format(up=up, on=cur("playground"))}</nav><span></span>
 <button type="button" class="jot" aria-haspopup="dialog">Leave a note</button></header>
-<dialog class="note" aria-label="Leave a note"><form method="dialog" data-to="{e(site["email"])}"><textarea name="note" rows="5" maxlength="1200" placeholder="Hello, a question, a frog fact…" aria-label="Your note" required></textarea>
+<dialog class="jotter" aria-label="Leave a note"><form method="dialog" data-to="{e(site["email"])}"><textarea name="note" rows="5" maxlength="1200" placeholder="Hello, a question, a frog fact…" aria-label="Your note" required></textarea>
 <input name="who" maxlength="80" placeholder="Your name, if you like" aria-label="Your name, optional" autocomplete="name"><p><small>Opens your mail app with the note filled in.</small><button class="go">Send</button></p></form></dialog>
 {body}
 {js}<script src="{up}web.js?v={V['web.js']}"></script>

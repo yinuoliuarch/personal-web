@@ -155,13 +155,13 @@ html:has(.home) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 
 /* ---------- leave a note: a card under the button, top right ---------- */
 .jot:hover { color: var(--b); }
-.note { position: fixed; inset: calc(var(--bar) - 4px) var(--edge) auto auto; margin: 0; width: min(340px, calc(100vw - 2 * var(--edge))); padding: 20px; border: 0; border-radius: var(--round); background: #fff; color: var(--ink); box-shadow: 0 16px 48px #0000002e; }
-.note::backdrop { background: #11111114; }
-.note[open] { animation: jot .35s cubic-bezier(.2,.8,.2,1); transform-origin: 90% 0; } @keyframes jot { from { opacity: 0; transform: translateY(-14px) rotate(2deg); } }
-.note textarea, .note input { display: block; width: 100%; padding: 0 0 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font: 400 var(--t2)/1.5 var(--sans); resize: none; outline: 0; }
-.note input { padding: 12px 0; } .note :is(textarea, input):focus { border-color: var(--b); } .note ::placeholder { color: #85857f; }
-.note form p { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; } .note small { font-size: 12px; line-height: 1.35; color: var(--mute); }
-@media (prefers-reduced-motion: reduce) { .note[open] { animation: none; } }
+.jotter { position: fixed; inset: calc(var(--bar) - 4px) var(--edge) auto auto; margin: 0; width: min(340px, calc(100vw - 2 * var(--edge))); padding: 20px; border: 0; border-radius: var(--round); background: #fff; color: var(--ink); box-shadow: 0 16px 48px #0000002e; }
+.jotter::backdrop { background: #11111114; }
+.jotter[open] { animation: jot .35s cubic-bezier(.2,.8,.2,1); transform-origin: 90% 0; } @keyframes jot { from { opacity: 0; transform: translateY(-14px) rotate(2deg); } }
+.jotter textarea, .jotter input { display: block; width: 100%; padding: 0 0 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font: 400 var(--t2)/1.5 var(--sans); resize: none; outline: 0; }
+.jotter input { padding: 12px 0; } .jotter :is(textarea, input):focus { border-color: var(--b); } .jotter ::placeholder { color: #85857f; }
+.jotter form p { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; } .jotter small { font-size: 12px; line-height: 1.35; color: var(--mute); }
+@media (prefers-reduced-motion: reduce) { .jotter[open] { animation: none; } }
 
 /* ---------- playground ---------- */
 .play { display: grid; grid-template-columns: calc(var(--side) - var(--edge)) minmax(0, 1fr); padding: var(--bar) var(--edge) var(--gap); }
