@@ -136,8 +136,12 @@ def words(p, up, home):
     facts = "".join(f'<li><span>{e(k)}</span><span>' + (f'<a href="{e(u[0])}" target="_blank" rel="noopener">{e(v)} ↗</a>' if u else e(v)) + "</span></li>"
                     for k, v, *u in (p["facts"][:2] if home else p["facts"]))
     text = p["overview"][:1] if home else p["overview"]
-    go = (f'<a class="go" href="work/{e(p["slug"])}/{IX}">{e(p.get("go", "See the project"))} →</a>' if home else "")
-    return f'<div class="txt"><{h} data-work="{e(p["slug"])}" data-part="title">{e(p["title"])}</{h}>{"".join(f"<p>{e(t)}</p>" for t in text)}{go}<ul class="facts">{facts}</ul></div>'
+    title = f'<{h} data-work="{e(p["slug"])}" data-part="title">{e(p["title"])}</{h}>'
+    if home:
+        go = p.get("go", "See the project")
+        verb = go.split()[0] if go.split()[0] in ("Read", "Watch") else "View"
+        title = f'<div class="name">{title}<a class="go" href="work/{e(p["slug"])}/{IX}" aria-label="{e(go)}: {e(p["title"])}">{verb}</a></div>'
+    return f'<div class="txt">{title}{"".join(f"<p>{e(t)}</p>" for t in text)}<ul class="facts">{facts}</ul></div>'
 
 # ---------- home: who, the latest three, and the way to the rest ----------
 LINKS = "".join(f'<a href="{e(l["href"])}" target="_blank" rel="noopener">{e(l["label"])} ↗</a>' for l in site["links"] if l["href"].startswith("http"))

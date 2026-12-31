@@ -8,13 +8,13 @@
   "location": "New York, NY",
   "instructors": [],
   "collaborators": [],
-  "role": "Product and design lead (two-person team)",
+  "role": "Product design & management (two-person team)",
   "tags": [
     "product",
     "customer discovery",
     "prototyping"
   ],
-  "summary": "Marquee is an app for small neighborhood events you can walk into. A case study in product design.",
+  "summary": "Marquee is a live guide to small events you can walk into. A case study in product design.",
   "description": [
     "Marquee helps New Yorkers get to small events nearby that they can just walk into."
   ],
@@ -23,7 +23,7 @@
   "cover": "cover.jpg",
   "images": [],
   "overview": [
-    "Marquee is an app for small neighborhood events you can walk into, like a garden concert or a book talk. People save an event, and one reminder comes while there is still time to walk over.",
+    "Marquee is a live guide to small events in your neighborhood that you can walk into. It shows people nearby why to go and when to leave, and hosts how many wanted to come.",
     "It starts in New York's East Village. The day after an event, Marquee asks whether they made it."
   ],
   "facts": [
@@ -33,7 +33,7 @@
     ],
     [
       "Role",
-      "Product and design, team of two with Tracy Mao, who leads data and engineering"
+      "Product design & management, with Tracy Mao on data and engineering"
     ],
     [
       "Tools",
@@ -51,7 +51,9 @@
   ],
   "blurb": "An app for neighborhood events you can walk into",
   "page": true,
-  "scripts": ["proto/poster-layout.js"],
+  "scripts": [
+    "proto/poster-layout.js"
+  ],
   "case": [
     {
       "title": "People save more than they go to",
@@ -168,12 +170,7 @@
   "tag": "Live prototype",
   "go": "Read the case study",
   "stage": {
-    "type": "phones",
-    "items": [
-      {
-        "live": "demo/index.html",
-        "still": "images/screen-first.webp"
-      }
-    ]
+    "type": "image",
+    "src": "images/wall.webp"
   }
 }
