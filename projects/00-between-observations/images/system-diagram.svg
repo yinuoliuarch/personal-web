@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21.750in" height="11.278in" viewBox="0 0 1080 560" xmlns:c2pa="http://c2pa.org/manifest">
+<g id="loop">
+<path d="M 782.00 98.00 L 800.00 98.00 L 800.00 528.00 L 162.00 528.00 L 162.00 98.00" fill="none" stroke="#C8FF2E" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 162.00 98.00 L 174.00 98.00" fill="none" stroke="#C8FF2E" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 174.00 98.00 L 168.01 100.53 L 168.01 95.47 Z" fill="#C8FF2E"/>
+<path d="M 782.00 432.00 L 800.00 432.00" fill="none" stroke="#C8FF2E" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<path d="M 800.00 432.00 L 794.01 434.53 L 794.01 429.47 Z" fill="#C8FF2E"/>
+</g>
+<g id="A">
+<rect x="178.00" y="83.00" width="132.00" height="30.00" fill="#121214" fill-opacity="0.86"/>
+<rect x="334.33" y="83.00" width="132.00" height="30.00" fill="#121214" fill-opacity="0.86"/>
+<rect x="490.67" y="83.00" width="132.00" height="30.00" fill="#121214" fill-opacity="0.86"/>
+<rect x="647.00" y="83.00" width="132.00" height="30.00" fill="#121214" fill-opacity="0.86"/>
+<path d="M 313.00 98.00 L 330.33 98.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 330.33 98.00 L 324.35 100.53 L 324.35 95.47 Z" fill="#121214"/>
+<path d="M 469.33 98.00 L 486.67 98.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 486.67 98.00 L 480.68 100.53 L 480.68 95.47 Z" fill="#121214"/>
+<path d="M 625.67 98.00 L 643.00 98.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 643.00 98.00 L 637.01 100.53 L 637.01 95.47 Z" fill="#121214"/>
+</g>
+<g id="B">
+<rect x="178.00" y="202.00" width="114.00" height="24.00" fill="none" stroke="#121214" stroke-width="0.9"/>
+<rect x="178.00" y="202.00" width="4.00" height="24.00" fill="#121214"/>
+<path d="M 235.00 245.00 L 235.00 266.00" fill="none" stroke="#121214" stroke-width="0.7" stroke-linejoin="round"/>
+<rect x="299.75" y="202.00" width="114.00" height="24.00" fill="none" stroke="#121214" stroke-width="0.9"/>
+<rect x="299.75" y="202.00" width="4.00" height="24.00" fill="#121214"/>
+<path d="M 356.75 245.00 L 356.75 266.00" fill="none" stroke="#121214" stroke-width="0.7" stroke-linejoin="round"/>
+<rect x="421.50" y="202.00" width="114.00" height="24.00" fill="none" stroke="#121214" stroke-width="0.9"/>
+<rect x="421.50" y="202.00" width="4.00" height="24.00" fill="#121214"/>
+<path d="M 478.50 245.00 L 478.50 266.00" fill="none" stroke="#121214" stroke-width="0.7" stroke-linejoin="round"/>
+<rect x="543.25" y="202.00" width="114.00" height="24.00" fill="none" stroke="#121214" stroke-width="0.9"/>
+<rect x="543.25" y="202.00" width="4.00" height="24.00" fill="#121214"/>
+<path d="M 600.25 245.00 L 600.25 266.00" fill="none" stroke="#121214" stroke-width="0.7" stroke-linejoin="round"/>
+<rect x="665.00" y="202.00" width="114.00" height="24.00" fill="none" stroke="#121214" stroke-width="0.9"/>
+<rect x="665.00" y="202.00" width="4.00" height="24.00" fill="#121214"/>
+<path d="M 722.00 245.00 L 722.00 266.00" fill="none" stroke="#121214" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M 235.00 266.00 L 722.00 266.00" fill="none" stroke="#121214" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 235.00 266.00 L 235.00 312.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 235.00 312.00 L 232.47 306.01 L 237.53 306.01 Z" fill="#121214"/>
+<rect x="178.00" y="312.00" width="138.00" height="28.00" fill="#121214" fill-opacity="0.86"/>
+<rect x="332.33" y="312.00" width="138.00" height="28.00" fill="#121214" fill-opacity="0.86"/>
+<rect x="486.67" y="312.00" width="138.00" height="28.00" fill="#121214" fill-opacity="0.86"/>
+<rect x="641.00" y="312.00" width="138.00" height="28.00" fill="#121214" fill-opacity="0.86"/>
+<path d="M 318.00 326.00 L 329.33 326.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 329.33 326.00 L 323.35 328.53 L 323.35 323.47 Z" fill="#121214"/>
+<path d="M 472.33 326.00 L 483.67 326.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 483.67 326.00 L 477.68 328.53 L 477.68 323.47 Z" fill="#121214"/>
+<path d="M 626.67 326.00 L 638.00 326.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 638.00 326.00 L 632.01 328.53 L 632.01 323.47 Z" fill="#121214"/>
+<path d="M 781.00 326.00 L 789.00 326.00 L 789.00 382.00 L 247.00 382.00" fill="none" stroke="#121214" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M 247.00 382.00 L 247.00 414.00" fill="none" stroke="#121214" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 247.00 414.00 L 244.47 408.01 L 249.53 408.01 Z" fill="#121214"/>
+<rect x="178.00" y="417.00" width="138.00" height="30.00" fill="none" stroke="#121214" stroke-width="1.4"/>
+<path d="M 401.33 382.00 L 401.33 414.00" fill="none" stroke="#121214" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 401.33 414.00 L 398.80 408.01 L 403.86 408.01 Z" fill="#121214"/>
+<rect x="332.33" y="417.00" width="138.00" height="30.00" fill="none" stroke="#121214" stroke-width="1.4"/>
+<path d="M 555.67 382.00 L 555.67 414.00" fill="none" stroke="#121214" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 555.67 414.00 L 553.14 408.01 L 558.20 408.01 Z" fill="#121214"/>
+<rect x="486.67" y="417.00" width="138.00" height="30.00" fill="none" stroke="#121214" stroke-width="1.4"/>
+<path d="M 710.00 382.00 L 710.00 414.00" fill="none" stroke="#121214" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 710.00 414.00 L 707.47 408.01 L 712.53 408.01 Z" fill="#121214"/>
+<rect x="641.00" y="417.00" width="138.00" height="30.00" fill="none" stroke="#121214" stroke-width="1.4"/>
+</g>
+<g id="null">
+<circle cx="884.00" cy="112.00" r="30.00" fill="none" stroke="#121214" stroke-width="2.4"/>
+<path d="M 850.00 146.00 L 918.00 78.00" fill="none" stroke="#121214" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<g id="text">
+<text x="24.00" y="30.00" font-family="Menlo, 'SF Mono', monospace" font-size="9.5" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">SYS / CASCADE</text>
+<text x="24.00" y="43.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">FIG. 01  SYSTEM DIAGRAM</text>
+<text x="24.00" y="107.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">A</text>
+<text x="56.00" y="94.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">EUROPA</text>
+<text x="56.00" y="107.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">a distant place</text>
+<text x="186.00" y="101.00" font-family="Menlo, 'SF Mono', monospace" font-size="7.5" font-weight="400" fill="#A8A8A4" text-anchor="start" letter-spacing="0">02</text>
+<text x="204.00" y="103.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E9E9E6" text-anchor="start" letter-spacing="0">Sensor</text>
+<text x="178.00" y="128.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">GALILEO SPACECRAFT,</text>
+<text x="178.00" y="139.50" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">1996-2003</text>
+<text x="342.33" y="101.00" font-family="Menlo, 'SF Mono', monospace" font-size="7.5" font-weight="400" fill="#A8A8A4" text-anchor="start" letter-spacing="0">03</text>
+<text x="360.33" y="103.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E9E9E6" text-anchor="start" letter-spacing="0">Comparator</text>
+<text x="334.33" y="128.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">PAPERS, MODELS,</text>
+<text x="334.33" y="139.50" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">RESEARCH</text>
+<text x="498.67" y="101.00" font-family="Menlo, 'SF Mono', monospace" font-size="7.5" font-weight="400" fill="#A8A8A4" text-anchor="start" letter-spacing="0">04</text>
+<text x="516.67" y="103.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E9E9E6" text-anchor="start" letter-spacing="0">Actuator</text>
+<text x="490.67" y="128.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">PRESS, FICTION,</text>
+<text x="490.67" y="139.50" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">CONVERSATION</text>
+<text x="655.00" y="101.00" font-family="Menlo, 'SF Mono', monospace" font-size="7.5" font-weight="400" fill="#A8A8A4" text-anchor="start" letter-spacing="0">05</text>
+<text x="673.00" y="103.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E9E9E6" text-anchor="start" letter-spacing="0">Environment</text>
+<text x="647.00" y="128.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">ATTENTION, FUNDING,</text>
+<text x="647.00" y="139.50" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">THE NEXT MISSION</text>
+<text x="647.00" y="151.00" font-family="Menlo, 'SF Mono', monospace" font-size="7.6" font-weight="400" fill="#4A4A48" text-anchor="start" letter-spacing="0">NEXT SENSOR: EUROPA CLIPPER</text>
+<text x="24.00" y="185.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">B</text>
+<text x="56.00" y="172.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">CASCADE</text>
+<text x="56.00" y="185.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">an instrument reads</text>
+<text x="56.00" y="217.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">01  SOURCES</text>
+<text x="188.00" y="217.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">PLANETARY DATA</text>
+<text x="178.00" y="239.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">547 READABLE IMAGES</text>
+<text x="309.75" y="217.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">OPENALEX</text>
+<text x="299.75" y="239.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">4346 PAPERS</text>
+<text x="431.50" y="217.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">NASA PRESS IMAGES</text>
+<text x="421.50" y="239.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">543 RELATED NEWS</text>
+<text x="553.25" y="217.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">PUBLIC DISCOURSE</text>
+<text x="543.25" y="239.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">100+ RELATED ITEMS</text>
+<text x="675.00" y="217.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">HISTORY ARCHIVE</text>
+<text x="665.00" y="239.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">1610 ONWARD</text>
+<text x="243.00" y="282.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="400" fill="#4A4A48" text-anchor="start" letter-spacing="0">collected</text>
+<text x="56.00" y="329.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">02  PROCESSING</text>
+<text x="187.00" y="329.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="700" fill="#E9E9E6" text-anchor="start" letter-spacing="0">PYTHON PIPELINE</text>
+<text x="341.33" y="329.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="700" fill="#E9E9E6" text-anchor="start" letter-spacing="0">IMAGES PROCESS</text>
+<text x="495.67" y="329.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="700" fill="#E9E9E6" text-anchor="start" letter-spacing="0">READ THROUGH MACHINE</text>
+<text x="650.00" y="329.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="700" fill="#E9E9E6" text-anchor="start" letter-spacing="0">CREATE RELATIONS</text>
+<text x="56.00" y="435.00" font-family="Menlo, 'SF Mono', monospace" font-size="8.5" font-weight="700" fill="#121214" text-anchor="start" letter-spacing="0">03  OUTPUTS</text>
+<text x="247.00" y="437.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#121214" text-anchor="middle" letter-spacing="0">ATLAS</text>
+<text x="178.00" y="462.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">WEB: RECORDS, FICTION,</text>
+<text x="178.00" y="473.50" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">VOICES, CASCADE</text>
+<text x="401.33" y="437.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#121214" text-anchor="middle" letter-spacing="0">FILM</text>
+<text x="332.33" y="462.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">BLENDER, 2 MIN</text>
+<text x="555.67" y="437.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#121214" text-anchor="middle" letter-spacing="0">POSTER</text>
+<text x="486.67" y="462.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">24 x 36 IN</text>
+<text x="710.00" y="437.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#121214" text-anchor="middle" letter-spacing="0">INSTALLATION</text>
+<text x="641.00" y="462.00" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">IPAD, PROJECTION,</text>
+<text x="641.00" y="473.50" font-family="Menlo, 'SF Mono', monospace" font-size="8" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">PRINTED SURFACES</text>
+<text x="850.00" y="176.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" fill="#121214">In mathematics, <tspan font-family="Menlo, 'SF Mono', monospace">∅</tspan> names a set</text>
+<text x="850.00" y="189.60" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">with nothing in it.</text>
+<text x="850.00" y="212.20" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">It stands for Europa – the source</text>
+<text x="850.00" y="225.80" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">every record refers to, and the one</text>
+<text x="850.00" y="239.40" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">thing no record contains.</text>
+<text x="850.00" y="262.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">No probe has touched its surface,</text>
+<text x="850.00" y="275.60" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">no sample has returned, so every</text>
+<text x="850.00" y="289.20" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">image, paper and headline is a</text>
+<text x="850.00" y="302.80" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">reading of a reading. The cascade</text>
+<text x="850.00" y="316.40" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">is built around this absence. Each</text>
+<text x="850.00" y="330.00" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">reading, whether it says yes or no,</text>
+<text x="850.00" y="343.60" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">adds another layer around the empty</text>
+<text x="850.00" y="357.20" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">centre, and the question of life</text>
+<text x="850.00" y="370.80" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">stays open because the centre</text>
+<text x="850.00" y="384.40" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#121214" text-anchor="start" letter-spacing="0">cannot be checked.</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowY2YzNTBmZC0wOGU0LTRmMDAtOTU2ZC1kOGM5ZjhiZmQ0MWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBWYaYHiNjzsGTgv83Fm7koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNDc1YWY4My00YmMwLTQ0MzgtYTE2YS1lZGIzYmU2NTAyMTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoWSRdKK+a00EwyJcY08P2TAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggtaRDGahDwPwO4ydCL1lcp8BgSbRUlOdfDN0Y4ecp/9CkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAz1xGgqA+EYTrictTpTFXkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKBCQIbo+fepi40wfhSztPUpJ8arNFbi9ti5ZVt5xHk1ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUnWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjBjZjM1MGZkLTA4ZTQtNGYwMC05NTZkLWQ4YzlmOGJmZDQxYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk5OTlkZTcxLWQ2ZWEtNDI4OC04ZmEzLWU5YmFiZWQ5MWM2YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC1pEMZqEPA/A7jJ0IvWVynwGBJtFSU518M3Rjh5yn/0KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg0zH0NOQDeXl48f8eq7ajoH4QG3JITZrOO0/mR9cJyySiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggss3OuGkZOFZvHx3cFJnpMXdaao6OH6uzJN8rEiQnbId0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJ2bRsAJsD00XvlmeAPo/NzDJVAQNUdPRc9tW21Ob9bHc6hQqZYQesHYUqLojPU0Niqz5oIfaHTL8j7XuB+t9Pk=</c2pa:manifest></metadata></svg>
