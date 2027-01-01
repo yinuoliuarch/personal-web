@@ -53,13 +53,10 @@
   "tag": "Interactive",
   "go": "Read the case study",
   "stage": {
-    "type": "views",
-    "items": [
-      [
-        "images/atlas-home.webp",
-        "By time"
-      ]
-    ]
+    "type": "loop",
+    "src": "images/opening.mp4",
+    "poster": "images/opening.webp",
+    "label": "Cascade, silent excerpts from the film"
   },
   "page": true
 }

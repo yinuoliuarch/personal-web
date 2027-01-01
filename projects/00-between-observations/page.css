@@ -1,7 +1,8 @@
-/* Cascade: the atlas sits straight on the page, with no box around it. Lime is a machine's reading, blue is NASA's selection. */
+/* Cascade: the film opens the page, the atlas sits straight on it, with no box around it. Lime is a machine's reading, blue is NASA's selection. */
 .story { --lime: #b8ff2e; }
-.stage.bare { background: none; border-radius: 0; }
-.stage.bare figure { inset: 0 0 44px; } .stage.bare figure img { border-radius: 0; }
+.stage.bare { background: none; border-radius: 0; aspect-ratio: 1.33; margin-bottom: 64px; }
+.stage.bare figure { inset: 0 0 44px; } .part .stage.bare figure { margin: 0; translate: none; } .part .stage.bare figure:not(.on) { opacity: 0; } .stage.bare figure img { border-radius: 0; }
+.part .stage.bare .cap { margin: 0; max-width: none; font-size: var(--t1); }
 .stage.bare .cap { left: 0; right: 0; bottom: 4px; }
 .split #top { margin-bottom: 64px; }
 .story .brief { font-size: var(--t4); line-height: 1.4; letter-spacing: -.01em; max-width: 44em; margin: 0 0 clamp(96px, 11vw, 176px); }
