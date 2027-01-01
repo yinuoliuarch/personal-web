@@ -50,105 +50,11 @@
   "tag": "Live tool",
   "go": "Read the case study",
   "stage": {
-    "type": "live",
-    "src": "live.html"
+    "type": "loop",
+    "src": "opening.mp4",
+    "poster": "cover.jpg",
+    "once": true,
+    "label": "Tiny Greens: a garden map gets its tree shade, a few plants come up, and the logo is drawn in crayon"
   },
-  "case": [
-    {
-      "title": "You can join the garden on your block",
-      "text": [
-        "The East Village has 38 active community gardens in the city's data. Anyone can ask to join a GreenThumb garden, and the gardens are open to the public at least 20 hours a week from April to October. From the sidewalk, you can't tell any of that, or what would grow there.",
-        "Sun is the first thing to know. These gardens sit between buildings, so two beds a few meters apart can get very different light.",
-        "That gave me the question for the project: can someone who lives nearby see what they could plant before they walk in?"
-      ]
-    },
-    {
-      "title": "Four versions before this one",
-      "text": [
-        "The project started in July as a Ladybug study of one garden in Grasshopper. It worked, but only for people with Rhino. Each version after that changed how much someone had to understand before they could plant something."
-      ],
-      "table": [
-        [
-          "A prototype in Figma",
-          "It sorted the gardens from shade to sun. It was useful but plain, and it opened with a list instead of a place."
-        ],
-        [
-          "A crayon neighborhood",
-          "The moving plants and the talking frog were tiring to look at, and it read as a children's game."
-        ],
-        [
-          "Plants all over the soil",
-          "They covered the sunlight, which is the thing people came to see."
-        ],
-        [
-          "Sunlight on the soil",
-          "This was the right picture, but too many colors around it competed with it."
-        ]
-      ],
-      "figure": "images/versions.webp",
-      "caption": "The four versions, from first to last."
-    },
-    {
-      "title": "The sunlight is the picture",
-      "text": [
-        "The soil itself carries the data. Its color is the hours of direct sun in the chosen month, drawn in the same crayon as the houses around it. One small plant marks the spot, and the rest stay in the panel.",
-        "Drag the sun along the day and the shadows move across the garden. I kept the crayon and made everything around it calmer, with one blue line and a small set of colors."
-      ],
-      "images": [
-        {
-          "file": "images/noon.webp",
-          "caption": "Dias Y Flores in May, with the shadows at 1 pm."
-        }
-      ]
-    },
-    {
-      "title": "From one garden in Grasshopper to 38 in a browser",
-      "text": [
-        "Garden boundaries and building heights come from New York City open data. Python scripts inside Grasshopper place them in one model and pick a garden with the buildings around it.",
-        "A small sun engine follows the sun through the day, from April to October, and checks whether anything is in the way. The browser runs it for the spot you click. Each crop is then checked against the sun during its own growing days, not a yearly average."
-      ],
-      "figure": "images/gardens.webp",
-      "caption": "All 38 gardens at one scale, sorted by their average sun in June, with buildings and trees counted."
-    },
-    {
-      "title": "Trees took away more than half the sun",
-      "text": [
-        "The first live version counted only buildings. Across the 38 gardens it gave an average of 6.1 hours of sun a day in June.",
-        "Then I added trees. The city's 2014 laser scan shows the height of everything above the ground. From it came 868 trees in and around the gardens, each with a position, a crown size and a height. With their shade, the June average fell to 2.8 hours."
-      ],
-      "images": [
-        {
-          "file": "images/scan.webp",
-          "caption": "From laser points to tree shade, in Francisco “Pancho” Ramos Community Garden."
-        },
-        {
-          "file": "images/trees.webp",
-          "caption": "The same spot in May. The best match changes from tomatoes to root vegetables."
-        }
-      ]
-    },
-    {
-      "title": "Some gardens lost almost all of it",
-      "text": [
-        "Green Oasis Garden went from 8.7 hours to 1.3, because large trees cover most of it. Campos Garden lost less than an hour. The same crop list could not work for both.",
-        "So the map always counts the trees. People need the light that is really there, not what the buildings alone would leave."
-      ],
-      "figure": "images/per-garden.webp",
-      "caption": "Average direct sun a day in June for each garden, with and without trees."
-    },
-    {
-      "title": "How I used AI",
-      "text": [
-        "I built the web version with Claude Code. I tried each direction as a working page, then decided what to keep by using it.",
-        "Inside the tool, a free language model answers questions such as “Can I grow rosemary here?” It gets the spot's sun hours from the map with every question, and it is told not to invent them. Early on it refused to talk about any plant outside my list, so I gave it the sun needs of more common plants."
-      ]
-    },
-    {
-      "title": "What I don't know yet",
-      "text": [
-        "No gardener has used it. I plan to show it to garden members next.",
-        "The trees are from 2014, so some have grown and some are gone. The sun hours have not been checked against Ladybug for the same garden, and about ten crops still need a source for their days to harvest."
-      ]
-    }
-  ]
+  "page": true
 }
