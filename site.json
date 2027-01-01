@@ -118,7 +118,8 @@
   },
   "latest": [
     "00-marquee",
-    "00-between-observations"
+    "00-between-observations",
+    "02-diffuse-blocks"
   ],
   "sections": [
     {

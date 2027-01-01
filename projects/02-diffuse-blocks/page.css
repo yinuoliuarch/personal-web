@@ -1,0 +1,35 @@
+/* only for the Diffuse Blocks page: the same split as the Marquee page, words held left, work right */
+@media (max-height: 760px) { .txt.panel p { font-size: var(--t1); line-height: 1.5; } }
+@media (min-width: 901px) {
+  .story { padding: var(--bar) var(--edge) 24px; }
+  .panel { position: sticky; top: var(--bar); align-self: start; height: calc(100dvh - var(--bar) - 24px); min-height: 0; }
+  .open { height: calc(100dvh - var(--bar) - 24px); min-height: 440px; margin-bottom: 112px; }
+}
+.open, .part { scroll-margin-top: 0; }
+.index { position: relative; top: auto; margin: 12px 0 24px; padding: 0; }
+.index a { padding: 3px 0; line-height: 20px; } .index a.on { padding-left: 14px; }
+.panel .facts li { border: 0; padding: 3px 0; }
+.story article { container-type: inline-size; }
+.story article > .part { margin-bottom: 112px; } .story article > .part:last-child { margin-bottom: 72px; }
+.part h2 { font: 500 24px/1.2 var(--sans); letter-spacing: -.015em; margin: 0 0 12px; }
+.part .lead2 { font-size: 17px; line-height: 1.45; color: var(--mute); margin: 0 0 32px; max-width: none; }
+
+.how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 48px; align-items: start; }
+.part .pins { position: relative; margin: 0; } .pins img { width: 100%; height: auto; border-radius: var(--round); }
+.pins i, .how li::before { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--b); color: var(--b-on); font: 600 13px/1 var(--sans); }
+.pins i { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
+.how ol { margin: 0; padding: 0; list-style: none; counter-reset: n; font-size: 15px; line-height: 1.5; }
+.how li { counter-increment: n; display: grid; grid-template-columns: 26px 1fr; gap: 0 14px; padding: 14px 0; border-top: 1px solid var(--line); } .how li:first-child { border: 0; padding-top: 0; }
+.how li::before { content: counter(n); grid-row: span 2; } .how b { font-weight: 600; } .how span { grid-column: 2; color: var(--mute); }
+
+/* the pictures are small originals, so they are shown near their own size on black */
+.stacks { padding: 24px; border-radius: var(--round); background: #000; color: #f3f3ef; }
+.pick { display: flex; gap: 8px; } .pick button { padding: 9px 16px; border-radius: 99px; background: #262624; font-size: var(--t1); font-weight: 500; line-height: 1.2; } .pick [aria-pressed=true] { background: #f3f3ef; color: #111; } .pick button:focus-visible { outline-color: #f3f3ef; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; align-items: center; gap: 48px; margin: 24px 0; } .pair img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.part .stacks .note { margin: 0 auto; max-width: 888px; font-size: 15px; line-height: 1.5; color: #c9c8c0; }
+.rows { display: grid; gap: 12px; margin-top: 24px; } .part .rows figure { margin: 0; } .rows img { width: 100%; height: auto; border-radius: var(--round); }
+.rows figcaption { margin: 8px 0 12px; }
+
+@container (max-width: 760px) { .how { grid-template-columns: minmax(0, 1fr); gap: 28px; } .pair { gap: 20px; } }
+@container (max-width: 520px) { .pair { grid-template-columns: minmax(0, 340px); gap: 8px; margin: 12px 0 16px; } .pair img:first-child { aspect-ratio: 3 / 2; } .stacks { padding: 16px; } .pick button { padding: 9px 13px; } }
+@media (max-width: 900px) { .story { padding: calc(var(--bar) + 16px) var(--edge) 64px; } .index { display: none; } .open { margin-bottom: 64px; } .story article > .part { margin-bottom: 72px; } }
