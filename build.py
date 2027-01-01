@@ -238,14 +238,16 @@ def zoom(p, file, up, cap, pad=False):
             f'<figcaption>{e(cap)}</figcaption></figure>')
 
 def part(p, i, s, up):
-    out = f'<section class="part" id="s{i}"><h2>{e(s["title"])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in s.get("text", []))
+    text = "".join(f"<p>{e(t)}</p>" for t in s.get("text", []))
+    if len(s.get("text", [])) > 1 and not s.get("film"): text = f'<div class="text">{text}</div>'
+    out = f'<section class="part" id="s{i}">' + ('<div class="reel"><div>' if s.get("film") else "") + f'<h2>{e(s["title"])}</h2>' + text + ("</div>" if s.get("film") else "")
     if s.get("quote"): out += f'<blockquote><p>{e(s["quote"])}</p><footer>{e(s.get("quote_by"))}</footer></blockquote>'
     out += "".join(f"<p>{e(t)}</p>" for t in s.get("after", []))
     if s.get("table"): out += '<dl class="pairs">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(t)}</dd></div>" for a, t in s["table"]) + "</dl>"
     if s.get("figure"): out += zoom(p, s["figure"], up, s.get("caption"), True)
     if s.get("phones"): out += '<div class="trio">' + "".join(f'<div>{phone(p, x if "live" in x else x["image"], up)}<p>{e(x["label"])}</p></div>' for x in s["phones"]) + "</div>"
     if s.get("film"):
-        f = s["film"]; out += f'<figure><video class="film" src="{up}{e(p["dir"])}/{e(f["file"])}" poster="{up}{e(p["dir"])}/{e(f["poster"])}" controls playsinline preload="metadata"></video></figure>'
+        f = s["film"]; out += f'<figure><video class="film" src="{up}{e(p["dir"])}/{e(f["file"])}" poster="{up}{e(p["dir"])}/{e(f["poster"])}" controls playsinline preload="metadata"></video></figure></div>'
     if s.get("images"):
         cells = ""
         for im in s["images"]:
@@ -264,21 +266,23 @@ def story(p):
 
 def project_page(f):
     p, up = P[f], "../../"
+    mates = folders
+    k = mates.index(f); nxt = [P[mates[(k + j) % len(mates)]] for j in (1, 2) if len(mates) > j]
+    more = "".join(f'<a href="../{e(q["slug"])}/{IX}">{thumb(q, up)}<b>{e(q["title"])}</b><br><span class="mute">{e(q["blurb"])}</span></a>' for q in nxt)
+    after = f'<nav class="next" aria-label="More projects">{more}</nav>'
     if p.get("page"):
         d = p["dir"]; own = lambda n: f'{up}{d}/{n}?v={ver(d + "/" + n)}'
-        return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, (ROOT / d / "page.html").read_text(encoding="utf-8").replace("{dir}", up + d).rstrip(),
+        return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, (ROOT / d / "page.html").read_text(encoding="utf-8").replace("{dir}", up + d).replace("</article>", after + "</article>", 1).rstrip(),
                     css=f'<link rel="stylesheet" href="{own("page.css")}">\n',
                     js="".join(f'<script src="{own(n)}"></script>\n' for n in p.get("scripts", []) + ["page.js"]))
     parts = story(p)
-    mates = folders
-    k = mates.index(f); nxt = [P[mates[(k + j) % len(mates)]] for j in (1, 2) if len(mates) > j]
     index = "".join(f'<a href="#s{i}">{e(s["title"])}</a>' for i, s in enumerate(parts)) if len(parts) > 1 else ""
-    more = "".join(f'<a href="../{e(q["slug"])}/{IX}">{thumb(q, up)}<b>{e(q["title"])}</b><br><span class="mute">{e(q["blurb"])}</span></a>' for q in nxt)
+    if index: index = '<a href="#top">Overview</a>' + index
+    left = words(p, up, False).replace('class="txt"', 'class="txt panel"').replace('<ul class="facts">', f'<nav class="index" aria-label="Sections">{index}</nav><ul class="facts">')
     body = f"""<main>
-<section class="slide" id="top">{words(p, up, False)}{staged(p, up, False)}</section>
-<div class="story"><nav class="index" aria-label="Sections">{index}</nav>
-<article>{"".join(part(p, i, s, up) for i, s in enumerate(parts))}
-<nav class="next" aria-label="More projects">{more}</nav></article></div>
+<div class="story split">{left}
+<article>{staged(p, up, False).replace("<div ", '<div id="top" ', 1)}{"".join(part(p, i, s, up) for i, s in enumerate(parts))}
+{after}</article></div>
 </main>"""
     return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, body)
 
