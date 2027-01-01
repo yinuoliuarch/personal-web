@@ -186,7 +186,7 @@ def home():
 <p>{e(site["location"])}<br><span class="mute">{e(site["open_to"])}</span></p></div>
 <div><div class="same"><h1>{e(site["name"])} is <span class="art">{e(first["article"])}</span><br><button type="button" class="role"><span>{e(first["label"])}</span>{swap}</button></h1>{ghosts}</div>
 <div class="same"><p class="intro" aria-live="polite">{intro(first)}</p>{lines}</div></div>
-<a class="down" href="#{e(P[site["latest"][0]]["slug"])}">Selected work <i aria-hidden="true">↓</i></a>
+<a class="down" href="#{e(P[site["latest"][0]]["slug"])}"><span>Selected work</span> <i aria-hidden="true">↓</i></a>
 </section>
 {slides}<section class="end" id="work" aria-label="All work">{work_list()}{method()}</section>
 </main>
