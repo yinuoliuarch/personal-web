@@ -140,10 +140,9 @@
       ]
     },
     {
-      "title": "Film and installation",
+      "title": "Film",
       "projects": [
-        "00-latent-cloud",
-        "02-diffuse-blocks"
+        "00-latent-cloud"
       ]
     }
   ],
