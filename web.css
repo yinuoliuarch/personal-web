@@ -263,16 +263,19 @@ blockquote { margin: 40px 0; padding-left: 24px; border-left: 3px solid var(--b)
   body.home .hero { padding: var(--bar) var(--out) calc(72 * var(--u)); }
   /* the name and the intro start at the left edge; the contact stands on the right, where the facts stand on the next screens; both end on one baseline */
   body.home .hero { grid-template-columns: minmax(0, 1fr) calc(300 * var(--u)); column-gap: calc(64 * var(--u)); }
-  /* the frog's canvas has a solid ground: it stays right of "Yinuo Liu is a", and the words lie above it */
+  /* the frog's canvas has a solid ground: it ends above the title and right of "Yinuo Liu is a"; only its empty top may slide under the bar */
   body.home .hero { --h: clamp(50px, 5.6vw, calc(80 * var(--u))); }
-  body.home .hero > .frog { grid-column: 1 / 3; height: min(100% + 94 * var(--u), (var(--page) - 6.5 * var(--h)) / 1.36); max-width: none; margin-bottom: calc(-70 * var(--u)); }
-  body.home .hero > div { position: relative; z-index: 1; } body.home .hero > div:not(.here) { pointer-events: none; } body.home .hero h1, body.home .hero .intro:not(.ghost) { pointer-events: auto; }
-  body.home .hero > .here, body.home .hero > div:not(.here) { grid-row: 2; align-self: last baseline; } body.home .hero > div:not(.here) { grid-column: 1; } body.home .hero > .here { grid-column: 2; }
+  body.home .hero > .frog { grid-column: 1 / 3; height: min((100% - 8 * var(--u)) * 1.13, (var(--page) - 6.5 * var(--h)) / 1.36); max-width: none; margin-bottom: calc(8 * var(--u)); }
+  body.home .hero h1, body.home .hero .intro:not(.ghost) { pointer-events: auto; }
+  body.home .hero { grid-template-rows: minmax(0, 1fr) auto auto; } body.home .hero > div, body.home .reach { display: contents; }
+  body.home .hero .same { grid-column: 1; align-self: last baseline; position: relative; z-index: 1; pointer-events: none; } body.home .hero .same:has(h1) { grid-row: 2; } body.home .hero .same:has(.intro) { grid-row: 3; }
   body.home .intro { max-width: calc(700 * var(--f)); align-self: end; }
   body.home .down { right: auto; left: 50%; translate: -50% 0; bottom: calc(20 * var(--u)); } body.home .down span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   body.home .hero h1, body.home .hero .h1 { font-size: var(--h); white-space: nowrap; }
-  body.home .mail { font-size: var(--t3); }
-  body.home .here { padding: 0; }
+  /* every contact line stands on a line of the text beside it: the mail on the title's, the rest on the intro's four */
+  body.home .hero .here :is(p, a, span) { line-height: calc(1.45 * var(--t3)); }
+  body.home .mail, body.home .reach .out, body.home .here > p { grid-column: 2; align-self: last baseline; justify-self: start; margin: 0; position: relative; z-index: 1; }
+  body.home .mail { grid-row: 2; font-size: var(--t3); } body.home .reach .out, body.home .here > p { grid-row: 3; } body.home .reach .out { top: calc(-3 * 1.45 * var(--t3)); }
   body.home .slide { grid-template: auto minmax(0, calc(760 * var(--u))) / minmax(0, 1fr); align-content: center; gap: calc(28 * var(--u)) 0; padding: calc(var(--bar) + 8px) var(--out) calc(40 * var(--u)); }
   body.home .slide .txt { display: grid; grid-template-columns: minmax(0, 1fr) calc(300 * var(--u)); column-gap: calc(64 * var(--u)); padding: 0; align-items: start; }
   body.home .slide .txt h2 { grid-column: 1; font-size: calc(36 * var(--u)); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 calc(12 * var(--u)); }

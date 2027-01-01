@@ -40,7 +40,8 @@ float map(vec3 p) {
 vec3 nor(vec3 p) { vec2 e = vec2(.002, -.002); return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx)); }
 /* returns hit, light, position and how edge-on the surface is */
 bool look(vec2 px, out float lit, out vec3 p, out float rim, out vec3 n) {
-  vec2 uv = (px * 2. - R) / S + vec2(0., .15);
+  float k = clamp((P - .22) / .88, 0., 1.);  /* dragged down, it steps back and up, so the feet stay in the picture */
+  vec2 uv = (px * 2. - R) / S * (1. + .45 * k) + vec2(0., .15 - .32 * k * (2. - k));
   vec3 o = vec3(0., -.02, 4.4), d = normalize(vec3(uv * .188, -1.));
   o.yz = rot(-P) * o.yz; d.yz = rot(-P) * d.yz; o.xz = rot(Y) * o.xz; d.xz = rot(Y) * d.xz;
   lit = 0.; rim = 1.; n = vec3(0.); p = o;
