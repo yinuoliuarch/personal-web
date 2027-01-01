@@ -1,3 +1,11 @@
+// the last section is short: at the end of the page it is the current one
+(() => {
+  const a = [...document.querySelectorAll('.index a')], dot = () => document.querySelector('.dot');
+  addEventListener('scroll', () => requestAnimationFrame(() => {
+    if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
+    a.forEach((x, i) => x.classList.toggle('on', i === a.length - 1)); if (dot()) dot().style.translate = `0 ${a.at(-1).offsetTop}px`;
+  }), { passive: true });
+})();
 // on a computer the tool is ready right away; on a phone it waits for a tap, so scrolling never gets caught in it
 if (matchMedia('(min-width: 901px) and (hover: hover)').matches) addEventListener('load', () => {
   const box = document.querySelector('.tool .stage'), f = document.createElement('iframe');
@@ -17,18 +25,4 @@ if (matchMedia('(min-width: 901px) and (hover: hover)').matches) addEventListene
     });
   };
   btn.forEach(b => b.addEventListener('click', () => show(b.dataset.k))); show('six');
-})();
-
-// the sun moves along the sections as you read
-(() => {
-  const nav = document.querySelector('.sky'), a = [...nav.querySelectorAll('a')], sun = nav.querySelector('i'), S = a.map(x => document.getElementById(x.hash.slice(1))), intro = document.getElementById('story');
-  let q = 0;
-  const at = () => {
-    q = 0; nav.classList.toggle('up', intro.getBoundingClientRect().top < innerHeight * .5);
-    const line = innerHeight * .4, t = S.map(s => s.getBoundingClientRect().top), end = S.at(-1).getBoundingClientRect().bottom; let k = 0; t.forEach((y, i) => { if (y < line) k = i; });
-    if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) k = a.length - 1;
-    const w = a[0].offsetWidth, p = Math.min(1, Math.max(0, (line - t[k]) / ((t[k + 1] ?? end) - t[k])));
-    sun.style.setProperty('--x', a[0].offsetLeft + w * (k + p) + 'px'); a.forEach((x, i) => x.classList.toggle('on', i === k));
-  };
-  addEventListener('scroll', () => { q ||= requestAnimationFrame(at); }, { passive: true }); addEventListener('resize', at); at();
 })();
