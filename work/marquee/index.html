@@ -10,7 +10,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../web.css?v=9749d099">
+<link rel="stylesheet" href="../../web.css?v=ea3bd15c">
 <link rel="stylesheet" href="../../projects/00-marquee/page.css?v=595f4af8">
 <script>(()=>{const slug=u=>(new URL(u).pathname.match(/work\/([^/]+)\/(index\.html)?$/)||[])[1],
 seen=x=>{const r=x.getBoundingClientRect();return Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))},
@@ -23,7 +23,7 @@ const here=s=>[...document.querySelectorAll('[data-work]')].some(x=>x.dataset.wo
 const keep=v=>{try{if(v===undefined){const k=sessionStorage.getItem('vt');sessionStorage.removeItem('vt');return k}sessionStorage.setItem('vt',v)}catch(e){}};
 addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){const s=slug(e.activation.entry.url)||slug(location.href),ok=!!s&&here(s);keep(ok?'1':'0');mark(ok?s:null)}});
 addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.href),from=window.navigation&&navigation.activation&&navigation.activation.from;
-const s=me||(from?slug(from.url):''),ok=keep()!=='0'&&!!s&&here(s);mark(ok?s:null);window.vt=e.viewTransition;const ty=vt.types;if(ty){if(!ok)ty.add('fade');else if(document.querySelector('.tool'))ty.add('grow');else if(document.querySelector('.small[data-work="'+s+'"]'))ty.add('shrink')}e.viewTransition.finished.finally(()=>mark(null))}})})()</script>
+const s=me||(from?slug(from.url):''),ok=keep()!=='0'&&!!s&&here(s);mark(ok?s:null);window.vt=e.viewTransition;const ty=vt.types;if(ty){if(!ok)ty.add('fade');else if(document.querySelector('.tool'))ty.add('grow');else if(document.querySelector('[data-work="'+s+'"]>video'))ty.add('shrink')}e.viewTransition.finished.finally(()=>mark(null))}})})()</script>
 </head>
 <body>
 <header class="bar"><a href="../../">Yinuo Liu</a>

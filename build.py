@@ -75,7 +75,7 @@ const here=s=>[...document.querySelectorAll('[data-work]')].some(x=>x.dataset.wo
 const keep=v=>{try{if(v===undefined){const k=sessionStorage.getItem('vt');sessionStorage.removeItem('vt');return k}sessionStorage.setItem('vt',v)}catch(e){}};
 addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){const s=slug(e.activation.entry.url)||slug(location.href),ok=!!s&&here(s);keep(ok?'1':'0');mark(ok?s:null)}});
 addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.href),from=window.navigation&&navigation.activation&&navigation.activation.from;
-const s=me||(from?slug(from.url):''),ok=keep()!=='0'&&!!s&&here(s);mark(ok?s:null);window.vt=e.viewTransition;const ty=vt.types;if(ty){if(!ok)ty.add('fade');else if(document.querySelector('.tool'))ty.add('grow');else if(document.querySelector('.small[data-work="'+s+'"]'))ty.add('shrink')}e.viewTransition.finished.finally(()=>mark(null))}})})()"""
+const s=me||(from?slug(from.url):''),ok=keep()!=='0'&&!!s&&here(s);mark(ok?s:null);window.vt=e.viewTransition;const ty=vt.types;if(ty){if(!ok)ty.add('fade');else if(document.querySelector('.tool'))ty.add('grow');else if(document.querySelector('[data-work="'+s+'"]>video'))ty.add('shrink')}e.viewTransition.finished.finally(()=>mark(null))}})})()"""
 
 # the Playground page and its link exist only once site.json has a "play" entry
 PLAY = f'<a href="{{up}}playground/{IX}"{{on}}>Playground</a>' if site.get("play") else ""
@@ -139,7 +139,7 @@ def stage(p, up, home):
         nxt = link or '<button type="button" class="cover" data-cur="Next" aria-label="Next view"></button>'
         return f'<div class="stage views">{figs}{"" if home else CAP}{nxt}</div>'
     if t == "loop":
-        return (f'<div class="stage{" small" if s.get("small") else ""}"><video class="fill" data-loop muted{"" if s.get("once") else " loop"} playsinline preload="metadata" poster="{up}{e(d)}/{e(s["poster"])}" data-still="{up}{e(cover(p))}" '
+        return (f'<div class="stage"><video class="fill" data-loop muted{"" if s.get("once") else " loop"} playsinline preload="metadata" poster="{up}{e(d)}/{e(s["poster"])}" data-still="{up}{e(cover(p))}" '
                 f'src="{up}{e(d)}/{e(s["src"])}" aria-label="{e(s.get("label") or p["title"] + ", three silent excerpts")}"></video>{link}</div>')
     return f'<div class="stage">{img(d + "/" + s["src"], up, p["title"], home, "fill")}{link}</div>'
 

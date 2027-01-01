@@ -7,7 +7,7 @@
 
 /* the tool, full screen */
 .tool { padding: var(--bar) var(--edge) 0; margin-bottom: 40px; scroll-margin-top: 0; }
-.tool .stage { height: calc(100dvh - var(--bar) - 56px); min-height: 520px; background: #fcf1de; } .tool .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.tool .stage { height: calc(100dvh - var(--bar) - 56px); min-height: 520px; background: #fffcf6; } .tool .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tool > p { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 56px; font-size: var(--t1); color: var(--mute); }
 .tool > p a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); } .tool .shield span { display: none; }
 

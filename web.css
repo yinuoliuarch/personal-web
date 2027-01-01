@@ -77,7 +77,8 @@ ul { list-style: none; }
 /* ---------- home ---------- */
 /* every work sits at the same size on the same quiet panel */
 .home .stage > .fill, .home .views figure { inset: 9%; width: 82%; height: 82%; border-radius: 8px; }
-.home .small > .fill { inset: 15%; width: 70%; height: 70%; }
+/* every project has the same outer and inner frame; a picture of another shape sits on white inside it */
+.home .views figure { background: #fcfcfa; overflow: hidden; }
 .home .live.on > .fill { visibility: hidden; }
 /* one page at a time: scrolling always comes to rest on a whole page */
 html:has(.home) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
@@ -272,7 +273,7 @@ blockquote { margin: 40px 0; padding-left: 24px; border-left: 3px solid var(--b)
 ::view-transition-old(title), ::view-transition-new(title) { width: auto; height: 100%; }
 /* Tiny Greens: the frog picture grows until it fills the screen, and only then turns into the tool; going back, the tool shrinks into the picture */
 html:active-view-transition-type(grow)::view-transition-group(pic), html:active-view-transition-type(grow)::view-transition-group(work) { animation-duration: .8s; animation-timing-function: cubic-bezier(.5,0,.1,1); }
-html:active-view-transition-type(grow)::view-transition-old(pic) { animation: vt-out .5s .6s ease both; } html:active-view-transition-type(grow)::view-transition-new(pic) { animation: vt-in .5s .6s ease both; }
+html:active-view-transition-type(grow)::view-transition-old(pic) { animation: vt-out .3s .6s ease both; } html:active-view-transition-type(grow)::view-transition-new(pic) { animation: vt-in .3s .6s ease both; }
 html:active-view-transition-type(grow)::view-transition-old(root), html:active-view-transition-type(grow)::view-transition-old(title) { animation: vt-out .25s ease both; }
 html:active-view-transition-type(shrink)::view-transition-group(pic), html:active-view-transition-type(shrink)::view-transition-group(work) { animation-duration: .75s; animation-timing-function: cubic-bezier(.5,0,.1,1); }
 html:active-view-transition-type(shrink)::view-transition-old(pic) { animation: vt-out .4s .3s ease both; } html:active-view-transition-type(shrink)::view-transition-new(pic) { animation: vt-in .4s .3s ease both; }

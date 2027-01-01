@@ -4,7 +4,7 @@
   "subtitle": "Sunlight in East Village community gardens",
   "context": "Independent project",
   "year": 2026,
-  "term": "2026–present",
+  "term": "2026",
   "location": "New York, NY",
   "instructors": [],
   "collaborators": [],
@@ -26,11 +26,11 @@
   "facts": [
     [
       "Years",
-      "2026–present"
+      "2026"
     ],
     [
       "Role",
-      "Individual project: concept, sun analysis, interaction and visual design"
+      "Individual project"
     ],
     [
       "Tools",
@@ -53,9 +53,8 @@
     "type": "loop",
     "src": "opening.mp4",
     "poster": "opening.jpg",
-    "small": true,
     "once": true,
-    "label": "Tiny Greens: trees shade a garden map, a few plants come up, and the frog logo is drawn in crayon"
+    "label": "Tiny Greens: the crayon frog logo turns into a garden map, trees shade it, a few plants come up, and the logo comes back"
   },
   "page": true
 }
