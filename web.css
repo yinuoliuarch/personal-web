@@ -281,7 +281,8 @@ blockquote { margin: 40px 0; padding-left: 24px; border-left: 3px solid var(--b)
   body.home .down { right: auto; left: 50%; translate: -50% 0; bottom: calc(20 * var(--u)); } body.home .down span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   body.home .hero h1, body.home .hero .h1 { font-size: clamp(50px, 5.6vw, calc(80 * var(--u))); white-space: nowrap; }
   body.home .mail { font-size: var(--t3); }
-  body.home .here { padding: 0; }
+  body.home .here { padding: 0; } body.home .reach .out { flex-wrap: wrap; row-gap: 2px; }
+  body:has(.here) .jotter { inset: auto var(--out) calc(64 * var(--u)) auto; width: calc(300 * var(--u)); } body:has(.here) .jotter[open] { transform-origin: 50% 100%; animation-name: jot-up; } @keyframes jot-up { from { opacity: 0; transform: translateY(14px) rotate(-2deg); } }
   body.home .slide { grid-template: auto minmax(0, calc(760 * var(--u))) / minmax(0, 1fr); align-content: center; gap: calc(28 * var(--u)) 0; padding: calc(var(--bar) + 8px) var(--out) calc(40 * var(--u)); }
   body.home .slide .txt { display: grid; grid-template-columns: minmax(0, 1fr) calc(300 * var(--u)); column-gap: calc(64 * var(--u)); padding: 0; align-items: start; }
   body.home .slide .txt h2 { grid-column: 1; font-size: calc(36 * var(--u)); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 calc(12 * var(--u)); }
