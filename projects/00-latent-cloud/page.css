@@ -1,0 +1,5 @@
+/* Latent Cloud: one page. The film is upright, so it plays at its own shape and is never enlarged or cropped. */
+.one .stage { background: #0b0d10; }
+.one .stage video { position: absolute; inset: 0; margin: auto; height: 100%; aspect-ratio: 1 / 2; max-width: 100%; background: #000; }
+@media (min-width: 901px) { .split.one #top { margin: 0; } }
+@media (max-width: 900px) { .one .stage { aspect-ratio: auto; background: none; container-type: normal; } .split.one #top { margin: 0; } .one .stage video { position: static; display: block; width: 100%; height: auto; border-radius: var(--round); } }

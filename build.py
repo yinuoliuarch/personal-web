@@ -266,13 +266,9 @@ def story(p):
 
 def project_page(f):
     p, up = P[f], "../../"
-    mates = folders
-    k = mates.index(f); nxt = [P[mates[(k + j) % len(mates)]] for j in (1, 2) if len(mates) > j]
-    more = "".join(f'<a href="../{e(q["slug"])}/{IX}">{thumb(q, up)}<b>{e(q["title"])}</b><br><span class="mute">{e(q["blurb"])}</span></a>' for q in nxt)
-    after = f'<nav class="next" aria-label="More projects">{more}</nav>'
     if p.get("page"):
         d = p["dir"]; own = lambda n: f'{up}{d}/{n}?v={ver(d + "/" + n)}'
-        return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, (ROOT / d / "page.html").read_text(encoding="utf-8").replace("{dir}", up + d).replace("</article>", after + "</article>", 1).rstrip(),
+        return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, (ROOT / d / "page.html").read_text(encoding="utf-8").replace("{dir}", up + d).rstrip(),
                     css=f'<link rel="stylesheet" href="{own("page.css")}">\n',
                     js="".join(f'<script src="{own(n)}"></script>\n' for n in p.get("scripts", []) + ["page.js"]))
     parts = story(p)
@@ -282,7 +278,7 @@ def project_page(f):
     body = f"""<main>
 <div class="story split">{left}
 <article>{staged(p, up, False).replace("<div ", '<div id="top" ', 1)}{"".join(part(p, i, s, up) for i, s in enumerate(parts))}
-{after}</article></div>
+</article></div>
 </main>"""
     return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, body)
 
