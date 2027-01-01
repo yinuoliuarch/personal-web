@@ -20,6 +20,7 @@ project.json
              {"type": "phones", "items": ["a.webp", {"live": "demo/index.html"}, "b.webp"]}
              {"type": "live", "src": "index.html"}, {"type": "views", "items": [[file, caption], ...]},
              {"type": "loop", "src": "loop.mp4", "poster": "loop.jpg"} or {"type": "image", "src": "cover.jpg"}
+  "index"    shorter words for the side index: {section title: word}
   "case"     sections of the story: title, text[], and any of figure + caption, quote + quote_by, table,
              phones [{"live": ... or "image": ..., "label": ...}]
   "page"     true: the page is written by hand in page.html ({dir} is the project folder), with its own page.css and page.js
@@ -272,13 +273,14 @@ def project_page(f):
                     css=f'<link rel="stylesheet" href="{own("page.css")}">\n',
                     js="".join(f'<script src="{own(n)}"></script>\n' for n in p.get("scripts", []) + ["page.js"]))
     parts = story(p)
-    index = "".join(f'<a href="#s{i}">{e(s["title"])}</a>' for i, s in enumerate(parts)) if len(parts) > 1 else ""
+    index = "".join(f'<a href="#s{i}">{e(p.get("index", {}).get(s["title"], s["title"]))}</a>' for i, s in enumerate(parts)) if len(parts) > 1 else ""
     if index: index = '<a href="#top">Overview</a>' + index
-    left = words(p, up, False).replace('class="txt"', 'class="txt panel"').removesuffix("</div>") + f'<nav class="index" aria-label="Sections">{index}</nav></div>'
+    nav = f'<nav class="index" aria-label="Sections">{index}</nav>' if index else ""
+    left = words(p, up, False).replace('class="txt"', 'class="txt panel"')
     body = f"""<main>
 <div class="story split">{left}
 <article>{staged(p, up, False).replace("<div ", '<div id="top" ', 1)}{"".join(part(p, i, s, up) for i, s in enumerate(parts))}
-</article></div>
+</article>{nav}</div>
 </main>"""
     return page(f'{p["title"]} — {site["name"]}', p.get("summary", ""), up, body)
 

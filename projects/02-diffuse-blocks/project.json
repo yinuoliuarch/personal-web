@@ -2,6 +2,7 @@
   "slug": "diffuse-blocks",
   "order": 2,
   "featured": true,
+  "index": {"The project": "Project", "Blocks and generated models": "Models"},
   "title": "Diffuse Blocks",
   "subtitle": "Programming for Architecture",
   "context": "Topics in Machine Learning, The Cooper Union",
