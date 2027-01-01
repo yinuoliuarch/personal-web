@@ -93,7 +93,7 @@
 .when li::after { content: ""; position: absolute; left: 0; top: 31px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); } .when li:first-child::after { background: var(--ground); box-shadow: inset 0 0 0 1.5px #9b9b95; } .when li:last-child::after { background: var(--b); }
 .when li:not(:last-child)::before { content: ""; position: absolute; left: 0; right: calc(-1 * var(--g)); top: 36px; height: 1px; background: #c9c9c3; }
 .rules .why { display: flex; flex-direction: column; gap: calc(22 * var(--u)); padding: 0; border: 0; }
-.set { margin: calc(24 * var(--u)) 0 0; padding: calc(56 * var(--u)) calc(40 * var(--u)) calc(48 * var(--u)); background: #0b0b0a; color: #f3f3ef; } .set .sheet { min-height: calc(180 * var(--u)); }
+.set { border-radius: var(--round); margin: calc(24 * var(--u)) 0 0; padding: calc(56 * var(--u)) calc(40 * var(--u)) calc(48 * var(--u)); background: #0b0b0a; color: #f3f3ef; } .set .sheet { min-height: calc(180 * var(--u)); }
 .set h4 { margin: 0; font: 750 60px/1 Archivo, "Arial Narrow", sans-serif; width: 362px; transform-origin: 0 0; } .set .ln2 { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 9px; white-space: nowrap; }
 .set label { display: block; margin-top: calc(32 * var(--u)); font-size: var(--s); color: #c9c8c0; } .set input { display: block; width: calc(260 * var(--u)); max-width: 100%; height: calc(48 * var(--u)); margin-top: 8px; padding: 0 calc(20 * var(--u)); font: 400 var(--t2) var(--sans); color: #f3f3ef; background: #262624; border: 0; border-radius: 24px; }
 .sub-s > .under { margin-top: 10px; } .under + .cols { margin-top: calc(22 * var(--u)) !important; }
@@ -127,3 +127,21 @@
 @media (prefers-reduced-motion: reduce) { .stage.open > .fill { animation: none; opacity: 0; } .app li { animation: none; } }
 /* the statement has the same size as the question in the next decision, and sits in the middle of the space beside the lists */
 .part .gone > .say { align-self: center; margin: 0; font-size: var(--t5); line-height: 1.15; letter-spacing: -.025em; }
+
+/* ---------- real screens at a size you can read, and the day itself as the picture ---------- */
+.stage.open > .fill { animation: none !important; opacity: 1 !important; display: block !important; object-position: 100% 50%; }
+.found { margin-top: calc(56 * var(--u)) !important; }
+.found > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); column-gap: var(--g); margin-bottom: calc(10 * var(--u)) !important; }
+.found dt { grid-column: 1; font-size: var(--t1); color: var(--mute); line-height: calc(1.24 * var(--t4)); }
+.found dd { grid-column: 2; font: 750 var(--t4)/1.24 Archivo, "Arial Narrow", sans-serif; letter-spacing: -.005em; text-transform: uppercase; }
+.found dt + dd { grid-row: 1; } .found + .note { margin-top: calc(20 * var(--u)) !important; }
+.part blockquote { padding: 0; border: 0; margin: calc(20 * var(--u)) 0 calc(48 * var(--u)); } .part blockquote p { font-size: var(--t5); line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+.learn dt { display: block; } .learn .head { border: 0; padding-top: 0; } .learn .head dt, .learn .head dd { color: var(--mute); font-weight: 400; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, calc(290 * var(--u))); column-gap: var(--g); align-items: end; }
+.duo h3 + p { margin-top: 6px; } .duo p + p { margin-top: calc(14 * var(--u)); } .duo .words { align-self: start; }
+.part figure.shot { margin: 0; max-width: none; } .shot img { display: block; width: 100%; height: auto; border-radius: calc(30 * var(--u)); box-shadow: 0 0 0 1px #d9d9d3; } .shot figcaption { margin-top: 12px; font-size: var(--t1); line-height: 1.45; color: var(--mute); }
+@container (max-width: 900px) { .duo { grid-template-columns: 1fr 1fr; row-gap: 24px; } .duo .words { grid-column: 1 / 3; } }
+@container (max-width: 640px) { .duo { column-gap: 16px; } .shot img { border-radius: 18px; } .found > div { display: block; margin-bottom: 16px !important; } .found dt { line-height: 1.6; } .found dd { font-size: 20px; } }
+@container (max-width: 900px) { .duo { align-items: start; } }
+@container (max-width: 640px) { .learn .head { display: none; } .learn dd { padding-left: 0; } .learn > div:nth-child(2) { border-top: 0; padding-top: 0; } }
+@media (max-width: 900px) { .stage.open { aspect-ratio: 2000 / 1120 !important; } }

@@ -356,3 +356,6 @@ html:active-view-transition-type(fade)::view-transition-old(*) { animation: vt-o
 html:active-view-transition-type(fade)::view-transition-new(*) { animation: vt-in .32s .12s ease both; mix-blend-mode: normal; }
 html:active-view-transition-type(fade)::view-transition-old(bar), html:active-view-transition-type(fade)::view-transition-new(bar) { animation-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+/* Marquee's picture has the phone at its right, so a narrow frame keeps the phone */
+@media (max-width: 900px) { .home .stage > .fill[src*="marquee/images/day"] { object-position: 96% 50%; } }
+.thumb img[src*="marquee/images/day"] { object-position: 90% 50%; }
