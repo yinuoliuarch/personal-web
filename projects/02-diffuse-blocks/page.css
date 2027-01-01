@@ -1,0 +1,22 @@
+/* Diffuse Blocks: the 2023 sheet, with each stack of blocks next to what was generated from it */
+.how ol { list-style: none; margin: calc(32 * var(--u)) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: calc(40 * var(--u)); }
+.how li b { display: block; font-weight: 500; font-size: var(--t3); margin-bottom: 6px; }
+.how li span { display: block; font-size: var(--t2); line-height: 1.5; }
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); margin-top: calc(40 * var(--u)); padding: clamp(12px, 2vw, 28px); background: var(--board); border-radius: var(--round); }
+.part .sheet figure { margin: 0; min-width: 0; }
+.sheet .zoom { background: none; border-radius: 0; }
+.part .sheet figcaption { margin-top: 8px; color: #b9b5b3; }
+.part .sheet .lab { margin: 0 0 14px; max-width: none; font-size: var(--t1); color: #b9b5b3; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(24 * var(--u)); } .three .lab { grid-column: 1 / -1; }
+.pair { display: grid; gap: 8px; }
+.pair .src img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 63%; }
+/* one height for all four, whatever their shape */
+.four { display: flex; gap: 8px; } .four figure { flex: var(--r) 1 0; } .four figure:nth-child(3) { margin-left: calc(16 * var(--u)) !important; }
+@media (max-width: 900px) {
+  .how ol { grid-template-columns: 1fr; gap: 20px; }
+  .three { grid-template-columns: minmax(0, 1fr); row-gap: 28px; } .three .lab { margin-bottom: -14px !important; }
+  .pair { grid-template-columns: 1.5fr 1fr; gap: 6px; }
+  .four { flex-wrap: wrap; } .four figure { flex-basis: calc(40% * var(--r)); } .four figure:nth-child(3) { margin-left: 0 !important; }
+}
+.sheet:has(.three) { gap: calc(40 * var(--u)); }
+.part .win { margin-top: calc(48 * var(--u)); } .win .zoom { border: 1px solid var(--line); }
