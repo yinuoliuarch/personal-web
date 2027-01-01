@@ -4,7 +4,7 @@
 Category: Computation & AI
 Instructor(s): Prof. Ben Arenda, Sam Keene
 With: Tate Liang
-Role: Collaborative project (2 people)
+Role: Concept and installation; code by Tate Liang
 
 > An interactive installation where a webcam reads wooden-block arrangements in real time and Stable Diffusion reinterprets them as architectural forms.
 
