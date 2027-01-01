@@ -135,7 +135,6 @@ void main() {
   });
   const drop = () => { if (held && far < 5 && !calm) hop = 0; held = false; };
   cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', () => { held = false; });
-  document.addEventListener('hop', () => { if (!calm) { hop = 0; } });
   document.addEventListener('role', e => { from = to; to = e.detail; wipe = calm || !e.detail && !last ? 1 : 0; if (calm || !last) { from = to; wipe = 1; paint(); } });
   wake();
 })();

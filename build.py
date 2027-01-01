@@ -85,9 +85,6 @@ const s=me||(from?slug(from.url):''),ok=keep()!=='0'&&!!s&&here(s);mark(ok?s:nul
 PLAY = f'<a href="{{up}}playground/{IX}"{{on}}>Playground</a>' if site.get("play") else ""
 
 # ---------- page shell ----------
-# home keeps this button beside the contact links; every other page has it in the bar
-JOT = '<button type="button" class="jot" aria-haspopup="dialog">Leave a note</button>'
-
 def page(title, desc, up, body, here="", cls="", css="", js=""):
     home = f"{up}{IX}" or "./"
     cur = lambda k: ' aria-current="page"' if k == here else ""
@@ -108,10 +105,7 @@ def page(title, desc, up, body, here="", cls="", css="", js=""):
 </head>
 <body{f' class="{cls}"' if cls else ''}>
 <header class="bar"><a href="{home}">{e(site["name"])}</a>
-<nav><a href="{f"{up}{IX}#work" if up else "#work"}">Work</a>{PLAY.format(up=up, on=cur("playground"))}</nav><span></span>
-{"" if cls == "home" else JOT}</header>
-<dialog class="jotter" aria-label="Leave a note"><form method="dialog" data-to="{e(site["email"])}"><textarea name="note" rows="5" maxlength="1200" placeholder="Hello, a question, a frog fact…" aria-label="Your note" required></textarea>
-<input name="who" maxlength="80" placeholder="Your name, if you like" aria-label="Your name, optional" autocomplete="name"><p><small>Opens your mail app with the note filled in.</small><button class="go">Send</button></p></form></dialog>
+<nav><a href="{f"{up}{IX}#work" if up else "#work"}">Work</a>{PLAY.format(up=up, on=cur("playground"))}</nav></header>
 {body}
 {js}<script src="{up}web.js?v={V['web.js']}"></script>
 </body>
@@ -185,7 +179,7 @@ def home():
     body = f"""<main>
 <section class="hero">
 <canvas class="frog" role="img" aria-label="A green frog, slowly turning"></canvas>
-<div class="here"><p class="reach"><a class="mail" href="mailto:{e(site["email"])}">{e(site["email"])}</a><span class="out">{LINKS}{JOT}</span></p>
+<div class="here"><p class="reach"><a class="mail" href="mailto:{e(site["email"])}">{e(site["email"])}</a><span class="out">{LINKS}</span></p>
 <p>{e(site["location"])}<br><span class="mute">{e(site["open_to"])}</span></p></div>
 <div><div class="same"><h1>{e(site["name"])} is <span class="art">{e(first["article"])}</span><br><button type="button" class="role"><span>{e(first["label"])}</span>{swap}</button></h1>{ghosts}</div>
 <div class="same"><p class="intro" aria-live="polite">{intro(first)}</p>{lines}</div></div>
