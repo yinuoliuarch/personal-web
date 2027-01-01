@@ -118,13 +118,15 @@
   },
   "latest": [
     "00-marquee",
+    "00-tiny-greens",
     "00-between-observations"
   ],
   "sections": [
     {
       "title": "Product design",
       "projects": [
-        "00-marquee"
+        "00-marquee",
+        "00-tiny-greens"
       ]
     },
     {
