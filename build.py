@@ -278,7 +278,7 @@ def project_page(f):
     parts = story(p)
     index = "".join(f'<a href="#s{i}">{e(s["title"])}</a>' for i, s in enumerate(parts)) if len(parts) > 1 else ""
     if index: index = '<a href="#top">Overview</a>' + index
-    left = words(p, up, False).replace('class="txt"', 'class="txt panel"').replace('<ul class="facts">', f'<nav class="index" aria-label="Sections">{index}</nav><ul class="facts">')
+    left = words(p, up, False).replace('class="txt"', 'class="txt panel"').removesuffix("</div>") + f'<nav class="index" aria-label="Sections">{index}</nav></div>'
     body = f"""<main>
 <div class="story split">{left}
 <article>{staged(p, up, False).replace("<div ", '<div id="top" ', 1)}{"".join(part(p, i, s, up) for i, s in enumerate(parts))}

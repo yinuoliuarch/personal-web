@@ -1,26 +1,26 @@
 /* Cascade: the film opens the page, the atlas sits straight on it, with no box around it. Lime is a machine's reading, blue is NASA's selection. */
 .story { --lime: #b8ff2e; }
-.stage.bare { background: none; border-radius: 0; aspect-ratio: 1.33; margin-bottom: 64px; }
+.stage.bare { background: none; border-radius: 0; aspect-ratio: 1.33; margin-bottom: calc(64 * var(--u)); }
 .stage.bare figure { inset: 0 0 44px; } .part .stage.bare figure { margin: 0; translate: none; } .part .stage.bare figure:not(.on) { opacity: 0; } .stage.bare figure img { border-radius: 0; }
 .part .stage.bare .cap { margin: 0; max-width: none; font-size: var(--t1); }
 .stage.bare .cap { left: 0; right: 0; bottom: 4px; }
-.split #top { margin-bottom: 64px; }
-.story .brief { font-size: var(--t4); line-height: 1.4; letter-spacing: -.01em; max-width: 44em; margin: 0 0 clamp(96px, 11vw, 176px); }
+.split #top { margin-bottom: calc(64 * var(--u)); }
+.story .brief { font-size: var(--t4); line-height: 1.4; letter-spacing: -.01em; max-width: 44em; margin: 0 0 clamp(96px, 11vw, calc(176 * var(--u))); }
 .split .part .state { font-size: var(--t5); max-width: 24em; }
 .split .solo { max-width: 72ch; } .solo a { color: var(--b); }
 .part .zoom { background: none; border-radius: 0; } .enlarged { background: #fcfcfa; }
 .part .text + figure { margin-top: 0; }
-.duo { display: grid; grid-template-columns: 1fr 1.28fr; gap: 24px; align-items: end; } .part .duo figure { margin: 0; }
-.bins { max-width: 880px; } .split .part .lab { font-weight: 600; margin-bottom: 16px; }
-.bins dl > div { display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: center; padding: 5px 0; }
-.bins dd { display: flex; align-items: center; gap: 12px; } .bins i { flex: none; width: calc(var(--v) * 1.35%); min-width: 2px; height: 24px; background: var(--lime); }
+.duo { display: grid; grid-template-columns: 1fr 1.28fr; gap: calc(24 * var(--u)); align-items: end; } .part .duo figure { margin: 0; }
+.bins { max-width: calc(880 * var(--u)); } .split .part .lab { font-weight: 600; margin-bottom: calc(16 * var(--u)); }
+.bins dl > div { display: grid; grid-template-columns: calc(128 * var(--u)) 1fr; gap: calc(16 * var(--u)); align-items: center; padding: 5px 0; }
+.bins dd { display: flex; align-items: center; gap: calc(12 * var(--u)); } .bins i { flex: none; width: calc(var(--v) * 1.35%); min-width: 2px; height: calc(24 * var(--u)); background: var(--lime); }
 .bins span { white-space: nowrap; } .bins small, .close small { color: var(--mute); font-size: var(--t1); }
-.close { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; } .part .close figure { margin: 0; } .close img { width: 100%; height: auto; }
+.close { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(24 * var(--u)); margin-top: calc(64 * var(--u)); } .part .close figure { margin: 0; } .close img { width: 100%; height: auto; }
 .part .close figcaption { color: var(--ink); } .split .part .close p { margin: 10px 0 6px; line-height: 1.45; }
 .tag { display: inline-block; padding: 2px 7px; background: #dcdcd6; } .tag.life { background: var(--lime); }
-.split .part .note { margin: 16px 0 0; font-size: var(--t1); color: var(--mute); }
-.data { width: 100%; max-width: 880px; border-collapse: collapse; font-variant-numeric: tabular-nums; } .data th, .data td { text-align: left; font-weight: 400; padding: 14px 16px 14px 0; border-top: 1px solid var(--line); }
-.data thead th { border: 0; padding: 0 16px 8px 0; color: var(--mute); font-size: var(--t1); } .data tbody th { font-weight: 600; }
+.split .part .note { margin: calc(16 * var(--u)) 0 0; font-size: var(--t1); color: var(--mute); }
+.data { width: 100%; max-width: calc(880 * var(--u)); border-collapse: collapse; font-variant-numeric: tabular-nums; } .data th, .data td { text-align: left; font-weight: 400; padding: calc(14 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u)) 0; border-top: 1px solid var(--line); }
+.data thead th { border: 0; padding: 0 calc(16 * var(--u)) 8px 0; color: var(--mute); font-size: var(--t1); } .data tbody th { font-weight: 600; }
 .part video.wide { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 @media (max-width: 900px) {
   .stage.bare { aspect-ratio: 1.15; } .story .brief { font-size: 20px; }
