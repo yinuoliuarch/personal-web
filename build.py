@@ -7,8 +7,10 @@
 site.json
   "latest"   the project folders shown on the home page, in order
   "sections" the groups on the All work page: title and list of project folders
+  "ai"       the last part of the home page: title and [heading, text] rows, at #ai
   "roles"    the words the visitor can switch between at the top of the home page: label and intro
              ("small" is a word of the label set a little smaller, for capitals).
+             "link" turns some of the intro's words into a link: [words, address].
              The first is the default; yinuoliu.com/?as=<key> opens the site on another.
 project.json
   "blurb"    one line in the home page list
@@ -159,6 +161,16 @@ def words(p, up, home):
 LINKS = "".join(f'<a href="{e(l["href"])}" target="_blank" rel="noopener">{e(l["label"])} ↗</a>' for l in site["links"] if l["href"].startswith("http"))
 MAIL = f'<a class="big" href="mailto:{e(site["email"])}">{e(site["email"])}</a><p class="out">{LINKS}</p>'
 
+def intro(r):
+    w, to = r.get("link", ("", ""))
+    return e(r["intro"]).replace(e(w), f'<a href="{e(to)}">{e(w)}</a>', 1) if w else e(r["intro"])
+
+def method():
+    a = site.get("ai")
+    if not a: return ""
+    rows = "".join(f'<div class="way"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in a["items"])
+    return f'<section class="group" id="ai"><h2>{e(a["title"])}</h2><div>{rows}</div></section>'
+
 def home():
     R = site["roles"]; first = next(iter(R.values()))
     slides = "".join(f'<section class="slide" id="{e(P[f]["slug"])}">{words(P[f], "", True)}{staged(P[f], "", True)}</section>\n' for f in site["latest"])
@@ -172,10 +184,10 @@ def home():
 <div class="here"><p class="reach"><a class="mail" href="mailto:{e(site["email"])}">{e(site["email"])}</a><span class="out">{LINKS}</span></p>
 <p>{e(site["location"])}<br><span class="mute">{e(site["open_to"])}</span></p></div>
 <div><div class="same"><h1>{e(site["name"])} is <span class="art">{e(first["article"])}</span><br><button type="button" class="role"><span>{e(first["label"])}</span>{swap}</button></h1>{ghosts}</div>
-<div class="same"><p class="intro" aria-live="polite">{e(first["intro"])}</p>{lines}</div></div>
+<div class="same"><p class="intro" aria-live="polite">{intro(first)}</p>{lines}</div></div>
 <a class="down" href="#{e(P[site["latest"][0]]["slug"])}">Selected work <i aria-hidden="true">↓</i></a>
 </section>
-{slides}<section class="end" id="work" aria-label="All work">{work_list()}</section>
+{slides}<section class="end" id="work" aria-label="All work">{work_list()}{method()}</section>
 </main>
 <script src="frog.js?v={V['frog.js']}"></script>
 <script type="application/json" id="roles">{json.dumps(R, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>"""

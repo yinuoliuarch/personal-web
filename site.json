@@ -97,23 +97,27 @@
     "product": {
       "article": "a",
       "label": "product designer",
-      "intro": "I interview people, map user flows and design screens in Figma, then build working prototypes with Claude Code to compare ideas. In 2026 I took an app from research to prototype with a teammate in the VALIDATE accelerator at the Center for Smart Streetscapes."
+      "intro": "I trained as an architect and now design digital products that turn complicated information about real places into something people can act on. I interview people, design in Figma and build working prototypes with AI to see which ideas hold up, and I try never to make an answer look more certain than it is.",
+      "link": [
+        "with AI",
+        "#ai"
+      ]
     },
     "computation": {
       "article": "a",
       "label": "computational designer",
-      "intro": "I make data visualizations and interactive tools with Python, JavaScript and Grasshopper. I'm studying computational design at Columbia, where I'm also a teaching assistant in the Digital Architecture Lab."
+      "intro": "I turn spatial data into maps and interactive tools that people can explore without a technical background, working in Python, JavaScript and Grasshopper. I pay close attention to what the data leaves out, and I'm studying computational design at Columbia while teaching at Barnard's Digital Architecture Lab."
     },
     "3d": {
       "article": "a",
       "label": "3D artist",
-      "intro": "I make 3D models, renderings and animation in Blender, After Effects and Houdini. I built models for client reviews at an architecture office, and now teach modeling and rendering workshops at Columbia and Barnard.",
+      "intro": "I use 3D models, renderings and animation to show things that are hard to picture from drawings or data alone, mostly in Blender and After Effects. I learned this making models for client reviews at an architecture office, and I now teach modeling and rendering workshops.",
       "small": "3D"
     },
     "architecture": {
       "article": "an",
       "label": "architectural designer",
-      "intro": "I design buildings and public spaces, mostly in Rhino and Grasshopper. I studied architecture at Cooper Union and have worked at architecture offices in New York and Shenzhen."
+      "intro": "I design buildings and public spaces, and I like the point where an idea has to work with a real site, its codes and the people who will use it. I studied architecture at Cooper Union and have worked at offices in New York and Shenzhen, mostly in Rhino and Grasshopper."
     }
   },
   "latest": [
@@ -142,5 +146,30 @@
         "02-diffuse-blocks"
       ]
     }
-  ]
+  ],
+  "ai": {
+    "title": "How I work with AI",
+    "items": [
+      [
+        "Frame it myself",
+        "I do the interviews and write down who a product is for, what it leaves out and how I would know it works, because AI will happily answer the wrong question."
+      ],
+      [
+        "Give it context",
+        "I keep design rules in a DESIGN.md, connect Figma through MCP and turn steps I repeat into agent skills, so each new version starts from decisions I have already made."
+      ],
+      [
+        "Explore together",
+        "I use ChatGPT to research and brainstorm, and Claude Code to build two or three directions with the same real data, so I can choose by using them. I avoid generated images unless a project calls for them."
+      ],
+      [
+        "Check it myself",
+        "I compare the result with its sources and look for what is missing, since something that runs can still be wrong."
+      ],
+      [
+        "Show where AI speaks",
+        "When a product calls a language model, I limit it to what the data supports and make clear which words are the model's."
+      ]
+    ]
+  }
 }

@@ -62,7 +62,8 @@ if (data) {
   const play = (t, frames, duration, easing) => { word.replaceChildren(letters(t)); const ls = $$('i i', word); return Promise.all(ls.map((l, i) => l.animate(frames, { duration, delay: 110 * i / ls.length, easing, fill: 'both' }).finished)); };
   let showing = '', turn = 0;
   const plain = () => word.replaceChildren(...showing.split(/( )/).map(w => { if (!small.includes(w)) return w; const s = document.createElement('small'); s.textContent = w; return s; }));
-  const put = k => { showing = R[k].label; plain(); art.textContent = R[k].article; intro.textContent = R[k].intro; };
+  const say = r => { const [w, to] = r.link || [], at = w ? r.intro.indexOf(w) : -1; if (at < 0) return void (intro.textContent = r.intro); const a = document.createElement('a'); a.href = to; a.textContent = w; intro.replaceChildren(r.intro.slice(0, at), a, r.intro.slice(at + w.length)); };
+  const put = k => { showing = R[k].label; plain(); art.textContent = R[k].article; say(R[k]); };
   const set = async (k, move) => {
     const me = ++turn, next = R[keys[(keys.indexOf(k) + 1) % keys.length]]; role = k;
     btn.setAttribute('aria-label', `${R[k].label}. Switch to ${next.label}`);
