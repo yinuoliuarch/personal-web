@@ -270,6 +270,13 @@ blockquote { margin: 40px 0; padding-left: 24px; border-left: 3px solid var(--b)
 ::view-transition-old(pic), ::view-transition-new(pic) { width: 100%; height: 100%; object-fit: cover; animation-duration: .75s; }
 ::view-transition-old(work), ::view-transition-new(work) { width: 100%; height: 100%; object-fit: cover; }
 ::view-transition-old(title), ::view-transition-new(title) { width: auto; height: 100%; }
+/* Tiny Greens: the frog picture grows until it fills the screen, and only then turns into the tool; going back, the tool shrinks into the picture */
+html:active-view-transition-type(grow)::view-transition-group(pic), html:active-view-transition-type(grow)::view-transition-group(work) { animation-duration: .8s; animation-timing-function: cubic-bezier(.5,0,.1,1); }
+html:active-view-transition-type(grow)::view-transition-old(pic) { animation: vt-out .5s .6s ease both; } html:active-view-transition-type(grow)::view-transition-new(pic) { animation: vt-in .5s .6s ease both; }
+html:active-view-transition-type(grow)::view-transition-old(root), html:active-view-transition-type(grow)::view-transition-old(title) { animation: vt-out .25s ease both; }
+html:active-view-transition-type(shrink)::view-transition-group(pic), html:active-view-transition-type(shrink)::view-transition-group(work) { animation-duration: .75s; animation-timing-function: cubic-bezier(.5,0,.1,1); }
+html:active-view-transition-type(shrink)::view-transition-old(pic) { animation: vt-out .4s .3s ease both; } html:active-view-transition-type(shrink)::view-transition-new(pic) { animation: vt-in .4s .3s ease both; }
+html:active-view-transition-type(shrink)::view-transition-new(title) { animation: vt-in .3s .4s ease both; }
 /* nothing to follow: one page fades into the other */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: ease; }
 html:active-view-transition-type(fade)::view-transition-group(*), html:active-view-transition-type(fade)::view-transition-old(*), html:active-view-transition-type(fade)::view-transition-new(*) { animation-duration: .35s; animation-timing-function: ease; }

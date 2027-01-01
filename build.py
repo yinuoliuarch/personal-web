@@ -66,16 +66,16 @@ def img(src, up, alt="", lazy=True, cls=""):
 # Browsers without page-to-page view transitions simply open the page.
 SWAP = """(()=>{const slug=u=>(new URL(u).pathname.match(/work\\/([^/]+)\\/(index\\.html)?$/)||[])[1],
 seen=x=>{const r=x.getBoundingClientRect();return Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))},
-mark=s=>{const all=[...document.querySelectorAll('[data-work]')];all.forEach(x=>{x.style.viewTransitionName='none';const im=x.querySelector('.fill,figure img');if(im)im.style.viewTransitionName='none'});
-if(!s)return;for(const part of ['title','work']){/* a work can be on home twice, as a slide and as a row: only the one in view moves */
-const x=all.filter(x=>x.dataset.work===s&&(x.dataset.part||'work')===part).sort((a,b)=>seen(b)-seen(a))[0];if(!x)continue;x.style.viewTransitionName=part;
-const im=part==='work'&&(x.querySelector('.fill')||x.querySelector('figure.on img')||x.querySelector('figure img'));if(im)im.style.viewTransitionName='pic'}};
+mark=s=>{const all=[...document.querySelectorAll('[data-work]')];all.forEach(x=>{x.style.viewTransitionName='none';x.querySelectorAll('.fill,figure img,iframe').forEach(im=>im.style.viewTransitionName='none')});
+document.documentElement.classList.toggle('vt',!!s);if(!s)return;for(const part of ['title','work']){/* a work can be on home twice, as a slide and as a row: only the one in view moves */
+const x=all.filter(x=>x.dataset.work===s&&(x.dataset.part||'work')===part).sort((a,b)=>seen(b)-seen(a))[0];if(!x||part==='title'&&!seen(x))continue;x.style.viewTransitionName=part;
+const im=part==='work'&&(x.closest('.tool')&&x.querySelector('iframe')||x.querySelector('.fill')||x.querySelector('figure.on img')||x.querySelector('figure img'));if(im)im.style.viewTransitionName='pic'}};
 /* a picture only grows or shrinks when it is on screen on both pages; from far down a page it would fall in from above, so the pages just fade */
 const here=s=>[...document.querySelectorAll('[data-work]')].some(x=>x.dataset.work===s&&(x.dataset.part||'work')==='work'&&seen(x)>.35*Math.min(x.offsetWidth*x.offsetHeight,innerWidth*innerHeight));
 const keep=v=>{try{if(v===undefined){const k=sessionStorage.getItem('vt');sessionStorage.removeItem('vt');return k}sessionStorage.setItem('vt',v)}catch(e){}};
 addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){const s=slug(e.activation.entry.url)||slug(location.href),ok=!!s&&here(s);keep(ok?'1':'0');mark(ok?s:null)}});
 addEventListener('pagereveal',e=>{if(e.viewTransition){const me=slug(location.href),from=window.navigation&&navigation.activation&&navigation.activation.from;
-const s=me||(from?slug(from.url):''),ok=keep()!=='0'&&!!s&&here(s);mark(ok?s:null);if(!ok&&e.viewTransition.types)e.viewTransition.types.add('fade');e.viewTransition.finished.finally(()=>mark(null))}})})()"""
+const s=me||(from?slug(from.url):''),ok=keep()!=='0'&&!!s&&here(s);mark(ok?s:null);window.vt=e.viewTransition;const ty=vt.types;if(ty){if(!ok)ty.add('fade');else if(document.querySelector('.tool'))ty.add('grow');else if(document.querySelector('.small[data-work="'+s+'"]'))ty.add('shrink')}e.viewTransition.finished.finally(()=>mark(null))}})})()"""
 
 # the Playground page and its link exist only once site.json has a "play" entry
 PLAY = f'<a href="{{up}}playground/{IX}"{{on}}>Playground</a>' if site.get("play") else ""
