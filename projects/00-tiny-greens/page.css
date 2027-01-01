@@ -11,7 +11,7 @@
 .tool > p { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 56px; font-size: var(--t1); color: var(--mute); }
 .tool > p a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); } .tool .shield span { display: none; }
 
-.ready > picture { visibility: hidden; } .tool .shield span { transition: opacity .2s; } .vt .tool .shield span { opacity: 0; }
+.ready > picture { visibility: hidden; } .tool .shield span { transition: opacity .2s; } .vt .tool .shield span { opacity: 0; transition: none; }
 
 /* the split */
 .story article { max-width: none; } .story, .part { scroll-margin-top: 0; }
