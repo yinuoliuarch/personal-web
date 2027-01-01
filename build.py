@@ -21,6 +21,7 @@ project.json
   "case"     sections of the story: title, text[], and any of figure + caption, quote + quote_by, table,
              phones [{"live": ... or "image": ..., "label": ...}]
   "page"     true: the page is written by hand in page.html ({dir} is the project folder), with its own page.css and page.js
+  "board"    a colour: the images sit together on one board of that colour, with "images_title" above
   Without "case", the story is the project's description, sections and images with their captions and credits.
 """
 import hashlib, html, json, shutil, sys
@@ -239,14 +240,14 @@ def part(p, i, s, up):
             w, h = img_size(ROOT / p["dir"] / im["file"])
             by = f' Drawn by {im["credit"]}.' if im.get("credit") and p.get("collaborators") else ""
             cells += zoom(p, im["file"], up, im.get("caption", "") + ("." if by else "") + by).replace("<figure", '<figure', 1).replace("<figure>", '<figure class="wide">' if w > h * 1.7 else "<figure>", 1)
-        out += f'<div class="pics">{cells}</div>'
+        out += f'<div class="pics{" board" if s.get("board") else ""}"{chr(32) + f'style="--board:{e(s["board"])}"' if s.get("board") else ""}>{cells}</div>'
     return out + "</section>"
 
 def story(p):
     if p.get("case"): return p["case"]
     out = [{"title": "The project", "text": p.get("description", [])}]
     out += [{"title": s["title"], "text": [s["text"]] + ([f'By {s["credit"]}.'] if s.get("credit") else [])} for s in p.get("sections") or []]
-    if p.get("images"): out.append({"title": "Drawings and images", "images": p["images"]})
+    if p.get("images"): out.append({"title": p.get("images_title", "Drawings and images"), "images": p["images"], "board": p.get("board")})
     return out
 
 def project_page(f):

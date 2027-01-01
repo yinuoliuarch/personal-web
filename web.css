@@ -199,6 +199,9 @@ html:has(.home) { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; margin-top: 40px; align-items: start; }
 .pics figure { margin: 0; }
 .pics .wide { grid-column: 1 / -1; }
+/* images kept together on one dark board, as they were first laid out */
+.board { grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); padding: clamp(12px, 2vw, 28px); background: var(--board); border-radius: var(--round); }
+.board .zoom { background: none; border-radius: 0; } .part .board figcaption { margin-top: 8px; color: #b9b5b3; } .board figcaption:empty { display: none; }
 blockquote { margin: 40px 0; padding-left: 24px; border-left: 3px solid var(--b); }
 .part blockquote p { font-size: var(--t4); line-height: 1.35; letter-spacing: -.01em; max-width: 26em; }
 .part blockquote footer { color: var(--mute); font-size: var(--t1); }

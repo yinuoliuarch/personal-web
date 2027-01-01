@@ -34,7 +34,7 @@
   "images": [
     {
       "file": "images/01-generated-series-a.jpg",
-      "caption": "Generated architectural models from block arrangements",
+      "caption": "Generated architectural models",
       "credit": null,
       "kind": "hero",
       "width": 1644,
@@ -43,18 +43,8 @@
       "source": "portfolio PDF p.16"
     },
     {
-      "file": "images/02-installation.jpg",
-      "caption": "Physical installation — webcam, blocks and live generation",
-      "credit": null,
-      "kind": "photo",
-      "width": 1121,
-      "height": 771,
-      "is_hero": false,
-      "source": "portfolio PDF p.16"
-    },
-    {
       "file": "images/03-blocks-to-outputs.jpg",
-      "caption": "Block configurations (left) and their generated interpretations (right)",
+      "caption": "Blocks and study models, with what was generated from them",
       "credit": null,
       "kind": "grid",
       "width": 1710,
@@ -63,18 +53,8 @@
       "source": "portfolio PDF p.16"
     },
     {
-      "file": "images/04-generated-sections.jpg",
-      "caption": "Generated sectional models",
-      "credit": null,
-      "kind": "render",
-      "width": 1080,
-      "height": 275,
-      "is_hero": false,
-      "source": "portfolio PDF p.16"
-    },
-    {
       "file": "images/05-generated-series-b.jpg",
-      "caption": "Generated series",
+      "caption": "",
       "credit": null,
       "kind": "render",
       "width": 1663,
@@ -89,6 +69,16 @@
       "kind": "render",
       "width": 1660,
       "height": 313,
+      "is_hero": false,
+      "source": "portfolio PDF p.16"
+    },
+    {
+      "file": "images/04-generated-sections.jpg",
+      "caption": "Generated sectional models",
+      "credit": null,
+      "kind": "render",
+      "width": 1080,
+      "height": 275,
       "is_hero": false,
       "source": "portfolio PDF p.16"
     }
@@ -118,6 +108,8 @@
   ],
   "stage": {
     "type": "image",
-    "src": "images/02-installation.jpg"
-  }
+    "src": "images/installation.webp"
+  },
+  "images_title": "Blocks and generated models",
+  "board": "#231f20"
 }
