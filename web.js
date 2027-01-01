@@ -48,7 +48,7 @@ $$('.views').forEach(v => {
   show(0);
 });
 /* silent loops play only while on screen */
-$$('video[data-loop]').forEach(v => { if (!calm) new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .3 }).observe(v); });
+$$('video[data-loop]').forEach(v => { if (calm && !v.loop) v.poster = v.dataset.still || v.poster; if (!calm) new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .3 }).observe(v); });
 
 /* ---------- home: switch the words at the top ---------- */
 const data = document.getElementById('roles');

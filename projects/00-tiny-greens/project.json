@@ -52,9 +52,10 @@
   "stage": {
     "type": "loop",
     "src": "opening.mp4",
-    "poster": "cover.jpg",
+    "poster": "opening.jpg",
+    "small": true,
     "once": true,
-    "label": "Tiny Greens: a garden map gets its tree shade, a few plants come up, and the logo is drawn in crayon"
+    "label": "Tiny Greens: trees shade a garden map, a few plants come up, and the frog logo is drawn in crayon"
   },
   "page": true
 }

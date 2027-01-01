@@ -129,12 +129,16 @@
 @container (max-width: 900px) { .part .gone > .say { font-size: 32px !important; } }
 
 /* ---------- Tiny Greens ---------- */
-.stage.open > .fill { animation: none; object-fit: cover; } .stage.open { background: #fcf1de; }
+.tool { padding: var(--bar) var(--edge) 0; margin-bottom: 40px; scroll-margin-top: 0; }
+.tool .stage { height: calc(100dvh - var(--bar) - 56px); min-height: 520px; background: #fcf1de; } .tool .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.tool > p { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 56px; margin: 0; font-size: var(--t1); color: var(--mute); }
+.tool > p a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 500; } .tool .i { stroke-width: 1.75; } .tool .shield span { display: none; }
+#story { scroll-margin-top: 0; } .story article > .part:first-child { padding-top: 0; }
 .light > div i { background-image: linear-gradient(var(--k) 0 0); }
-.sub-s > .stage.live { height: min(72vh, 760px); min-height: 520px; max-width: none; } .stage.live .fill { object-position: 0 0; }
 .part .trio.one { height: 470px; padding-top: 32px; } .part .trio.one img { width: 300px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 8px 30px #0000000f; }
 .save .pic { height: 100%; } .save .pic .zoom, .save .pic img { height: 100%; object-fit: cover; }
 .part .chat { margin-top: 24px; } .part .chat p { font-size: 14px; margin: 0; } .part .chat p:first-child { width: fit-content; margin: 0 0 12px auto; padding: 8px 16px; border-radius: 18px; background: var(--panel); }
 .pic.plain { background: none; } .under + .pic { margin-top: 24px !important; } .pics .pic img { aspect-ratio: 1.6; object-fit: cover; object-position: 0 0; }
-@media (max-width: 900px) { .stage.open { aspect-ratio: 1600 / 1170; } .stage.open > .fill { display: block; } .sub-s > .stage.live { height: 620px; min-height: 0; aspect-ratio: auto; } .save .pic img { height: auto; } }
+.gh .pic img { aspect-ratio: 1.626; } .gh + .pic { margin-top: 32px !important; }
+@media (max-width: 900px) { .tool .stage { height: calc(100dvh - var(--bar) - 72px); min-height: 480px; aspect-ratio: auto; } .tool .shield span { display: block; position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 12px 20px; border-radius: 99px; background: var(--b); color: var(--b-on); font-size: var(--t2); } .tool > p span { display: none; } .save .pic img { height: auto; } }
 @container (max-width: 640px) { .part .trio.one { height: 430px; } }

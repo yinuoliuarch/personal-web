@@ -139,7 +139,7 @@ def stage(p, up, home):
         nxt = link or '<button type="button" class="cover" data-cur="Next" aria-label="Next view"></button>'
         return f'<div class="stage views">{figs}{"" if home else CAP}{nxt}</div>'
     if t == "loop":
-        return (f'<div class="stage"><video class="fill" data-loop muted{"" if s.get("once") else " loop"} playsinline preload="metadata" poster="{up}{e(d)}/{e(s["poster"])}" '
+        return (f'<div class="stage{" small" if s.get("small") else ""}"><video class="fill" data-loop muted{"" if s.get("once") else " loop"} playsinline preload="metadata" poster="{up}{e(d)}/{e(s["poster"])}" data-still="{up}{e(cover(p))}" '
                 f'src="{up}{e(d)}/{e(s["src"])}" aria-label="{e(s.get("label") or p["title"] + ", three silent excerpts")}"></video>{link}</div>')
     return f'<div class="stage">{img(d + "/" + s["src"], up, p["title"], home, "fill")}{link}</div>'
 
