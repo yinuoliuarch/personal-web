@@ -356,3 +356,5 @@ html:active-view-transition-type(fade)::view-transition-old(*) { animation: vt-o
 html:active-view-transition-type(fade)::view-transition-new(*) { animation: vt-in .32s .12s ease both; mix-blend-mode: normal; }
 html:active-view-transition-type(fade)::view-transition-old(bar), html:active-view-transition-type(fade)::view-transition-new(bar) { animation-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+/* Marquee: the phone stays in view when its picture is cropped */
+[data-work="marquee"] > .fill, .thumb[data-work="marquee"] img { object-position: 0 50%; }
